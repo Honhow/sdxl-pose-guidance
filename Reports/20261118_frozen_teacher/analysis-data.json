@@ -1,0 +1,110 @@
+{
+  "B0_sdxl_baseline": {
+    "dist_to_frozen_deg_55": {
+      "mean": 23.795981884002686,
+      "median": 17.7901554107666,
+      "n": 8
+    },
+    "dist_to_frozen_deg_100": {
+      "mean": 27.16970956325531,
+      "median": 26.767237663269043,
+      "n": 8
+    },
+    "openpose_to_target_deg_100": {
+      "mean": 32.673033751405704,
+      "median": 46.8202937555541,
+      "n": 7
+    },
+    "closer_fraction": {
+      "mean": 0.15277777777777776,
+      "median": 0.1111111111111111,
+      "n": 8
+    },
+    "final_mask_error_diag": {
+      "mean": 0.04307007797274001,
+      "median": 0.02565152879063701,
+      "n": 6
+    }
+  },
+  "W1_direct_every5": {
+    "dist_to_frozen_deg_55": {
+      "mean": 25.025864005088806,
+      "median": 21.224746704101562,
+      "n": 8
+    },
+    "dist_to_frozen_deg_100": {
+      "mean": 27.158947825431824,
+      "median": 23.326135635375977,
+      "n": 8
+    },
+    "openpose_to_target_deg_100": {
+      "mean": 63.251902225672815,
+      "median": 58.95084143377727,
+      "n": 8
+    },
+    "closer_fraction": {
+      "mean": 0.18055555555555555,
+      "median": 0.16666666666666666,
+      "n": 8
+    },
+    "final_mask_error_diag": {
+      "mean": 0.030151489333495984,
+      "median": 0.02790712662809839,
+      "n": 6
+    }
+  },
+  "T2_frozen_direct": {
+    "dist_to_frozen_deg_55": {
+      "mean": 21.675652891397476,
+      "median": 17.982013702392578,
+      "n": 8
+    },
+    "dist_to_frozen_deg_100": {
+      "mean": 22.944372951984406,
+      "median": 17.08307933807373,
+      "n": 8
+    },
+    "openpose_to_target_deg_100": {
+      "mean": 61.54180472251621,
+      "median": 69.4678170774251,
+      "n": 8
+    },
+    "closer_fraction": {
+      "mean": 0.06944444444444445,
+      "median": 0,
+      "n": 8
+    },
+    "final_mask_error_diag": {
+      "mean": 0.026958681211859098,
+      "median": 0.02722103990565506,
+      "n": 6
+    }
+  },
+  "T3_frozen_openpose_spatial": {
+    "dist_to_frozen_deg_55": {
+      "mean": 27.15800040960312,
+      "median": 22.66591167449951,
+      "n": 8
+    },
+    "dist_to_frozen_deg_100": {
+      "mean": 25.946889877319336,
+      "median": 24.502516746520996,
+      "n": 8
+    },
+    "openpose_to_target_deg_100": {
+      "mean": 43.64046987360253,
+      "median": 16.931316530372182,
+      "n": 8
+    },
+    "closer_fraction": {
+      "mean": 0.3333333333333333,
+      "median": 0.3333333333333333,
+      "n": 8
+    },
+    "final_mask_error_diag": {
+      "mean": 0.03733354336874052,
+      "median": 0.022871598513163692,
+      "n": 6
+    }
+  }
+}

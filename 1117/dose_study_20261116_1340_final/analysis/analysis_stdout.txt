@@ -1,0 +1,8 @@
+group                        n  closer  gap°   corr°  turn10-100°  dDirect%  finalErr  min
+C0_visible_spatial           8    0.08   14.7    8.0   95.7         -     0.0296      5
+C1_direct_every5             8    0.21   12.5    7.8   88.6         3.4   0.0285      6
+C2a_direct_each_5to50        8    0.26   13.2    6.8  103.3         3.0   0.0486     15
+C2b_direct_each_1to50        8    0.08   15.8    7.3   46.8         3.3   0.0412     14
+C3_direct_every5_inner4      8    0.15   12.7    7.7   93.5        10.3   0.0298      9
+C4_nrdf2d_each_5to50         8    0.14   17.4    7.7   77.0         -     0.0400      6
+written to analysis

@@ -1,0 +1,295 @@
+{
+  "id": "20261120_robust_hybrik_ws1",
+  "experiment": "20261120_robust_hybrik",
+  "date": "2026-11-20",
+  "status": "final",
+  "title": {
+    "zh": "ws1 · 更稳的 HybrIK 读数",
+    "en": "ws1 · Robust HybrIK readouts",
+    "de": "ws1 · Robuste HybrIK-Schätzungen"
+  },
+  "question": {
+    "zh": "以 T4a 为对照，改变第 0 步的目标准备、筛选 Direct 读数或逐步重算老师，能让遮挡肢体补得更好吗？",
+    "en": "Starting from T4a, can changing step-0 target preparation, screening Direct readouts or recomputing the teacher improve occluded-limb completion?",
+    "de": "Lassen sich verdeckte Gliedmaßen gegenüber T4a besser ergänzen, wenn das Ziel in Schritt 0 anders vorbereitet, Direct anhand der Schätzungen gefiltert oder der Lehrer neu berechnet wird?"
+  },
+  "conclusion": {
+    "zh": "三项改动都没有带来明确的整体收益，T4a 的终图误差仍最低。F 组与 T4a 的终图接近。加入 Direct 或每步重算老师后，终图误差都上升，也出现了更多伪影。",
+    "en": "None of the three changes yielded a clear overall improvement. T4a still had the lowest final mask error. The F groups produced similar final images. Adding Direct or recomputing the teacher at every guidance step raised final error and introduced more artifacts.",
+    "de": "Keine der drei Änderungen brachte eine klare Gesamtverbesserung. T4a hatte weiterhin den niedrigsten Endfehler. Die F-Gruppen lieferten ähnliche Endbilder. Sowohl Direct als auch die Neuberechnung des Lehrers bei jedem Guidance-Schritt erhöhten den Endfehler und führten zu mehr Artefakten."
+  },
+  "result_dir": "1120/robust_hybrik_20261120_024726_ws1",
+  "batch": "robust_hybrik_20261120_024726_ws1",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL 补图，复用。",
+        "en": "Native SDXL inpainting, reused.",
+        "de": "Unverändertes SDXL-Inpainting aus dem früheren Batch."
+      },
+      "n": 6,
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "hybrik_to_fixed_target_deg": 46.979224129501056,
+        "hybrik_consensus_final_to_fixed_target_deg": 49.121360831473204,
+        "trusted_fraction": null,
+        "direct_skipped_n": null,
+        "wall_minutes": 5.162345408044429
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 0,
+        "direct_skipped_n": 0,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "desc": {
+        "zh": "全图 Spatial，使用第 0 步由遮挡输入准备的固定目标，复用。",
+        "en": "Whole-image Spatial with the fixed step-0 target from the masked input, reused.",
+        "de": "Spatial auf dem gesamten Bild mit festem Ziel aus der maskierten Eingabe in Schritt 0, aus dem früheren Batch."
+      },
+      "n": 6,
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "hybrik_to_fixed_target_deg": 28.207630315534445,
+        "hybrik_consensus_final_to_fixed_target_deg": 23.579264142427178,
+        "trusted_fraction": null,
+        "direct_skipped_n": null,
+        "wall_minutes": 4.807727010483333
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 0,
+        "direct_skipped_n": 0,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "F3_tta_start",
+      "short": "F3",
+      "desc": {
+        "zh": "选可见关节最接近共识的读数作 NRDF 起点（q24、体形、相机）。可见锚点取该次读数，沿用 T4a 的初始误差加容差。",
+        "en": "Start NRDF from the readout closest to the consensus on visible joints (q24, shape and camera). Use its own 2D points as anchors and retain T4a’s initial-error-plus-slack rule.",
+        "de": "NRDF startet mit der Schätzung, deren sichtbare Gelenke dem Konsens am nächsten liegen (q24, Körperform und Kamera). Ihre 2D-Punkte dienen als Anker. Die Toleranz folgt T4a und enthält den Anfangsfehler plus Spielraum."
+      },
+      "n": 6,
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.032124306196582006,
+        "hybrik_to_fixed_target_deg": 20.35091883715027,
+        "hybrik_consensus_final_to_fixed_target_deg": 17.903428794748162,
+        "trusted_fraction": 0.9983333333333334,
+        "direct_skipped_n": 0,
+        "wall_minutes": 4.436639196572226
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 6,
+        "direct_skipped_n": 6,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "F4_consensus_anchor",
+      "short": "F4",
+      "desc": {
+        "zh": "保留原单次读数作 NRDF 起点，可见锚点换为共识二维关节，容差固定为 VISIBLE_SLACK_PX。",
+        "en": "Keep the original readout as the NRDF start, anchor visible joints to the 2D consensus and fix the tolerance at VISIBLE_SLACK_PX.",
+        "de": "NRDF behält die ursprüngliche Schätzung als Startpunkt, nutzt den 2D-Konsens als sichtbare Anker und verwendet die feste Toleranz VISIBLE_SLACK_PX."
+      },
+      "n": 6,
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.027640411174643116,
+        "hybrik_to_fixed_target_deg": 19.544621890103485,
+        "hybrik_consensus_final_to_fixed_target_deg": 20.704278474765285,
+        "trusted_fraction": 0.9833333333333334,
+        "direct_skipped_n": 0,
+        "wall_minutes": 4.336055549825001
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 6,
+        "direct_skipped_n": 6,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "F34_tta_anchor",
+      "short": "F34",
+      "desc": {
+        "zh": "同时使用 F3 的起点和 F4 的锚点与固定容差。",
+        "en": "Combine F3’s starting pose with F4’s anchors and fixed tolerance.",
+        "de": "Kombiniert den Startpunkt aus F3 mit den Ankern und der festen Toleranz aus F4."
+      },
+      "n": 6,
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.032027927423911126,
+        "hybrik_to_fixed_target_deg": 23.571133630742732,
+        "hybrik_consensus_final_to_fixed_target_deg": 19.68308096482245,
+        "trusted_fraction": 0.9633333333333334,
+        "direct_skipped_n": 0,
+        "wall_minutes": 4.328165418305516
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 6,
+        "direct_skipped_n": 6,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "D0_t4a_direct",
+      "short": "D0",
+      "desc": {
+        "zh": "加 Direct，跟踪 T4a 原固定老师的 qtarget。",
+        "en": "Add Direct to track qtarget from T4a’s original fixed teacher.",
+        "de": "Ergänzt Direct, das qtarget des ursprünglichen festen T4a-Lehrers verfolgt."
+      },
+      "n": 6,
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.04871592362225549,
+        "hybrik_to_fixed_target_deg": 23.300239375570275,
+        "hybrik_consensus_final_to_fixed_target_deg": 22.151923101752402,
+        "trusted_fraction": 1,
+        "direct_skipped_n": 0,
+        "wall_minutes": 5.104943918541661
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 6,
+        "direct_skipped_n": 6,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "D2_t4a_gated_direct",
+      "short": "D2",
+      "desc": {
+        "zh": "在 D0 上加读数筛选。可见关节相对原单次读数的中位偏差超过 30 px 时跳过当步 Direct，Spatial 照做。",
+        "en": "Add screening to D0. Skip Direct for a step when the median visible-joint deviation from the original single readout exceeds 30 px. Spatial still runs.",
+        "de": "Ergänzt D0 um einen Filter. Überschreitet die mediane Abweichung der sichtbaren Gelenke von der ursprünglichen Einzelschätzung 30 px, entfällt Direct in diesem Schritt. Spatial läuft weiter."
+      },
+      "n": 6,
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.05032694291807917,
+        "hybrik_to_fixed_target_deg": 29.78327791462065,
+        "hybrik_consensus_final_to_fixed_target_deg": 28.608946621599216,
+        "trusted_fraction": 1,
+        "direct_skipped_n": 0,
+        "wall_minutes": 5.106838746022246
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 6,
+        "direct_skipped_n": 6,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "H3_t4a_moving_nrdf",
+      "short": "H3",
+      "desc": {
+        "zh": "每个引导步用当前预览的单次 HybrIK 读数重算 NRDF 老师，沿用 T4a 的锚点、容差和骨架拼接规则重画目标。",
+        "en": "At each guidance step, run NRDF from one HybrIK readout of the current preview and redraw the target with T4a’s anchor, tolerance and skeleton stitching rules.",
+        "de": "Berechnet den NRDF-Lehrer bei jedem Guidance-Schritt aus einer HybrIK-Schätzung der aktuellen Vorschau neu und zeichnet das Ziel nach den Anker-, Toleranz- und Skelettregeln von T4a."
+      },
+      "n": 6,
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.049790505306286204,
+        "hybrik_to_fixed_target_deg": 38.160345433025064,
+        "hybrik_consensus_final_to_fixed_target_deg": 35.89676651376244,
+        "trusted_fraction": 1,
+        "direct_skipped_n": 0,
+        "wall_minutes": 4.330807977380532
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "hybrik_consensus_final_to_fixed_target_deg": 6,
+        "trusted_fraction": 6,
+        "direct_skipped_n": 6,
+        "wall_minutes": 6
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "框内匹配的终图 OpenPose 关节到原图骨架的平均像素距离，除以图像对角线。",
+      "en": "Mean pixel distance from matched final-image OpenPose joints inside the mask to the original-image skeleton, divided by image diagonal.",
+      "de": "Mittlerer Pixelabstand zugeordneter OpenPose-Gelenke im Maskenbereich zum Originalbildskelett, geteilt durch die Bilddiagonale.",
+      "digits": 4,
+      "better": "lower"
+    },
+    "hybrik_to_fixed_target_deg": {
+      "zh": "第 100 步单次 HybrIK 读数与各组固定参照目标的匹配遮挡骨段平均二维夹角。",
+      "en": "Mean 2D angle between matched occluded bones in the single step-100 HybrIK readout and the group’s fixed reference target.",
+      "de": "Mittlerer 2D-Winkel zugeordneter verdeckter Knochen zwischen der HybrIK-Einzelschätzung bei Schritt 100 und dem festen Referenzziel der Gruppe.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "hybrik_consensus_final_to_fixed_target_deg": {
+      "zh": "在终图上用八种变换取共识，再求匹配遮挡骨段到固定参照目标的平均二维夹角。",
+      "en": "Mean 2D angle to the fixed reference target on matched occluded bones, using the eight-transform HybrIK consensus on the final image.",
+      "de": "Mittlerer 2D-Winkel der zugeordneten verdeckten Knochen zum festen Referenzziel, gemessen am HybrIK-Konsens aus acht Transformationen des Endbildes.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "trusted_fraction": {
+      "zh": "记录步中相对原单次读数的可见关节中位偏差 ≤ 30 px 的比例。",
+      "en": "Fraction of recorded steps with a median visible-joint deviation of at most 30 px from the original single readout.",
+      "de": "Anteil der aufgezeichneten Schritte mit einer medianen Abweichung der sichtbaren Gelenke von höchstens 30 px zur ursprünglichen Einzelschätzung.",
+      "digits": 3,
+      "better": "none"
+    },
+    "direct_skipped_n": {
+      "zh": "每条轨迹因筛选而跳过的 Direct 更新次数，再按组平均。",
+      "en": "Mean count per trajectory of Direct updates skipped by screening.",
+      "de": "Mittlere Anzahl der durch den Filter übersprungenen Direct-Updates pro Trajektorie.",
+      "digits": 0,
+      "better": "none"
+    },
+    "wall_minutes": {
+      "zh": "每条轨迹的实际运行时间（分钟）。",
+      "en": "Elapsed runtime in minutes per trajectory.",
+      "de": "Vergangene Laufzeit pro Trajektorie in Minuten.",
+      "digits": 1,
+      "better": "none"
+    }
+  },
+  "references": {}
+}

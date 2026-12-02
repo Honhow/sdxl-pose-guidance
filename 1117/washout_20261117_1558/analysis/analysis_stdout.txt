@@ -1,0 +1,6 @@
+Analyzed 960 event points, 12 group points
+group                        n  closer  gap°   corr°  turn10-100°  dDirect%  finalErr  min
+B0_sdxl_baseline             8    0.15   13.7    7.8   67.9         -     0.0431      6
+W1_direct_every5             8    0.18   12.4    7.8   97.7         3.7   0.0302     11
+W3_direct_every5_inner4      8    0.18   12.7    7.7   94.5         9.8   0.0291     16
+written to analysis

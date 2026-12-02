@@ -1,0 +1,295 @@
+{
+  "id": "20261129_readout_pose2d_ws2",
+  "experiment": "20261129_readout_pose2d",
+  "date": "2026-11-29",
+  "status": "final",
+  "title": {
+    "zh": "自训 2D 彩色骨架头",
+    "en": "In-house 2D colour skeleton heads",
+    "de": "Selbst trainierte 2D-Köpfe für farbige Skelette"
+  },
+  "question": {
+    "zh": "替换 T4a 的官方头后，生成的姿态和图像会改善吗？",
+    "en": "Does replacing the official T4a head improve the generated poses and images?",
+    "de": "Verbessern sich die erzeugten Posen und Bilder, wenn T4a einen selbst trainierten Kopf verwendet?"
+  },
+  "conclusion": {
+    "zh": "自训头在 COCO 大黑框下的 sparse MSE 平均低约 15%，但测到的读出精度增益没有直接转化为更好的引导。 P2b 在网球上最干净，在棒球上两次都没能推出投球手臂。P2f 和官方头表现相当，棒球中各有一处多余物体。 每组只有 2 个案例 × 2 个 seed。差异可能来自 seed 偶然性，需要更多图和 seed 才能定论。",
+    "en": "The in-house heads lowered COCO sparse MSE by about 15% with large black rectangles. The gain in offline readout accuracy did not directly translate into better guidance. P2b gives the cleanest tennis images and fails to extend the throwing arm in both baseball runs. P2f and the official head perform similarly, each with one extra object in baseball. Each group covers just two cases × two seeds. The differences could be seed-dependent. More images and seeds are needed for a firm conclusion.",
+    "de": "Die selbst trainierten Köpfe senken den Sparse-MSE auf COCO mit großen schwarzen Rechtecken um rund 15 %. Die höhere Offline-Genauigkeit schlug sich nicht direkt in besserer Guidance nieder. P2b liefert die saubersten Tennisbilder, erzeugt beim Baseball aber in beiden Läufen keinen ausgestreckten Wurfarm. P2f und der offizielle Kopf schneiden ähnlich ab, mit je einem zusätzlichen Gegenstand beim Baseball. Jede Gruppe umfasst nur zwei Fälle × zwei Seeds. Die Unterschiede könnten vom Seed abhängen. Für eine belastbare Aussage braucht es mehr Bilder und Seeds."
+  },
+  "result_dir": "1202/readout_pose2d_20261129_063949_ws2",
+  "batch": "readout_pose2d_20261129_063949_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL，无引导（复用）",
+        "en": "Unguided SDXL baseline (reused)",
+        "de": "SDXL-Baseline ohne Guidance (übernommen)"
+      },
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "station": "ws1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.08500886790801387,
+        "final_mask_error_diag_minus_b0": 0,
+        "hybrik_final_to_fixed_target_deg": null,
+        "hybrik_to_fixed_target_deg": 76.54951199237826,
+        "closer_fraction": 0.08333333333333333,
+        "gap_to_previous_teacher_deg": 23.099950856632656,
+        "teacher_correction_deg": 11.308114528656006,
+        "teacher_drift_deg": 18.102011336220635,
+        "hybrik_turn_10_50": 34.54983639717102,
+        "openpose_turn_10_100": 24.396156492787696,
+        "openpose_turn_30_100": 25.23777167679806,
+        "spatial_drop_pct_median": null,
+        "wall_minutes": 5.201701123874955
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "final_mask_error_diag_minus_b0": 2,
+        "hybrik_final_to_fixed_target_deg": 0,
+        "hybrik_to_fixed_target_deg": 4,
+        "closer_fraction": 4,
+        "gap_to_previous_teacher_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "hybrik_turn_10_50": 4,
+        "openpose_turn_10_100": 3,
+        "openpose_turn_30_100": 3,
+        "spatial_drop_pct_median": 0,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4a_off",
+      "short": "T4a_off",
+      "desc": {
+        "zh": "官方 2D 头（复用）",
+        "en": "Official 2D head (reused)",
+        "de": "Offizieller 2D-Kopf (übernommen)"
+      },
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "station": "ws1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03389202288112125,
+        "final_mask_error_diag_minus_b0": -0.051116845026892614,
+        "hybrik_final_to_fixed_target_deg": 36.48693703013572,
+        "hybrik_to_fixed_target_deg": 61.1288938214527,
+        "closer_fraction": 0.027777777777777776,
+        "gap_to_previous_teacher_deg": 37.531899558173286,
+        "teacher_correction_deg": 12.362226593494414,
+        "teacher_drift_deg": 33.4516578051779,
+        "hybrik_turn_10_50": 100.09967517852783,
+        "openpose_turn_10_100": 98.97948407447471,
+        "openpose_turn_30_100": 107.08354934169141,
+        "spatial_drop_pct_median": 0.8151621991674824,
+        "wall_minutes": 4.835712745916672
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "final_mask_error_diag_minus_b0": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "hybrik_to_fixed_target_deg": 4,
+        "closer_fraction": 4,
+        "gap_to_previous_teacher_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "hybrik_turn_10_50": 4,
+        "openpose_turn_10_100": 3,
+        "openpose_turn_30_100": 3,
+        "spatial_drop_pct_median": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4a_P2b",
+      "short": "T4a_P2b",
+      "desc": {
+        "zh": "P2b，黑框混合训练（stage1）",
+        "en": "P2b, mixed black-mask training (stage1)",
+        "de": "P2b, Training mit gemischter Schwarzmaskierung (stage1)"
+      },
+      "source_batch": "readout_pose2d_20261129_063949_ws2",
+      "station": "ws2",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.12035852866364032,
+        "final_mask_error_diag_minus_b0": 0.03534966075562645,
+        "hybrik_final_to_fixed_target_deg": 65.89282333225498,
+        "hybrik_to_fixed_target_deg": 83.08076297317804,
+        "closer_fraction": 0.16666666666666669,
+        "gap_to_previous_teacher_deg": 16.862251043319702,
+        "teacher_correction_deg": 10.187654495239258,
+        "teacher_drift_deg": 12.42255937721994,
+        "hybrik_turn_10_50": 10.437474429607391,
+        "openpose_turn_10_100": 57.47298871666559,
+        "openpose_turn_30_100": 57.67170885305255,
+        "spatial_drop_pct_median": 1.0697039012490444,
+        "wall_minutes": 5.941757133970775
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "final_mask_error_diag_minus_b0": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "hybrik_to_fixed_target_deg": 4,
+        "closer_fraction": 4,
+        "gap_to_previous_teacher_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "hybrik_turn_10_50": 4,
+        "openpose_turn_10_100": 4,
+        "openpose_turn_30_100": 4,
+        "spatial_drop_pct_median": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4a_P2f",
+      "short": "T4a_P2f",
+      "desc": {
+        "zh": "P2f，全黑训练（stage2）",
+        "en": "P2f, full-black training (stage2)",
+        "de": "P2f, Training mit ganz schwarzer Konditionierung (stage2)"
+      },
+      "source_batch": "readout_pose2d_20261129_063949_ws2",
+      "station": "ws2",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03271518001144324,
+        "final_mask_error_diag_minus_b0": -0.05229368789657063,
+        "hybrik_final_to_fixed_target_deg": 54.45579184913021,
+        "hybrik_to_fixed_target_deg": 84.81556160469653,
+        "closer_fraction": 0.1111111111111111,
+        "gap_to_previous_teacher_deg": 33.97425353527069,
+        "teacher_correction_deg": 14.078050768375396,
+        "teacher_drift_deg": 28.304093301296234,
+        "hybrik_turn_10_50": 48.36697509884834,
+        "openpose_turn_10_100": 71.66851665977123,
+        "openpose_turn_30_100": 71.66637302285773,
+        "spatial_drop_pct_median": 1.094661181436825,
+        "wall_minutes": 5.9399794326047415
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "final_mask_error_diag_minus_b0": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "hybrik_to_fixed_target_deg": 4,
+        "closer_fraction": 4,
+        "gap_to_previous_teacher_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "hybrik_turn_10_50": 4,
+        "openpose_turn_10_100": 2,
+        "openpose_turn_30_100": 2,
+        "spatial_drop_pct_median": 4,
+        "wall_minutes": 4
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "最终误差（图像对角线归一化）",
+      "en": "Final error normalised by image diagonal",
+      "de": "Endfehler normiert durch die Bilddiagonale",
+      "better": "lower",
+      "digits": 4
+    },
+    "final_mask_error_diag_minus_b0": {
+      "zh": "最终误差减同 seed B0",
+      "en": "Final error minus matched B0",
+      "de": "Endfehler minus passender B0-Wert",
+      "better": "lower",
+      "digits": 4
+    },
+    "hybrik_final_to_fixed_target_deg": {
+      "zh": "最终 HybrIK → 固定目标（°）",
+      "en": "Final HybrIK → fixed target (°)",
+      "de": "Finales HybrIK → festes Ziel (°)",
+      "better": "lower",
+      "digits": 1
+    },
+    "hybrik_to_fixed_target_deg": {
+      "zh": "采样中 HybrIK → 固定目标（°）",
+      "en": "Sampling HybrIK → fixed target (°)",
+      "de": "HybrIK beim Sampling → festes Ziel (°)",
+      "better": "lower",
+      "digits": 1
+    },
+    "closer_fraction": {
+      "zh": "更接近上个老师的比例（closer）",
+      "en": "Fraction closer to the previous teacher",
+      "de": "Anteil näher am vorherigen Teacher",
+      "better": "higher",
+      "digits": 3
+    },
+    "gap_to_previous_teacher_deg": {
+      "zh": "到上个老师的角差（°）",
+      "en": "Gap to the previous teacher (°)",
+      "de": "Winkeldifferenz zum vorherigen Teacher (°)",
+      "better": "lower",
+      "digits": 1
+    },
+    "teacher_correction_deg": {
+      "zh": "老师修正角度（°）",
+      "en": "Teacher correction angle (°)",
+      "de": "Korrekturwinkel des Teachers (°)",
+      "better": "none",
+      "digits": 1
+    },
+    "teacher_drift_deg": {
+      "zh": "老师跨步漂移（°）",
+      "en": "Teacher drift (°)",
+      "de": "Drift des Teachers (°)",
+      "better": "none",
+      "digits": 1
+    },
+    "hybrik_turn_10_50": {
+      "zh": "HybrIK 第 10–50 步转角（°）",
+      "en": "HybrIK turn across steps 10–50 (°)",
+      "de": "HybrIK-Drehwinkel von Schritt 10 bis 50 (°)",
+      "better": "none",
+      "digits": 1
+    },
+    "openpose_turn_10_100": {
+      "zh": "OpenPose 第 10–100 步转角（°）",
+      "en": "OpenPose turn across steps 10–100 (°)",
+      "de": "OpenPose-Drehwinkel von Schritt 10 bis 100 (°)",
+      "better": "none",
+      "digits": 1
+    },
+    "openpose_turn_30_100": {
+      "zh": "OpenPose 第 30–100 步转角（°）",
+      "en": "OpenPose turn across steps 30–100 (°)",
+      "de": "OpenPose-Drehwinkel von Schritt 30 bis 100 (°)",
+      "better": "none",
+      "digits": 1
+    },
+    "spatial_drop_pct_median": {
+      "zh": "每条轨迹 Spatial 降幅中位数（%）",
+      "en": "Per-run median Spatial loss drop (%)",
+      "de": "Median der Spatial-Verlustabnahme je Lauf (%)",
+      "better": "higher",
+      "digits": 1
+    },
+    "wall_minutes": {
+      "zh": "耗时（分钟）",
+      "en": "Wall time (min)",
+      "de": "Laufzeit (min)",
+      "better": "lower",
+      "digits": 1
+    }
+  },
+  "references": {}
+}

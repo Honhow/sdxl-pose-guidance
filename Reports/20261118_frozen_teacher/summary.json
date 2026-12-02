@@ -1,0 +1,177 @@
+{
+  "id": "20261118_frozen_teacher",
+  "experiment": "20261118_frozen_teacher",
+  "date": "2026-11-18",
+  "status": "final",
+  "title": {
+    "zh": "冻结老师：Direct 与二维 Spatial",
+    "en": "Frozen teacher: Direct versus 2D Spatial",
+    "de": "Eingefrorener Lehrer: Direct und 2D-Spatial"
+  },
+  "question": {
+    "zh": "固定第20步老师后，Direct 或整图 Spatial 能跟上目标吗？",
+    "en": "Can Direct or full-image Spatial track a teacher frozen at step 20?",
+    "de": "Können Direct oder ganzflächiges Spatial einem bei Schritt 20 eingefrorenen Lehrer folgen?"
+  },
+  "conclusion": {
+    "zh": "B0 / T1 / T2 / T3：第100步冻结角距中位数 26.8 / 23.3 / 17.1 / 24.5°；二维目标角距中位数 46.8 / 59.0 / 69.5 / 16.9°。closer 均值 0.153 / 0.181 / 0.069 / 0.333；finalErr 均值 0.0431 / 0.0302 / 0.0270 / 0.0373（n=6/组）。T2 的三维跟踪最好，T3 的二维方向最接近目标；均未整体追上第20步冻结姿态。",
+    "en": "B0 / T1 / T2 / T3: step-100 frozen-distance medians 26.8 / 23.3 / 17.1 / 24.5°; 2D-target medians 46.8 / 59.0 / 69.5 / 16.9°. Mean closer 0.153 / 0.181 / 0.069 / 0.333; mean finalErr 0.0431 / 0.0302 / 0.0270 / 0.0373 (n=6/group). T2 tracks the 3D target best; T3 is closest in 2D direction; neither tracks the frozen step-20 pose overall.",
+    "de": "B0 / T1 / T2 / T3: Mediane bei Schritt 100 zum eingefrorenen Lehrer 26.8 / 23.3 / 17.1 / 24.5°; zum 2D-Ziel 46.8 / 59.0 / 69.5 / 16.9°. closer-Mittelwerte 0.153 / 0.181 / 0.069 / 0.333; finalErr-Mittelwerte 0.0431 / 0.0302 / 0.0270 / 0.0373 (n=6/Gruppe). T2 folgt dem 3D-Ziel am besten, T3 der 2D-Richtung; insgesamt wird die eingefrorene Pose aus Schritt 20 nicht erreicht."
+  },
+  "result_dir": "1118/frozen_teacher_20261118_0225",
+  "batch": "frozen_teacher_20261118_0225",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536",
+    "ann_450790"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "metric_defs": {
+    "closer_fraction": {
+      "zh": "s=10、15、…、50 的 9 次比较中，当前 HybrIK 比上次 HybrIK 更接近上次老师的比例；仅遮挡肢体旋转关节。",
+      "en": "Fraction of 9 comparisons at s=10, 15, …, 50 in which the current HybrIK pose is closer to the previous teacher than the previous HybrIK pose; occluded-limb rotational joints only.",
+      "de": "Anteil von 9 Vergleichen bei s=10, 15, …, 50, in denen die aktuelle HybrIK-Pose näher am vorherigen teacher liegt als die vorherige HybrIK-Pose; nur Rotationsgelenke der verdeckten Extremität.",
+      "better": "higher",
+      "digits": 3
+    },
+    "final_mask_error_diag": {
+      "zh": "最终遮挡区匹配关节到原图 OpenPose 参考的平均距离 / 图像对角线；0.03 即 3%。网球无参考。",
+      "en": "Mean distance of matched occluded joints in the final image to the original-image OpenPose reference, divided by image diagonal; 0.03 means 3%. No tennis reference is available.",
+      "de": "Mittlerer Abstand zugeordneter verdeckter Gelenke im Endbild zur OpenPose-Referenz des Originalbilds, geteilt durch die Bilddiagonale; 0.03 entspricht 3%. Für Tennis fehlt die Referenz.",
+      "better": "lower",
+      "digits": 4
+    },
+    "dist_to_frozen_deg_55": {
+      "zh": "第55步 HybrIK 到本轨迹第20步冻结 q̄ 的遮挡肢体平均四元数角距（°）；关节集合固定于第20步。",
+      "en": "Mean masked-limb quaternion distance (°) from HybrIK at step 55 to this trajectory’s frozen step-20 q̄; joint set fixed at step 20.",
+      "de": "Mittlerer Quaternionen-Winkelabstand (°) der verdeckten Extremität von HybrIK bei Schritt 55 zum bei Schritt 20 eingefrorenen q̄ dieser Trajektorie; Gelenkmenge bei Schritt 20 festgelegt.",
+      "better": "lower",
+      "digits": 1
+    },
+    "dist_to_frozen_deg_100": {
+      "zh": "第100步 HybrIK 到本轨迹第20步冻结 q̄ 的遮挡肢体平均四元数角距（°）；关节集合固定于第20步。",
+      "en": "Mean masked-limb quaternion distance (°) from HybrIK at step 100 to this trajectory’s frozen step-20 q̄; joint set fixed at step 20.",
+      "de": "Mittlerer Quaternionen-Winkelabstand (°) der verdeckten Extremität von HybrIK bei Schritt 100 zum bei Schritt 20 eingefrorenen q̄ dieser Trajektorie; Gelenkmenge bei Schritt 20 festgelegt.",
+      "better": "lower",
+      "digits": 1
+    },
+    "openpose_to_target_deg_100": {
+      "zh": "第100步 OpenPose 遮挡骨段方向到本轨迹第20步固定二维目标方向的平均夹角；不是到后续重构目标的角距。",
+      "en": "Mean angle of masked OpenPose bone directions at step 100 to this trajectory’s fixed step-20 2D target directions, not to later reconstructed targets.",
+      "de": "Mittlerer Richtungswinkel verdeckter OpenPose-Knochen bei Schritt 100 zum festen 2D-Ziel aus Schritt 20 dieser Trajektorie, nicht zu später rekonstruierten Zielen.",
+      "better": "lower",
+      "digits": 1
+    }
+  },
+  "references": {},
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL；不改 latent。",
+        "en": "Native SDXL; no latent guidance.",
+        "de": "Natives SDXL ohne Latent-Guidance."
+      },
+      "n": 8,
+      "source_batch": "washout_20261117_1558",
+      "source_tag": "B0_sdxl_baseline",
+      "metrics": {
+        "dist_to_frozen_deg_55": 23.795981884002686,
+        "dist_to_frozen_deg_100": 27.16970956325531,
+        "openpose_to_target_deg_100": 32.673033751405704,
+        "closer_fraction": 0.15277777777777776,
+        "final_mask_error_diag": 0.04307007797274001
+      },
+      "metric_n": {
+        "dist_to_frozen_deg_55": 8,
+        "dist_to_frozen_deg_100": 8,
+        "openpose_to_target_deg_100": 7,
+        "closer_fraction": 8,
+        "final_mask_error_diag": 6
+      }
+    },
+    {
+      "id": "T1_moving_direct",
+      "short": "T1",
+      "desc": {
+        "zh": "每次重算老师；可见 Spatial + Direct。",
+        "en": "Recomputed teacher; visible Spatial + Direct.",
+        "de": "Neu berechneter Lehrer; sichtbares Spatial + Direct."
+      },
+      "n": 8,
+      "source_batch": "washout_20261117_1558",
+      "source_tag": "W1_direct_every5",
+      "metrics": {
+        "dist_to_frozen_deg_55": 25.025864005088806,
+        "dist_to_frozen_deg_100": 27.158947825431824,
+        "openpose_to_target_deg_100": 63.251902225672815,
+        "closer_fraction": 0.18055555555555555,
+        "final_mask_error_diag": 0.030151489333495984
+      },
+      "metric_n": {
+        "dist_to_frozen_deg_55": 8,
+        "dist_to_frozen_deg_100": 8,
+        "openpose_to_target_deg_100": 8,
+        "closer_fraction": 8,
+        "final_mask_error_diag": 6
+      }
+    },
+    {
+      "id": "T2_frozen_direct",
+      "short": "T2",
+      "desc": {
+        "zh": "第20步冻结老师；可见 Spatial + Direct。",
+        "en": "Teacher frozen at step 20; visible Spatial + Direct.",
+        "de": "Lehrer ab Schritt 20 eingefroren; sichtbares Spatial + Direct."
+      },
+      "n": 8,
+      "source_batch": "frozen_teacher_20261118_0225",
+      "source_tag": "T2_frozen_direct",
+      "metrics": {
+        "dist_to_frozen_deg_55": 21.675652891397476,
+        "dist_to_frozen_deg_100": 22.944372951984406,
+        "openpose_to_target_deg_100": 61.54180472251621,
+        "closer_fraction": 0.06944444444444445,
+        "final_mask_error_diag": 0.026958681211859098
+      },
+      "metric_n": {
+        "dist_to_frozen_deg_55": 8,
+        "dist_to_frozen_deg_100": 8,
+        "openpose_to_target_deg_100": 8,
+        "closer_fraction": 8,
+        "final_mask_error_diag": 6
+      }
+    },
+    {
+      "id": "T3_frozen_openpose_spatial",
+      "short": "T3",
+      "desc": {
+        "zh": "第20步起：OpenPose + 冻结老师转角，整图 Spatial。",
+        "en": "From step 20: OpenPose + frozen-teacher turns, full-image Spatial.",
+        "de": "Ab Schritt 20: OpenPose + Drehwinkel des eingefrorenen Lehrers, ganzes Bild mit Spatial."
+      },
+      "n": 8,
+      "source_batch": "frozen_teacher_20261118_0225",
+      "source_tag": "T3_frozen_openpose_spatial",
+      "metrics": {
+        "dist_to_frozen_deg_55": 27.15800040960312,
+        "dist_to_frozen_deg_100": 25.946889877319336,
+        "openpose_to_target_deg_100": 43.64046987360253,
+        "closer_fraction": 0.3333333333333333,
+        "final_mask_error_diag": 0.03733354336874052
+      },
+      "metric_n": {
+        "dist_to_frozen_deg_55": 8,
+        "dist_to_frozen_deg_100": 8,
+        "openpose_to_target_deg_100": 8,
+        "closer_fraction": 8,
+        "final_mask_error_diag": 6
+      }
+    }
+  ]
+}

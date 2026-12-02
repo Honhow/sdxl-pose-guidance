@@ -1,0 +1,3439 @@
+{
+  "reconciliation": [
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "closer_fraction",
+      "mean": 0.15277777777777776,
+      "source": 0.15277777777777776,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "gap_to_previous_teacher_deg",
+      "mean": 13.715340617630215,
+      "source": 13.715340617630217,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "teacher_correction_deg",
+      "mean": 7.784204716980458,
+      "source": 7.784204716980458,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "direct_drop_pct_median",
+      "mean": null,
+      "source": null,
+      "n": 0,
+      "ok": true
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "final_mask_error_diag",
+      "mean": 0.04307007797274001,
+      "source": 0.04307007797274001,
+      "n": 6,
+      "ok": true
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "openpose_turn_10_100",
+      "mean": 67.93256325684949,
+      "source": 67.93256325684949,
+      "n": 5,
+      "ok": true
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "openpose_turn_30_100",
+      "mean": 50.29170030253299,
+      "source": 50.29170030253299,
+      "n": 5,
+      "ok": true
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "field": "wall_minutes",
+      "mean": 6.399786102093731,
+      "source": 6.399786102093731,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "closer_fraction",
+      "mean": 0.18055555555555555,
+      "source": 0.18055555555555558,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "gap_to_previous_teacher_deg",
+      "mean": 12.37134372525745,
+      "source": 12.37134372525745,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "teacher_correction_deg",
+      "mean": 7.772654882073402,
+      "source": 7.772654882073402,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "mean": 3.7215470164652897,
+      "source": 3.7215470164652897,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "final_mask_error_diag",
+      "mean": 0.030151489333495984,
+      "source": 0.030151489333495984,
+      "n": 6,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "openpose_turn_10_100",
+      "mean": 97.67105220881975,
+      "source": 97.67105220881975,
+      "n": 6,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "openpose_turn_30_100",
+      "mean": 73.14806661354822,
+      "source": 73.14806661354822,
+      "n": 6,
+      "ok": true
+    },
+    {
+      "group": "W1_direct_every5",
+      "field": "wall_minutes",
+      "mean": 11.384809235800017,
+      "source": 11.384809235800018,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "closer_fraction",
+      "mean": 0.18055555555555558,
+      "source": 0.18055555555555558,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "gap_to_previous_teacher_deg",
+      "mean": 12.675890505313873,
+      "source": 12.675890505313873,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "teacher_correction_deg",
+      "mean": 7.6791347652673725,
+      "source": 7.6791347652673725,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "direct_drop_pct_median",
+      "mean": 9.81971361598482,
+      "source": 9.819713615984819,
+      "n": 8,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "final_mask_error_diag",
+      "mean": 0.029069756937198276,
+      "source": 0.029069756937198276,
+      "n": 6,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "openpose_turn_10_100",
+      "mean": 94.47813826980165,
+      "source": 94.47813826980165,
+      "n": 5,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "openpose_turn_30_100",
+      "mean": 49.22257175246164,
+      "source": 49.22257175246164,
+      "n": 3,
+      "ok": true
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "field": "wall_minutes",
+      "mean": 16.302244099277086,
+      "source": 16.30224409927709,
+      "n": 8,
+      "ok": true
+    }
+  ],
+  "archives": [
+    {
+      "key": "ann_430225/lower_right_region|100|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/B0_sdxl_baseline_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.007327743340283632
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9907523989677429
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9789115786552429
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 488.77020263671875
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 488.77020263671875
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4436.5234375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2592487931251526
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.002965872874483466
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        }
+      }
+    },
+    {
+      "key": "ann_430225/lower_right_region|101|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/B0_sdxl_baseline_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.00836156401783228
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9888149499893188
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9802731275558472
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 480.64984130859375
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 480.64984130859375
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4436.5234375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2536124885082245
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.0027541429735720158
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        }
+      }
+    },
+    {
+      "key": "ann_430225/lower_right_region|100|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W1_direct_every5_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.007327743340283632
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9907523989677429
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9789115786552429
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 488.77020263671875
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 488.77020263671875
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4436.5234375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2592487931251526
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.002965872874483466
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        }
+      }
+    },
+    {
+      "key": "ann_430225/lower_right_region|101|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W1_direct_every5_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.00836156401783228
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9888149499893188
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9802731275558472
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 480.64984130859375
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 480.64984130859375
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4436.5234375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2536124885082245
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.0027541429735720158
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        }
+      }
+    },
+    {
+      "key": "ann_430225/lower_right_region|100|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W3_direct_every5_inner4_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.007327743340283632
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9907523989677429
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9789115786552429
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 488.77020263671875
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 488.77020263671875
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4436.5234375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2592487931251526
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.002965872874483466
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.03282792121171951
+        }
+      }
+    },
+    {
+      "key": "ann_430225/lower_right_region|101|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W3_direct_every5_inner4_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.00836156401783228
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9888149499893188
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9802731275558472
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 480.64984130859375
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 480.64984130859375
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4436.5234375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2536124885082245
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.0027541429735720158
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": -0.04538846015930176
+        }
+      }
+    },
+    {
+      "key": "ann_477320/arm|100|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/B0_sdxl_baseline_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.07057767361402512
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9801821708679199
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9775838255882263
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.2800903320312
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.2800903320312
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3638.671875
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2220611572265625
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.024907972663640976
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        }
+      }
+    },
+    {
+      "key": "ann_477320/arm|101|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/B0_sdxl_baseline_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.06639467924833298
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9801643490791321
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.979592502117157
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.5545043945312
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.5545043945312
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3638.671875
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.22368434071540833
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.025082973763346672
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        }
+      }
+    },
+    {
+      "key": "ann_477320/arm|100|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W1_direct_every5_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.07057767361402512
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9801821708679199
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9775838255882263
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.2800903320312
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.2800903320312
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3638.671875
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2220611572265625
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.024907972663640976
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        }
+      }
+    },
+    {
+      "key": "ann_477320/arm|101|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W1_direct_every5_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.06639467924833298
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9801643490791321
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.979592502117157
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.5545043945312
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.5545043945312
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3638.671875
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.22368434071540833
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.025082973763346672
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        }
+      }
+    },
+    {
+      "key": "ann_477320/arm|100|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W3_direct_every5_inner4_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.07057767361402512
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9801821708679199
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9775838255882263
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.2800903320312
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.2800903320312
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3638.671875
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2220611572265625
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.024907972663640976
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.03439373895525932
+        }
+      }
+    },
+    {
+      "key": "ann_477320/arm|101|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W3_direct_every5_inner4_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.06639467924833298
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9801643490791321
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.979592502117157
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.5545043945312
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 526.5545043945312
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3638.671875
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.22368434071540833
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.025082973763346672
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.034955937415361404
+        }
+      }
+    },
+    {
+      "key": "ann_422536/arm|100|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/B0_sdxl_baseline_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.10023091733455658
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9876748323440552
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9847663640975952
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.7310180664062
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.7310180664062
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3281.25
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2840048372745514
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.021460166200995445
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        }
+      }
+    },
+    {
+      "key": "ann_422536/arm|101|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/B0_sdxl_baseline_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.09524965286254883
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9882656335830688
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9851217269897461
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.799560546875
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.799560546875
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3281.25
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.29917478561401367
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.02244541049003601
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        }
+      }
+    },
+    {
+      "key": "ann_422536/arm|100|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W1_direct_every5_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.10023091733455658
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9876748323440552
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9847663640975952
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.7310180664062
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.7310180664062
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3281.25
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2840048372745514
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.021460166200995445
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        }
+      }
+    },
+    {
+      "key": "ann_422536/arm|101|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W1_direct_every5_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.09524965286254883
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9882656335830688
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9851217269897461
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.799560546875
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.799560546875
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3281.25
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.29917478561401367
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.02244541049003601
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        }
+      }
+    },
+    {
+      "key": "ann_422536/arm|100|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W3_direct_every5_inner4_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.10023091733455658
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9876748323440552
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9847663640975952
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.7310180664062
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.7310180664062
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3281.25
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.2840048372745514
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.021460166200995445
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18837715685367584
+        }
+      }
+    },
+    {
+      "key": "ann_422536/arm|101|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W3_direct_every5_inner4_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.09524965286254883
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9882656335830688
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9851217269897461
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.799560546875
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 582.799560546875
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 3281.25
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.29917478561401367
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.02244541049003601
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.18964391946792603
+        }
+      }
+    },
+    {
+      "key": "ann_450790/leg|100|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/B0_sdxl_baseline_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.01146642118692398
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9491980671882629
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.943808376789093
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 551.56298828125
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 551.56298828125
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4083.984375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.15574629604816437
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.024360861629247665
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        }
+      }
+    },
+    {
+      "key": "ann_450790/leg|101|B0_sdxl_baseline",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/B0_sdxl_baseline_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.00657646544277668
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9453701972961426
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9391574859619141
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 552.1084594726562
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 552.1084594726562
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4083.984375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.13469716906547546
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.023932358250021935
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        }
+      }
+    },
+    {
+      "key": "ann_450790/leg|100|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W1_direct_every5_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.01146642118692398
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9491980671882629
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.943808376789093
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 551.56298828125
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 551.56298828125
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4083.984375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.15574629604816437
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.024360861629247665
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        }
+      }
+    },
+    {
+      "key": "ann_450790/leg|101|W1_direct_every5",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W1_direct_every5_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.00657646544277668
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9453701972961426
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9391574859619141
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 552.1084594726562
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 552.1084594726562
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4083.984375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.13469716906547546
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.023932358250021935
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        }
+      }
+    },
+    {
+      "key": "ann_450790/leg|100|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W3_direct_every5_inner4_seed100/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.01146642118692398
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9491980671882629
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.943808376789093
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 551.56298828125
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 551.56298828125
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4083.984375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.15574629604816437
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.024360861629247665
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.09994930028915405
+        }
+      }
+    },
+    {
+      "key": "ann_450790/leg|101|W3_direct_every5_inner4",
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W3_direct_every5_inner4_seed101/hybrik_steps.npz",
+      "fields": {
+        "indices": {
+          "shape": [
+            100
+          ],
+          "dtype": "<i8",
+          "first": 0
+        },
+        "q24": {
+          "shape": [
+            100,
+            24,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.00657646544277668
+        },
+        "q0": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9453701972961426
+        },
+        "qtarget": {
+          "shape": [
+            100,
+            21,
+            4
+          ],
+          "dtype": "<f4",
+          "first": 0.9391574859619141
+        },
+        "uv0": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 552.1084594726562
+        },
+        "uvtarget": {
+          "shape": [
+            100,
+            24,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 552.1084594726562
+        },
+        "root": {
+          "shape": [
+            100,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        },
+        "focal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 4083.984375
+        },
+        "principal": {
+          "shape": [
+            100,
+            2
+          ],
+          "dtype": "<f4",
+          "first": 512
+        },
+        "beta": {
+          "shape": [
+            100,
+            10
+          ],
+          "dtype": "<f4",
+          "first": 0.13469716906547546
+        },
+        "hybrik_maxvals": {
+          "shape": [
+            100,
+            29
+          ],
+          "dtype": "<f4",
+          "first": 0.023932358250021935
+        },
+        "joints3d_hybrik": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        },
+        "joints3d_teacher": {
+          "shape": [
+            100,
+            24,
+            3
+          ],
+          "dtype": "<f4",
+          "first": 0.10081780701875687
+        }
+      }
+    }
+  ],
+  "projection": [
+    {
+      "key": "ann_430225/lower_right_region|100|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.0001322029511356959,
+      "roundedMaxErrorPx": 0.03681093691807291
+    },
+    {
+      "key": "ann_430225/lower_right_region|101|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.00012141989384417684,
+      "roundedMaxErrorPx": 0.03417396858526445
+    },
+    {
+      "key": "ann_430225/lower_right_region|100|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.00019236511042208804,
+      "roundedMaxErrorPx": 0.03780286133286381
+    },
+    {
+      "key": "ann_430225/lower_right_region|101|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.00014415466563377777,
+      "roundedMaxErrorPx": 0.03598007303526174
+    },
+    {
+      "key": "ann_430225/lower_right_region|100|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.00014539101312038838,
+      "roundedMaxErrorPx": 0.03754608191110265
+    },
+    {
+      "key": "ann_430225/lower_right_region|101|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.00011755675325275661,
+      "roundedMaxErrorPx": 0.03464057525962971
+    },
+    {
+      "key": "ann_477320/arm|100|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.0001188927372481885,
+      "roundedMaxErrorPx": 0.021680822902112595
+    },
+    {
+      "key": "ann_477320/arm|101|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.00008695092071775434,
+      "roundedMaxErrorPx": 0.020994439948879062
+    },
+    {
+      "key": "ann_477320/arm|100|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.00015941352614845528,
+      "roundedMaxErrorPx": 0.021926264863623146
+    },
+    {
+      "key": "ann_477320/arm|101|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.0001731153208197611,
+      "roundedMaxErrorPx": 0.022591168501890024
+    },
+    {
+      "key": "ann_477320/arm|100|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.00013800754982185026,
+      "roundedMaxErrorPx": 0.020573923881556766
+    },
+    {
+      "key": "ann_477320/arm|101|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.0001344891714438745,
+      "roundedMaxErrorPx": 0.02066821721064116
+    },
+    {
+      "key": "ann_422536/arm|100|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.0001484177530528541,
+      "roundedMaxErrorPx": 0.019096994820642976
+    },
+    {
+      "key": "ann_422536/arm|101|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.00006398894902304164,
+      "roundedMaxErrorPx": 0.019146003366984132
+    },
+    {
+      "key": "ann_422536/arm|100|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.00007949896439640725,
+      "roundedMaxErrorPx": 0.019309339849030493
+    },
+    {
+      "key": "ann_422536/arm|101|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.00012194953467314917,
+      "roundedMaxErrorPx": 0.01939592638382237
+    },
+    {
+      "key": "ann_422536/arm|100|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.0001320709154697397,
+      "roundedMaxErrorPx": 0.018820828258299116
+    },
+    {
+      "key": "ann_422536/arm|101|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.00011036849082302069,
+      "roundedMaxErrorPx": 0.018936257939571988
+    },
+    {
+      "key": "ann_450790/leg|100|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.00015043624455302052,
+      "roundedMaxErrorPx": 0.019850614116307952
+    },
+    {
+      "key": "ann_450790/leg|101|B0_sdxl_baseline",
+      "step": 50,
+      "maxErrorPx": 0.0001591627013795005,
+      "roundedMaxErrorPx": 0.019821008215103575
+    },
+    {
+      "key": "ann_450790/leg|100|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.0001648524235520199,
+      "roundedMaxErrorPx": 0.019986724582281568
+    },
+    {
+      "key": "ann_450790/leg|101|W1_direct_every5",
+      "step": 50,
+      "maxErrorPx": 0.00014131685003349048,
+      "roundedMaxErrorPx": 0.020682862439116434
+    },
+    {
+      "key": "ann_450790/leg|100|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.00012739042108478316,
+      "roundedMaxErrorPx": 0.02048789928403494
+    },
+    {
+      "key": "ann_450790/leg|101|W3_direct_every5_inner4",
+      "step": 50,
+      "maxErrorPx": 0.00014259226225021848,
+      "roundedMaxErrorPx": 0.01959314888085828
+    }
+  ],
+  "checks": [
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/B0_sdxl_baseline_seed100/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/B0_sdxl_baseline_seed101/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W1_direct_every5_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W1_direct_every5_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W3_direct_every5_inner4_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_430225_lower_right_region/observations/W3_direct_every5_inner4_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/B0_sdxl_baseline_seed100/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/B0_sdxl_baseline_seed101/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W1_direct_every5_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W1_direct_every5_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W3_direct_every5_inner4_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_477320_arm/observations/W3_direct_every5_inner4_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/B0_sdxl_baseline_seed100/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/B0_sdxl_baseline_seed101/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W1_direct_every5_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W1_direct_every5_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W3_direct_every5_inner4_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_422536_arm/observations/W3_direct_every5_inner4_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/B0_sdxl_baseline_seed100/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "B0_sdxl_baseline",
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/B0_sdxl_baseline_seed101/baseline_native_check.json",
+      "kind": "native",
+      "failed": 0,
+      "n": 3,
+      "pre": null,
+      "post": null,
+      "native": 0
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W1_direct_every5_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W1_direct_every5",
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W1_direct_every5_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W3_direct_every5_inner4_seed100/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    },
+    {
+      "group": "W3_direct_every5_inner4",
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "path": "../../1117/washout_20261117_1558/outputs/stage1/ann_450790_leg/observations/W3_direct_every5_inner4_seed101/washout_summary.json",
+      "kind": "direct",
+      "failed": 0,
+      "failedEvents": 0,
+      "n": 10,
+      "pre": 0,
+      "post": 0,
+      "native": null
+    }
+  ],
+  "npzRounding": {
+    "pixels": 0.05000000000001137,
+    "metres": 0.00004999999999999449
+  },
+  "pathCount": 12419
+}

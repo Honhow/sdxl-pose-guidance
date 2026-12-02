@@ -1,0 +1,32 @@
+{
+  "steps": [
+    1,
+    50,
+    100
+  ],
+  "relative_tolerance": 0.0001,
+  "relative_definition": "max(abs(eps-native)) / max(max(abs(eps)), max(abs(native)), 1e-12)",
+  "checks": [
+    {
+      "step": 1,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "check_failed": false
+    },
+    {
+      "step": 50,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "check_failed": false
+    },
+    {
+      "step": 100,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "check_failed": false
+    }
+  ],
+  "check_failed": false,
+  "max_abs_diff": 0.0,
+  "max_rel_diff": 0.0
+}

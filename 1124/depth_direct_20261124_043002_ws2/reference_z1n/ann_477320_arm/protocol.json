@@ -1,0 +1,208 @@
+{
+  "case": "ann_477320/arm",
+  "seeds": [
+    100,
+    101
+  ],
+  "methods": [
+    [
+      "Z1n_pose_depth_norm",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "Z4n_pose_depth_norm_x4",
+      "spatial",
+      "reciprocal"
+    ]
+  ],
+  "trajectories": 4,
+  "strength": 1.0,
+  "missing_rgb": [
+    0,
+    0,
+    0
+  ],
+  "steps": 100,
+  "cfg": 7.5,
+  "prompt": "frozen empty text",
+  "model": {
+    "repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+        "bytes": 246144867
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+        "bytes": 1389382884
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+        "bytes": 5135178560
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+        "bytes": 167335338
+      }
+    },
+    "snapshot": "~/.cache/huggingface/hub/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e"
+  },
+  "readout_target": "Fixed T4a pose and aligned inverse SMPL depth",
+  "visible_spatial_support_pixels": 389,
+  "pose_anchor_input": "HybrIK on black-masked available_rgb.png; dilated mask excluded",
+  "spatial_only_optimizer": "Original fresh AdamW lr .02, betas (.9,.999), eps 1e-8, weight_decay 0",
+  "fixed_visible_shape": false,
+  "fixed_visible_shape_methods": [],
+  "direct_schedules": [],
+  "active_steps": null,
+  "dose_study": null,
+  "active_steps_by_method": {
+    "Z1n_pose_depth_norm": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "Z4n_pose_depth_norm_x4": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ]
+  },
+  "guidance_window_study": false,
+  "source_skeleton_used": false,
+  "reused_archived_noise_and_conditioning": false,
+  "direct_initial_eta": 0.02,
+  "direct_line_search_trials": 12,
+  "teacher": "RDFGrad",
+  "teacher_initial_eta": 0.05,
+  "teacher_steps": 20,
+  "only_nrdf_means": "No Spatial correction; HybrIK to RDFGrad teacher to quaternion tracking VJP into latent",
+  "shared_VAE_conditioning_per_image": true,
+  "latent_noise_FP16_rounded": true,
+  "computation": "FP32 IEEE",
+  "hidden_RGB_used": false,
+  "RGB_content_repair_enabled": false,
+  "RGB_harmonization_display_only": true,
+  "recording": "All 100 raw RGB, composite RGB and readout frames; 40-60 each step for RGB OpenPose",
+  "conditioning_sha256": {
+    "context": "cdb7637775d78275a11125607ae807c95c6a162ccd592a4b38ac0a1167302db4",
+    "text_embeds": "9249aa4928dde23f8b6ec2fb2cab13b5728ec3e4f98ea9d3b190d7ec40f2b3ec",
+    "time_ids": "911558d600fc9d20a5a6b0559f78ae89b8e5c3fcf83fc58eb0c60445366871d3",
+    "mask": "7910c17f37407591567b485ccdc7c251f4321d6e125a5f25374c94282f0b1111",
+    "masked_image_latent": "ad883279b7a76c88ed7441d7cd4ccfe722240f1e49dd14da096a1463ef6dc0f8"
+  },
+  "input_sha256": "43b5bc997defc065e77e17e5fbb1f6a73154e2b9f34ff4eb5f3ca9b03f6550e3",
+  "reference_inputs": {
+    "conditioning": {
+      "source": "<ws1-batches>/depth_readout_20261122_220054_ws1/cases/ann_477320/arm/frozen_conditioning.npz",
+      "source_sha256": "5ee817550d6ba2e5a6068590909d276d2b9121c04e1655085f41a466e7b3fbc7",
+      "policy": "use_saved_tensors",
+      "max_abs_diff": {
+        "context": 0.0,
+        "text_embeds": 0.0,
+        "time_ids": 0.0,
+        "mask": 0.0,
+        "masked_image_latent": 0.0008939355611801147
+      }
+    }
+  },
+  "host_alias": "ws1",
+  "baseline_prefix_policy": {
+    "baseline_host": "ws1",
+    "cross_host": false,
+    "png_comparison": "exact SHA256",
+    "tensor_state": "pre-Euler latent and CFG epsilon"
+  },
+  "depth_readout_study": {
+    "groups": {
+      "Z1n_pose_depth_norm": {
+        "method": "spatial",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "pose_weight": 1,
+        "depth_weight": 1.0,
+        "normalize_gradients": true
+      },
+      "Z4n_pose_depth_norm_x4": {
+        "method": "spatial",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "pose_weight": 1,
+        "depth_weight": 4.0,
+        "normalize_gradients": true
+      }
+    },
+    "teacher_source": "input",
+    "baseline_case": "<ws1-batches>/depth_readout_20261122_220054_ws1/reference_b0/ann_477320_arm",
+    "visible_pose_sha256": "850902acab00261a339e475d317b8acb8d7e72ca4c47d1205897fc8d467cd97c",
+    "fixed_target_sha256": {
+      "100": "b803d87e8b41cd0f8392f5a98c74433d7dccb5b4c7d3612b34af5f0d51ec559e",
+      "101": "b803d87e8b41cd0f8392f5a98c74433d7dccb5b4c7d3612b34af5f0d51ec559e"
+    },
+    "blur_sigma": 0.0,
+    "observation": "HybrIK/NRDF every step on pre-guidance preview, isolated RNG; never used by fixed Spatial",
+    "depth_head": {
+      "feature_dims": [
+        1280,
+        1280,
+        1280,
+        640,
+        640,
+        640,
+        320,
+        320,
+        320
+      ],
+      "idxs": null,
+      "checkpoint_sha256": "2fadea2cbb3ec0bd22dc3e925966dcc51dbdbf9ec694d34cb7dc426734ea5d26",
+      "use_emb": true,
+      "head_origin": "official base-SDXL head transferred to SDXL Inpainting",
+      "control_range": [
+        -1.0,
+        1.0
+      ]
+    },
+    "teacher_npz_sha256": {
+      "100": "140a159b84410cdecbae0ca47c075aacba2e450553a8b102be476615d1490362",
+      "101": "140a159b84410cdecbae0ca47c075aacba2e450553a8b102be476615d1490362"
+    },
+    "alignment": "Detached conditional channel mean on visible body; one fit before the update",
+    "normalization": "Inverse camera depth min-max over rendered body to [-1,1]; RGB MSE per CFG branch, summed"
+  }
+}

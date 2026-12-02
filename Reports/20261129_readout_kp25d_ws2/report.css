@@ -1,0 +1,55 @@
+.wrap { max-width: 1080px; }
+.hero .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.hero .top a { color: #b6e8df; }
+.language { display: flex; gap: .35rem; }
+.language button { padding: .25rem .65rem; }
+.language button[aria-pressed="true"] { background: #b6e8df; border-color: #b6e8df; }
+.panel > :last-child { margin-bottom: 0; }
+.panel li + li { margin-top: .5rem; }
+.panel h3:not(:first-child) { margin-top: 1.2rem; }
+.training-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.7rem;
+  padding: 0;
+  list-style: none;
+}
+.training-flow li {
+  display: grid;
+  position: relative;
+  align-items: center;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: .86rem;
+  font-weight: 650;
+  text-align: center;
+}
+.panel .training-flow li { margin: 0; }
+.training-flow li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .4rem);
+  transform: translateY(-50%);
+  color: var(--accent);
+}
+.method-table table { table-layout: fixed; min-width: 520px; }
+.method-table td, .method-table th { text-align: left; white-space: normal; vertical-align: top; }
+.method-table th:first-child { width: 20%; }
+.results-table thead th { white-space: normal; }
+.results-table tbody tr:first-child { background: var(--soft); font-weight: 650; }
+.trace-chart { overflow-x: auto; color: var(--muted); }
+.trace-chart svg { min-width: 540px; fill: currentColor; font-size: 15px; }
+.chart-grid line { stroke: var(--line); }
+.swatch.dashed { height: 0; background: none; border-top: 3px dashed var(--group-color); }
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.case-grid figure { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.case-grid figcaption { margin: 0; padding: .25rem .65rem; background: var(--soft); font-weight: 650; }
+.case-grid a { display: block; cursor: zoom-in; }
+.case-grid a:focus-visible { outline-offset: -3px; }
+@media (max-width: 700px) {
+  .training-flow { grid-template-columns: 1fr; gap: 1.25rem; }
+  .training-flow li:not(:last-child)::after { content: '↓'; top: 100%; left: 50%; transform: translateX(-50%); }
+}

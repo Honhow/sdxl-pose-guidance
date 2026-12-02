@@ -1,0 +1,299 @@
+{
+  "id": "20261122_depth_readout_ws1",
+  "experiment": "20261122_depth_readout",
+  "date": "2026-11-22",
+  "status": "final",
+  "title": {
+    "zh": "ws1 · SDXL 深度 readout",
+    "en": "ws1 · SDXL depth readout",
+    "de": "ws1 · SDXL-Tiefen-Readout"
+  },
+  "question": {
+    "zh": "从 T4a 出发，加上官方深度头，补出的遮挡肢体能否更接近老师的三维方向，同时保持画面自然？",
+    "en": "Can adding the released depth head to T4a bring reconstructed limbs closer to the teacher’s 3D directions while keeping the images natural?",
+    "de": "Bringt der veröffentlichte Tiefenkopf die ergänzten Gliedmaßen gegenüber T4a näher an die 3D-Richtungen des Lehrers und bleiben die Bilder dabei natürlich?"
+  },
+  "conclusion": {
+    "zh": "第一轮 Z0、Z1、Z4 的终图几乎完全相同，三组实际上都只受深度头引导，因此这里用 Z0 代表只用深度。 去掉网球后，Z1n 的二维方向误差最低，三维方向误差也接近 Z0，兼顾了两种方向指标。 加上深度引导后，模型容易在框内填入靠近镜头的物体。手臂、鞋和球拍都可能满足深度对形状和距离的约束。",
+    "en": "Round 1 produced nearly identical final images for Z0, Z1 and Z4, so Z0 represents the three effectively depth-only groups. Excluding tennis, Z1n has the lowest 2D direction error and stays close to Z0 in 3D, balancing both direction metrics. Depth guidance tends to make the model fill the mask with objects close to the camera. An arm, shoes or a racket can all satisfy its constraints on shape and distance.",
+    "de": "In Runde 1 lieferten Z0, Z1 und Z4 nahezu identische Endbilder. Z0 steht daher für die drei Gruppen, in denen praktisch nur die Tiefen-Guidance wirkte. Ohne Tennis erzielt Z1n den geringsten 2D-Richtungsfehler und bleibt in 3D nahe an Z0. Damit verbindet Z1n gute Werte in beiden Richtungsmaßen. Mit Tiefen-Guidance setzt das Modell häufiger Objekte nahe der Kamera in die Maske. Ein Arm, Schuhe oder ein Schläger können die Vorgaben zu Form und Abstand erfüllen."
+  },
+  "result_dir": "1123/depth_readout_20261122_220054_ws1",
+  "batch": "depth_readout_20261122_220054_ws1",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL 补图，复用。",
+        "en": "Native SDXL inpainting, reused.",
+        "de": "Unverändertes SDXL-Inpainting aus dem früheren Batch."
+      },
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "hybrik_to_fixed_target_deg": 46.979224129501056,
+        "openpose_to_fixed_target_deg": 51.051321184510186,
+        "step100_masked_quat_deg": 52.40201053038936,
+        "step100_bone_3d_deg": 46.36359482646892,
+        "step100_bone_2d_deg": 48.77388151486715,
+        "pose_drop_pct_median": null,
+        "depth_drop_pct_median": null,
+        "depth_pose_gradient_cosine": null,
+        "depth_alignment_rmse_median": null,
+        "wall_minutes": 5.162345408044429
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 5,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 0,
+        "depth_drop_pct_median": 0,
+        "depth_pose_gradient_cosine": 0,
+        "depth_alignment_rmse_median": 0,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "desc": {
+        "zh": "全图姿态 Spatial，使用第 0 步准备的固定目标，复用。",
+        "en": "Whole-image pose Spatial with a fixed target prepared at step 0, reused.",
+        "de": "Pose-Spatial auf dem gesamten Bild mit festem Ziel aus Schritt 0, aus dem früheren Batch."
+      },
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "hybrik_to_fixed_target_deg": 28.207630315534445,
+        "openpose_to_fixed_target_deg": 39.537489448343834,
+        "step100_masked_quat_deg": 51.936780597102484,
+        "step100_bone_3d_deg": 40.6388020911784,
+        "step100_bone_2d_deg": 45.435400578710755,
+        "pose_drop_pct_median": 0.6765581957266592,
+        "depth_drop_pct_median": null,
+        "depth_pose_gradient_cosine": null,
+        "depth_alignment_rmse_median": null,
+        "wall_minutes": 4.807727010483333
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 5,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 6,
+        "depth_drop_pct_median": 0,
+        "depth_pose_gradient_cosine": 0,
+        "depth_alignment_rmse_median": 0,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "Z0_depth_only",
+      "short": "Z0",
+      "desc": {
+        "zh": "只用深度项，权重 1，复用第一轮。",
+        "en": "Depth only, weight 1, reused from round 1.",
+        "de": "Nur der Tiefenterm mit Gewicht 1, übernommen aus Runde 1."
+      },
+      "source_batch": "depth_readout_20261122_175658_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.01995533833714531,
+        "hybrik_to_fixed_target_deg": 24.40989643262199,
+        "openpose_to_fixed_target_deg": 24.50253971430918,
+        "step100_masked_quat_deg": 38.368027913049524,
+        "step100_bone_3d_deg": 28.916108229743866,
+        "step100_bone_2d_deg": 32.67474285761515,
+        "pose_drop_pct_median": null,
+        "depth_drop_pct_median": 18.103381007158124,
+        "depth_pose_gradient_cosine": null,
+        "depth_alignment_rmse_median": 0.27753698943392585,
+        "wall_minutes": 4.947598701333562
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 0,
+        "depth_drop_pct_median": 6,
+        "depth_pose_gradient_cosine": 0,
+        "depth_alignment_rmse_median": 6,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "Z1n_pose_depth_norm",
+      "short": "Z1n",
+      "desc": {
+        "zh": "姿态和深度梯度分别归一化，按 1 : 1 合并。",
+        "en": "Normalize the pose and depth gradients separately and combine them at 1 : 1.",
+        "de": "Pose- und Tiefengradienten getrennt normieren und im Verhältnis 1 : 1 kombinieren."
+      },
+      "source_batch": "depth_readout_20261122_220054_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.022958805556415728,
+        "hybrik_to_fixed_target_deg": 17.542826438320258,
+        "openpose_to_fixed_target_deg": 24.935380966590518,
+        "step100_masked_quat_deg": 40.93526301624767,
+        "step100_bone_3d_deg": 26.430018134480036,
+        "step100_bone_2d_deg": 18.83291684029003,
+        "pose_drop_pct_median": 0.6316469368240273,
+        "depth_drop_pct_median": 12.047630831157896,
+        "depth_pose_gradient_cosine": 0.09962520927842661,
+        "depth_alignment_rmse_median": 0.27863916762548524,
+        "wall_minutes": 5.076879784102817
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 6,
+        "depth_drop_pct_median": 6,
+        "depth_pose_gradient_cosine": 60,
+        "depth_alignment_rmse_median": 6,
+        "wall_minutes": 6
+      }
+    },
+    {
+      "id": "Z4n_pose_depth_norm_x4",
+      "short": "Z4n",
+      "desc": {
+        "zh": "姿态和深度梯度分别归一化，按 1 : 4 合并。",
+        "en": "Normalize the pose and depth gradients separately and combine them at 1 : 4.",
+        "de": "Pose- und Tiefengradienten getrennt normieren und im Verhältnis 1 : 4 kombinieren."
+      },
+      "source_batch": "depth_readout_20261122_220054_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.020640608966089328,
+        "hybrik_to_fixed_target_deg": 22.485794243265673,
+        "openpose_to_fixed_target_deg": 19.480140356882533,
+        "step100_masked_quat_deg": 37.81025503092966,
+        "step100_bone_3d_deg": 26.719792071370374,
+        "step100_bone_2d_deg": 28.802345818529528,
+        "pose_drop_pct_median": 0.5406756616282663,
+        "depth_drop_pct_median": 15.92788491948827,
+        "depth_pose_gradient_cosine": 0.2929615272591757,
+        "depth_alignment_rmse_median": 0.27790458619187053,
+        "wall_minutes": 4.97770388429425
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 6,
+        "depth_drop_pct_median": 6,
+        "depth_pose_gradient_cosine": 60,
+        "depth_alignment_rmse_median": 6,
+        "wall_minutes": 6
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "框内匹配的终图 OpenPose 关节到原图骨架的平均像素距离，除以图像对角线。",
+      "en": "Mean pixel distance from matched final-image OpenPose joints in the mask to the original-image skeleton, divided by the image diagonal.",
+      "de": "Mittlerer Pixelabstand zugeordneter OpenPose-Gelenke im Endbild zum Originalbildskelett innerhalb der Maske, geteilt durch die Bilddiagonale.",
+      "digits": 4,
+      "better": "lower"
+    },
+    "hybrik_to_fixed_target_deg": {
+      "zh": "第 100 步 HybrIK 读数到固定二维目标的匹配遮挡骨段平均夹角。",
+      "en": "Mean 2D angle between matched occluded bones in the step-100 HybrIK readout and the fixed target.",
+      "de": "Mittlerer 2D-Winkel zwischen zugeordneten verdeckten Knochen in der HybrIK-Schätzung bei Schritt 100 und im festen Ziel.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "openpose_to_fixed_target_deg": {
+      "zh": "终图 OpenPose 到固定二维目标的匹配遮挡骨段平均夹角。",
+      "en": "Mean 2D angle between matched occluded bones from OpenPose on the final image and the fixed target.",
+      "de": "Mittlerer 2D-Winkel zwischen zugeordneten verdeckten Knochen aus OpenPose im Endbild und im festen Ziel.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_masked_quat_deg": {
+      "zh": "第 100 步 HybrIK 遮挡关节旋转到固定老师的平均四元数角距。",
+      "en": "Mean quaternion angular distance from step-100 HybrIK occluded-joint rotations to the fixed teacher.",
+      "de": "Mittlerer Quaternionen-Winkelabstand der verdeckten HybrIK-Gelenkrotationen in Schritt 100 zum festen Lehrer.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_3d_deg": {
+      "zh": "第 100 步 HybrIK 遮挡骨段与固定老师的平均三维方向夹角。",
+      "en": "Mean 3D direction angle of occluded bones between step-100 HybrIK and the fixed teacher.",
+      "de": "Mittlerer 3D-Richtungswinkel verdeckter Knochen zwischen HybrIK in Schritt 100 und dem festen Lehrer.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_2d_deg": {
+      "zh": "第 100 步 HybrIK 遮挡骨段投影与固定老师投影的平均二维方向夹角。",
+      "en": "Mean 2D direction angle between the projected occluded bones in step-100 HybrIK and in the fixed teacher.",
+      "de": "Mittlerer 2D-Richtungswinkel zwischen den projizierten verdeckten Knochen der HybrIK-Schätzung in Schritt 100 und des festen Lehrers.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "pose_drop_pct_median": {
+      "zh": "逐轨迹取每次更新的姿态损失百分比降幅中位数，再对轨迹取均值。",
+      "en": "Mean across trajectories of their median per-update percentage drop in pose loss.",
+      "de": "Mittel über Trajektorien ihrer medianen prozentualen Abnahme des Posenverlusts je Update.",
+      "digits": 1,
+      "better": "none"
+    },
+    "depth_drop_pct_median": {
+      "zh": "逐轨迹取每次更新的深度损失百分比降幅中位数，再对轨迹取均值。",
+      "en": "Mean across trajectories of their median per-update percentage drop in depth loss.",
+      "de": "Mittel über Trajektorien ihrer medianen prozentualen Abnahme des Tiefenverlusts je Update.",
+      "digits": 1,
+      "better": "none"
+    },
+    "depth_pose_gradient_cosine": {
+      "zh": "在遮挡框内计算两项梯度的余弦，合并组内所有引导步后取中位数。",
+      "en": "Median cosine between the two masked gradients, pooled across all guidance updates in the group.",
+      "de": "Median des Kosinus zwischen beiden Gradienten innerhalb der Maske über alle Guidance-Updates der Gruppe.",
+      "digits": 2,
+      "better": "none"
+    },
+    "depth_alignment_rmse_median": {
+      "zh": "逐轨迹取框外身体像素上的深度拟合 RMSE 中位数，再对轨迹取均值。",
+      "en": "Mean across trajectories of their median depth-fit RMSE on body pixels outside the mask.",
+      "de": "Mittel über Trajektorien ihres medianen RMSE der Tiefenanpassung auf Körperpixeln außerhalb der Maske.",
+      "digits": 3,
+      "better": "lower"
+    },
+    "wall_minutes": {
+      "zh": "每条轨迹的实际运行时间（分钟）。",
+      "en": "Elapsed runtime per trajectory in minutes.",
+      "de": "Verstrichene Laufzeit je Trajektorie in Minuten.",
+      "digits": 1,
+      "better": "none"
+    }
+  },
+  "references": {}
+}

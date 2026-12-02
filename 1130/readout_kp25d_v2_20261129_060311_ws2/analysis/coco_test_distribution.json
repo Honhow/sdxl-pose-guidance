@@ -1,0 +1,27 @@
+{
+  "mask_counts": {
+    "all_black/100%": 2000,
+    "one_limb/20%-30%": 411,
+    "two_limbs/30%-40%": 270,
+    "one_limb/10%-20%": 538,
+    "one_limb/0%-10%": 286,
+    "two_limbs/20%-30%": 332,
+    "one_limb/30%-40%": 163
+  },
+  "swap": {
+    "selected_recipients": 500,
+    "matched_recipients": 500,
+    "matched_bones_per_step": 8497
+  },
+  "hybrik": {
+    "evaluated": 2000
+  },
+  "test_target": "COCO2014-Val EFT fit",
+  "static_teacher_step": 0,
+  "scope": "hidden bones have both endpoints under the hole; swap uses the intersection",
+  "swap_noise": "paired images receive exactly the same latent epsilon at the same Euler step",
+  "joint_pixel_scope": "on-canvas EFT joints, split by the pixel mask",
+  "joint_depth_scope": "on-canvas EFT joints, absolute pelvis-relative depth error in canvas fractions",
+  "off_canvas_test_joints": 2,
+  "off_canvas_test_fits": 1
+}

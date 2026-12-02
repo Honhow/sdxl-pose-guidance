@@ -1,0 +1,45 @@
+{
+  "trajectories": 32,
+  "steps": 3200,
+  "targetFrames": 56,
+  "relativePaths": 9805,
+  "groupCsvReconciled": true,
+  "staticPaths": 17,
+  "inMemorySmoke": {
+    "languages": 3,
+    "viewerStates": 64,
+    "targetFrames": 56,
+    "layerChecks": [
+      {
+        "step": 19,
+        "frozenLayers": 0,
+        "t3Layers": 0
+      },
+      {
+        "step": 20,
+        "frozenLayers": 4,
+        "t3Layers": 1
+      },
+      {
+        "step": 24,
+        "frozenLayers": 4,
+        "t3Layers": 1
+      },
+      {
+        "step": 25,
+        "frozenLayers": 4,
+        "t3Layers": 1
+      },
+      {
+        "step": 50,
+        "frozenLayers": 4,
+        "t3Layers": 1
+      },
+      {
+        "step": 100,
+        "frozenLayers": 4,
+        "t3Layers": 1
+      }
+    ]
+  }
+}

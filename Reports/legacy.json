@@ -1,0 +1,116 @@
+[
+  {
+    "title": "实验图片",
+    "date": "2026-11-04",
+    "date_source": "MMDD directory",
+    "url": "../1104/strength1_pictures/index.html",
+    "languages": [
+      "zh"
+    ],
+    "title_i18n": {
+      "zh": "实验图片",
+      "en": "Experiment images",
+      "de": "Versuchsbilder"
+    }
+  },
+  {
+    "title": "Spatial × Direct NRDF · 40–60 逐帧分析",
+    "date": "2026-11-06",
+    "date_source": "MMDD directory",
+    "url": "../1106/direct_decay_study/web/index.html",
+    "languages": [
+      "zh"
+    ],
+    "title_i18n": {
+      "zh": "Spatial × Direct NRDF · 40–60 逐帧分析",
+      "en": "Spatial × Direct NRDF · Frame analysis, steps 40–60",
+      "de": "Spatial × Direct NRDF · Einzelbildanalyse, Schritte 40–60"
+    }
+  },
+  {
+    "title": "Direct NRDF · 棒球手 RMS 步长对照",
+    "date": "2026-11-06",
+    "date_source": "MMDD directory",
+    "url": "../1106/direct_nrdf_rms_eta1/web/index.html",
+    "languages": [
+      "zh"
+    ],
+    "title_i18n": {
+      "zh": "Direct NRDF · 棒球手 RMS 步长对照",
+      "en": "Direct NRDF · RMS step-size comparison for baseball",
+      "de": "Direct NRDF · RMS-Schrittweitenvergleich für Baseball"
+    }
+  },
+  {
+    "title": "多图 · 双噪声 · 九组方法",
+    "date": "2026-11-06",
+    "date_source": "MMDD directory",
+    "url": "../1106/multi_image_noise_study/web/index.html",
+    "languages": [
+      "zh"
+    ],
+    "title_i18n": {
+      "zh": "多图 · 双噪声 · 九组方法",
+      "en": "Multiple images · Two noise seeds · Nine methods",
+      "de": "Mehrere Bilder · Zwei Rausch-seeds · Neun Verfahren"
+    }
+  },
+  {
+    "title": "Spatial · 棒球手遮挡区域与更新次数对照",
+    "date": "2026-11-06",
+    "date_source": "MMDD directory",
+    "url": "../1106/spatial_arm_focus_study/web/index.html",
+    "languages": [
+      "zh"
+    ],
+    "title_i18n": {
+      "zh": "Spatial · 棒球手遮挡区域与更新次数对照",
+      "en": "Spatial · Occlusion region and update-count comparison for baseball",
+      "de": "Spatial · Vergleich von Maskierungsbereich und Updateanzahl für Baseball"
+    }
+  },
+  {
+    "title": "Spatial · 从第一步开始的倒数与指数衰减",
+    "date": "2026-11-06",
+    "date_source": "MMDD directory",
+    "url": "../1106/spatial_decay_study/web/index.html",
+    "languages": [
+      "zh"
+    ],
+    "title_i18n": {
+      "zh": "Spatial · 从第一步开始的倒数与指数衰减",
+      "en": "Spatial · Reciprocal and exponential decay from step 1",
+      "de": "Spatial · Reziproker und exponentieller Abfall ab Schritt 1"
+    }
+  },
+  {
+    "title": "Spatial · AdamW 与 RMS 步长对照",
+    "date": "2026-11-06",
+    "date_source": "MMDD directory",
+    "url": "../1106/spatial_optimizer_study/web/index.html",
+    "languages": [
+      "zh"
+    ],
+    "title_i18n": {
+      "zh": "Spatial · AdamW 与 RMS 步长对照",
+      "en": "Spatial · AdamW and RMS step-size comparison",
+      "de": "Spatial · Vergleich von AdamW- und RMS-Schrittweiten"
+    }
+  },
+  {
+    "title": "固定骨长与 Direct NRDF",
+    "date": "2026-11-16",
+    "date_source": "report-data.js snapshot (directory has no MMdd component)",
+    "url": "../Masterarbeit/PoseGuidance/report/index.html",
+    "languages": [
+      "zh",
+      "en",
+      "de"
+    ],
+    "title_i18n": {
+      "zh": "固定骨长与 Direct NRDF",
+      "en": "Fixed bone lengths and Direct NRDF",
+      "de": "Feste Knochenlängen und Direct NRDF"
+    }
+  }
+]

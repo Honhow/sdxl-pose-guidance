@@ -1,0 +1,20 @@
+.panel .three-grid { grid-template-columns: repeat(3, minmax(240px, 1fr)); }
+.panel .gif-strip { grid-template-columns: repeat(5, minmax(260px, 1fr)); }
+.panel .final-overview { min-width: 880px; }
+.metrics th[scope="row"] { min-width: 13rem; }
+.metrics td { text-align: right; }
+.metrics td .subset { display: block; }
+.depth-lead { font-size: 1.1rem; }
+
+.loss-scroll { overflow-x: auto; }
+.loss-chart { display: block; width: 100%; min-width: 560px; max-width: 950px; }
+.loss-chart text { fill: #405965; font: 13px 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+.loss-chart .grid-line { stroke: #dce6e6; stroke-width: 1; }
+.loss-chart .step-tick { stroke: #a5b8ba; }
+.loss-chart .loss-line { fill: none; stroke-width: 2.3; stroke-linejoin: round; }
+.loss-chart .loss-marker { stroke-width: 1.8; }
+.loss-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0; }
+.loss-key span { font-weight: 600; }
+.loss-values { margin-top: 12px; }
+.loss-values summary { cursor: pointer; }
+.loss-values table { margin-top: 8px; }

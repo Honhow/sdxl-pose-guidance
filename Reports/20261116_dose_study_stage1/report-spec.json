@@ -1,0 +1,105 @@
+{
+  "id": "20261116_dose_study_stage1",
+  "experiment": "20261116_dose_study",
+  "date": "2026-11-17",
+  "status": "partial",
+  "title": {
+    "zh": "Direct NRDF 剂量实验 · 第一阶段",
+    "en": "Direct NRDF dose study · Stage 1",
+    "de": "Direct NRDF: Dosisstudie · Phase 1"
+  },
+  "question": {
+    "zh": "加大 Direct 剂量，姿态是否更接近老师？",
+    "en": "Does a higher Direct dose bring poses closer to the teacher?",
+    "de": "Führt eine höhere Direct-Dosis zu Posen näher am teacher?"
+  },
+  "conclusion": {
+    "zh": "C2a 的 closer 高于 C1，但 gap 未继续下降，最终误差增大；第一阶段无法区分梯度路径与目标限制。",
+    "en": "C2a raises closer relative to C1, but gap does not fall further and final error increases. Stage 1 alone cannot distinguish gradient-path from target limitations.",
+    "de": "C2a erhöht closer gegenüber C1, doch gap sinkt nicht weiter und der Endfehler steigt. Phase 1 allein trennt Grenzen des Gradientenpfads und des Ziels nicht."
+  },
+  "result_dir": "1117/dose_study_20261116_1340",
+  "batch": "dose_study_20261116_1340",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536",
+    "ann_450790"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "references": {
+    "closer_fraction": {
+      "value": [
+        0.14,
+        0.16
+      ],
+      "source": {
+        "zh": "固定骨长批次",
+        "en": "fixed bone-length batch",
+        "de": "Batch mit festen Knochenlängen"
+      }
+    },
+    "openpose_turn_10_100": {
+      "value": 50,
+      "source": {
+        "zh": "固定骨长批次",
+        "en": "fixed bone-length batch",
+        "de": "Batch mit festen Knochenlängen"
+      }
+    }
+  },
+  "metric_defs": {
+    "closer_fraction": {
+      "zh": "s=10、15、…、50 的 9 次比较中，当前 HybrIK 比上次 HybrIK 更接近上次老师的比例；仅遮挡肢体旋转关节。",
+      "en": "Fraction of 9 comparisons at s=10, 15, …, 50 in which the current HybrIK pose is closer to the previous teacher than the previous HybrIK pose; occluded-limb rotational joints only.",
+      "de": "Anteil von 9 Vergleichen bei s=10, 15, …, 50, in denen die aktuelle HybrIK-Pose näher am vorherigen teacher liegt als die vorherige HybrIK-Pose; nur Rotationsgelenke der verdeckten Extremität.",
+      "better": "higher",
+      "digits": 3
+    },
+    "gap_to_previous_teacher_deg": {
+      "zh": "当前 HybrIK 到上次老师的平均旋转角差（°），使用同样的 9 次比较。",
+      "en": "Mean rotational angular distance (°) from the current HybrIK pose to the previous teacher, over the same 9 comparisons.",
+      "de": "Mittlerer Rotationswinkelabstand (°) der aktuellen HybrIK-Pose zum vorherigen teacher über dieselben 9 Vergleiche.",
+      "better": "lower",
+      "digits": 1
+    },
+    "teacher_correction_deg": {
+      "zh": "同一步 HybrIK 到新老师的旋转角差均值；C0/C1 为 10 个记录步，C2a 为 46 个。",
+      "en": "Mean rotational distance from HybrIK to the new teacher at the same step: 10 recorded steps for C0/C1 and 46 for C2a.",
+      "de": "Mittlerer Rotationsabstand zwischen HybrIK und neuem teacher im selben Schritt: 10 protokollierte Schritte für C0/C1, 46 für C2a.",
+      "better": "none",
+      "digits": 1
+    },
+    "openpose_turn_10_100": {
+      "zh": "所选骨段在第 10 与第 100 步的 OpenPose 2D 方向夹角，范围 0–180°；描述后期转动，不等价于准确度。",
+      "en": "OpenPose 2D angle between selected bone directions at steps 10 and 100, in [0,180°]. It describes late motion, not accuracy.",
+      "de": "OpenPose-2D-Winkel zwischen ausgewählten Knochensegmenten bei Schritt 10 und 100, in [0,180°]. Beschreibt späte Bewegung, nicht Genauigkeit.",
+      "better": "none",
+      "digits": 1
+    },
+    "direct_drop_pct_median": {
+      "zh": "轨迹内 Direct 更新降幅 100×(1−loss_after/loss_before) 的中位数，再跨轨迹取均值；固定老师的四元数跟踪损失。",
+      "en": "Within-trajectory median of 100×(1−loss_after/loss_before) over Direct updates, then averaged across trajectories; quaternion tracking loss against a fixed teacher.",
+      "de": "Median von 100×(1−loss_after/loss_before) über Direct-Updates je Trajektorie, anschließend Mittelwert über Trajektorien; Quaternionen-Trackingverlust bei festem teacher.",
+      "better": "higher",
+      "digits": 1
+    },
+    "final_mask_error_diag": {
+      "zh": "最终遮挡区匹配关节到原图 OpenPose 参考的平均距离 / 图像对角线；0.03 即 3%。网球无参考。",
+      "en": "Mean distance of matched occluded joints in the final image to the original-image OpenPose reference, divided by image diagonal; 0.03 means 3%. No tennis reference is available.",
+      "de": "Mittlerer Abstand zugeordneter verdeckter Gelenke im Endbild zur OpenPose-Referenz des Originalbilds, geteilt durch die Bilddiagonale; 0.03 entspricht 3%. Für Tennis fehlt die Referenz.",
+      "better": "lower",
+      "digits": 4
+    },
+    "wall_minutes": {
+      "zh": "成功轨迹生成分钟数；不含失败重试、排队和评估。",
+      "en": "Generation time in minutes for the successful trajectory; excludes failed retries, queueing and evaluation.",
+      "de": "Generierungsdauer der erfolgreichen Trajektorie in Minuten; ohne fehlgeschlagene Wiederholungen, Wartezeit und Bewertung.",
+      "better": "lower",
+      "digits": 1
+    }
+  }
+}

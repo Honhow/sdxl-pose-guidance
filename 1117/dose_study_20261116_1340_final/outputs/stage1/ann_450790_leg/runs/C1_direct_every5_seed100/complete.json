@@ -1,0 +1,38 @@
+{
+  "case": "ann_450790/leg",
+  "tag": "C1_direct_every5_seed100",
+  "label": "C1_direct_every5",
+  "method": "direct_nrdf",
+  "seed": 100,
+  "schedule": "reciprocal",
+  "steps": 100,
+  "initial_sha256": "e7d187c667adbda78d6da9332a949b34ef29bca7dc426fc6137b42dc20ed1fa6",
+  "noise_sha256": "8f1c1155624c4fc0f320c3e268d96e2bc1bcf81da4049deed5b16dcfc62ed913",
+  "wall_seconds": 277.69227570760995,
+  "observed": {
+    "steps": 100,
+    "spatial_updates": 10,
+    "direct_updates": 10,
+    "hybrik_target_calls": 10,
+    "nrdf_teacher_calls": 10,
+    "readout_3d_updates": 0,
+    "accepted_quaternion_teacher_steps": 200,
+    "student_loaded": false,
+    "actual_torch_execution": true
+  },
+  "recorded_frames": 100,
+  "active_guidance_steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "step50_latent_sha256": "27ac28fddd8a339ddbd68230ebeaa48e6382c07933cda1f49e44f7126efc2672",
+  "final_sha256": "2c94b049158c72a140a1c98fa1f93d7015a63c3a7da2374395e471c14b4c1015"
+}

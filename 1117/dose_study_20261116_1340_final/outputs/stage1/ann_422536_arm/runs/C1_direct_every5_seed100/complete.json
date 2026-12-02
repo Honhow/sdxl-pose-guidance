@@ -1,0 +1,38 @@
+{
+  "case": "ann_422536/arm",
+  "tag": "C1_direct_every5_seed100",
+  "label": "C1_direct_every5",
+  "method": "direct_nrdf",
+  "seed": 100,
+  "schedule": "reciprocal",
+  "steps": 100,
+  "initial_sha256": "e7d187c667adbda78d6da9332a949b34ef29bca7dc426fc6137b42dc20ed1fa6",
+  "noise_sha256": "8f1c1155624c4fc0f320c3e268d96e2bc1bcf81da4049deed5b16dcfc62ed913",
+  "wall_seconds": 317.73633580002934,
+  "observed": {
+    "steps": 100,
+    "spatial_updates": 10,
+    "direct_updates": 10,
+    "hybrik_target_calls": 10,
+    "nrdf_teacher_calls": 10,
+    "readout_3d_updates": 0,
+    "accepted_quaternion_teacher_steps": 200,
+    "student_loaded": false,
+    "actual_torch_execution": true
+  },
+  "recorded_frames": 100,
+  "active_guidance_steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "step50_latent_sha256": "95becb2fcd905f9238165b8364ab6b68314b6078a652e9910dc657acf2403da9",
+  "final_sha256": "8a72b81f4e8591d6be70196db488dc5eda0777f4878b2e185e6a5d858d1df3af"
+}

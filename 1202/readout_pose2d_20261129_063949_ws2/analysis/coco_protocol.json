@@ -1,0 +1,35 @@
+{
+  "people": 2000,
+  "steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60
+  ],
+  "masks": {
+    "all_black/100%": 2000,
+    "rectangular/20%-30%": 743,
+    "rectangular/30%-40%": 433,
+    "rectangular/10%-20%": 538,
+    "rectangular/0%-10%": 286
+  },
+  "test_sha256": "12054e8f90d9b8883e10cb011f901542e1a084ac85b4764e5e8d723fb182840a",
+  "swap_recipients": 500,
+  "swap_status": {
+    "matched": 500
+  },
+  "feature_dtype": "float32",
+  "parser": "probe_readout_skeleton.parse_pose: hue bands and OpenPose tree; 128-grid pixel centers x8",
+  "joint_error": "Mean Euclidean pixels for detected on-canvas joints, with coverage per scope",
+  "swap": "Same Euler epsilon for donor/recipient, recipient conditioning preserved; common hidden joints",
+  "sparse_mse": "Mean per-person sparse MSE with foreground/background split by RGB channel value",
+  "peak_reserved_bytes": 14753464320
+}

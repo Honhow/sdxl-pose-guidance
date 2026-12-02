@@ -1,0 +1,38 @@
+{
+  "case": "ann_430225/lower_right_region",
+  "tag": "C1_direct_every5_seed101",
+  "label": "C1_direct_every5",
+  "method": "direct_nrdf",
+  "seed": 101,
+  "schedule": "reciprocal",
+  "steps": 100,
+  "initial_sha256": "bbaec55ab81df4034e840818ad67496d90f79b9bf1527e6a12e84d00d516ac06",
+  "noise_sha256": "5c9f82172a5ff82c322ee487e69d98bac791cbae941bd3749d233afe46325cee",
+  "wall_seconds": 336.21485315915197,
+  "observed": {
+    "steps": 100,
+    "spatial_updates": 10,
+    "direct_updates": 10,
+    "hybrik_target_calls": 10,
+    "nrdf_teacher_calls": 10,
+    "readout_3d_updates": 0,
+    "accepted_quaternion_teacher_steps": 200,
+    "student_loaded": false,
+    "actual_torch_execution": true
+  },
+  "recorded_frames": 100,
+  "active_guidance_steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "step50_latent_sha256": "610392a1c795b169843e6b8ac5b3b6cc9e5d838e906786d427b848c8858a78ab",
+  "final_sha256": "cbcbfa20e80a3ac239bd98f9fd8d3ba70ebc8057f947573afb2b598561b14488"
+}

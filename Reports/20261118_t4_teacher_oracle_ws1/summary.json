@@ -1,0 +1,311 @@
+{
+  "id": "20261118_t4_teacher_oracle_ws1",
+  "experiment": "20261118_t4_teacher_oracle",
+  "date": "2026-11-20",
+  "status": "final",
+  "title": {
+    "zh": "ws1 · T4 固定老师目标",
+    "en": "ws1 · T4 fixed teacher target",
+    "de": "ws1 · T4 mit festem Lehrerziel"
+  },
+  "question": {
+    "zh": "用生成前固定的骨架目标引导补图时，引导时机和损失形式如何影响肢体补全？",
+    "en": "How do guidance timing and the loss function affect limb completion with a skeleton target fixed before generation?",
+    "de": "Wie beeinflussen Guidance-Zeitplan und Verlustfunktion die Ergänzung von Gliedmaßen mit einem vor der Generierung festgelegten Skelettziel?"
+  },
+  "conclusion": {
+    "zh": "Claude 看图认为 T4a 最干净。遮挡的肢体画出来了，基本没有多余物体。棒球两枚 seed 的手臂都伸出去了，姿态比较自然。 终图误差 final_mask_error_diag（每组 n=6）从 B0 的 0.0431 降至 T4a 的 0.0241，为七组最低。T4b 为 0.0267，T4c 为 0.0259，T1h 为 0.0340，T2h 为 0.0395。T1h_front 的 0.0478 高于 B0。",
+    "en": "In Claude’s visual review, T4a produced the cleanest images. It completed the limbs with almost no extra objects. In baseball, the arm extended naturally in both seeds. Final mask error (n=6 per group) fell from 0.0431 for B0 to 0.0241 for T4a, the lowest of the seven groups. T4b scored 0.0267, T4c 0.0259, T1h 0.0340 and T2h 0.0395. T1h_front scored 0.0478, above B0.",
+    "de": "Bei Claudes Sichtprüfung lieferte T4a die saubersten Bilder. Die Gliedmaßen wurden ergänzt, und zusätzliche Objekte traten kaum auf. Im Baseballbild war der ausgestreckte Arm bei beiden Seeds recht natürlich. Der Endfehler (n=6 je Gruppe) sank von 0.0431 bei B0 auf 0.0241 bei T4a, den niedrigsten Wert der sieben Gruppen. T4b erreichte 0.0267, T4c 0.0259, T1h 0.0340 und T2h 0.0395. T1h_front lag mit 0.0478 über B0."
+  },
+  "result_dir": "1120/t4_teacher_oracle_20261119_141448_ws1",
+  "batch": "t4_teacher_oracle_20261119_141448_ws1",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536",
+    "ann_450790"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL，姿态探测只记录。",
+        "en": "Native SDXL with log-only pose probes.",
+        "de": "Natives SDXL mit rein protokollierten Posenmessungen."
+      },
+      "n": 8,
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "metrics": {
+        "final_mask_error_diag": 0.04307007797274001,
+        "hybrik_to_fixed_target_deg": 36.29177760115411,
+        "openpose_to_fixed_target_deg": 37.83564699303688,
+        "closer_fraction": null,
+        "gap_to_previous_teacher_deg": null,
+        "spatial_drop_pct_median": null,
+        "direct_drop_pct_median": null,
+        "wall_minutes": 5.082797623381248
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 7,
+        "closer_fraction": 0,
+        "gap_to_previous_teacher_deg": 0,
+        "spatial_drop_pct_median": 0,
+        "direct_drop_pct_median": 0,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "T1h_moving_direct",
+      "short": "T1h",
+      "desc": {
+        "zh": "HybrIK 可见骨架线条上的 Spatial + Direct，每个引导步重算老师。",
+        "en": "Spatial on visible HybrIK skeleton lines + Direct with a teacher recomputed at every guidance step.",
+        "de": "Spatial auf den sichtbaren HybrIK-Skelettlinien + Direct mit neu berechnetem Lehrer bei jedem Guidance-Schritt."
+      },
+      "n": 8,
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.03404740396853229,
+        "hybrik_to_fixed_target_deg": 25.713565457514555,
+        "openpose_to_fixed_target_deg": 24.025649035483987,
+        "closer_fraction": 0.09722222222222221,
+        "gap_to_previous_teacher_deg": 15.717742247713936,
+        "spatial_drop_pct_median": 0.337863025381812,
+        "direct_drop_pct_median": 4.692339136399843,
+        "wall_minutes": 6.4675025814041645
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "T1h_front",
+      "short": "T1h_front",
+      "desc": {
+        "zh": "同 T1h，引导步前密后疏。",
+        "en": "T1h with steps concentrated early.",
+        "de": "T1h mit dichterer Guidance zu Beginn."
+      },
+      "n": 8,
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.04781593269402539,
+        "hybrik_to_fixed_target_deg": 31.90560526352905,
+        "openpose_to_fixed_target_deg": 38.6952608872363,
+        "closer_fraction": 0.13888888888888887,
+        "gap_to_previous_teacher_deg": 12.443810297383202,
+        "spatial_drop_pct_median": 0.3302162637112437,
+        "direct_drop_pct_median": 4.096758419873124,
+        "wall_minutes": 6.318981078964589
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "T2h_frozen_direct",
+      "short": "T2h",
+      "desc": {
+        "zh": "同 T1h，第 20 步冻结 Direct 老师。",
+        "en": "T1h with the Direct teacher frozen at step 20.",
+        "de": "T1h mit bei Schritt 20 eingefrorenem Direct-Lehrer."
+      },
+      "n": 8,
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.039462302715726365,
+        "hybrik_to_fixed_target_deg": 27.069405935094714,
+        "openpose_to_fixed_target_deg": 27.68071539874377,
+        "closer_fraction": 0.05555555555555555,
+        "gap_to_previous_teacher_deg": 10.469433026181326,
+        "spatial_drop_pct_median": 0.3379521636885943,
+        "direct_drop_pct_median": 13.466412286263807,
+        "wall_minutes": 5.982836716379165
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "desc": {
+        "zh": "全图 Spatial，使用第 0 步的固定骨架图，无 Direct。",
+        "en": "Full-image Spatial with the fixed skeleton raster from step 0, without Direct.",
+        "de": "Spatial über das ganze Bild mit festem Skelett-Raster aus Schritt 0, ohne Direct."
+      },
+      "n": 8,
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.02411260256984948,
+        "hybrik_to_fixed_target_deg": 21.493748578533687,
+        "openpose_to_fixed_target_deg": 29.085979826840095,
+        "closer_fraction": null,
+        "gap_to_previous_teacher_deg": null,
+        "spatial_drop_pct_median": 0.6694791603009682,
+        "direct_drop_pct_median": null,
+        "wall_minutes": 5.002199758252084
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 7,
+        "closer_fraction": 0,
+        "gap_to_previous_teacher_deg": 0,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 0,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "T4b_fixed_front",
+      "short": "T4b",
+      "desc": {
+        "zh": "同 T4a，引导步前密后疏。",
+        "en": "T4a with steps concentrated early.",
+        "de": "T4a mit dichterer Guidance zu Beginn."
+      },
+      "n": 8,
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.02666805912064867,
+        "hybrik_to_fixed_target_deg": 16.244502391433628,
+        "openpose_to_fixed_target_deg": 20.918188899771998,
+        "closer_fraction": null,
+        "gap_to_previous_teacher_deg": null,
+        "spatial_drop_pct_median": 0.7404722925405268,
+        "direct_drop_pct_median": null,
+        "wall_minutes": 5.028076139837489
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "closer_fraction": 0,
+        "gap_to_previous_teacher_deg": 0,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 0,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "T4c_fixed_front_blur",
+      "short": "T4c",
+      "desc": {
+        "zh": "同 T4b，目标和 readout 先高斯模糊（σ≈3 px）再算 MSE。",
+        "en": "T4b with Gaussian blur on both the target and the readout (σ≈3 px) before MSE.",
+        "de": "T4b mit Gauß-Weichzeichnung von Ziel und Readout (σ≈3 px) vor der MSE-Berechnung."
+      },
+      "n": 8,
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "metrics": {
+        "final_mask_error_diag": 0.025862008350605037,
+        "hybrik_to_fixed_target_deg": 16.27040377307268,
+        "openpose_to_fixed_target_deg": 35.61348020078262,
+        "closer_fraction": null,
+        "gap_to_previous_teacher_deg": null,
+        "spatial_drop_pct_median": 1.389318313098828,
+        "direct_drop_pct_median": null,
+        "wall_minutes": 5.14108141641669
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "closer_fraction": 0,
+        "gap_to_previous_teacher_deg": 0,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 0,
+        "wall_minutes": 8
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "终图 OpenPose 与原图骨架的匹配遮挡关节平均距离，除以图像对角线。",
+      "en": "Mean distance between matched occluded joints from final-image OpenPose and the original-image skeleton, divided by the image diagonal.",
+      "de": "Mittlerer Abstand zugeordneter verdeckter Gelenke zwischen OpenPose im Endbild und dem Originalbildskelett, geteilt durch die Bilddiagonale.",
+      "digits": 4,
+      "better": "lower"
+    },
+    "hybrik_to_fixed_target_deg": {
+      "zh": "第 100 步 HybrIK 预览在遮挡区与固定目标的二维骨段方向平均夹角。",
+      "en": "Mean 2D angle between matched occluded bone directions in the step-100 HybrIK preview and the fixed target.",
+      "de": "Mittlerer 2D-Winkel zwischen zugeordneten verdeckten Knochenrichtungen in der HybrIK-Vorschau bei Schritt 100 und dem festen Ziel.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "openpose_to_fixed_target_deg": {
+      "zh": "第 100 步 OpenPose 读取终图，在遮挡区与固定目标的二维骨段方向平均夹角。",
+      "en": "Mean 2D angle between matched occluded bone directions in final-image OpenPose at step 100 and the fixed target.",
+      "de": "Mittlerer 2D-Winkel zwischen zugeordneten verdeckten Knochenrichtungen von OpenPose im Endbild bei Schritt 100 und dem festen Ziel.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "closer_fraction": {
+      "zh": "引导步之间，HybrIK 比上次更接近上次老师的比例。",
+      "en": "Fraction of successive guidance checkpoints at which HybrIK is closer to the previous teacher than at the previous checkpoint.",
+      "de": "Anteil aufeinanderfolgender Guidance-Messpunkte, an denen HybrIK dem vorherigen Lehrer näher ist als am vorherigen Messpunkt.",
+      "digits": 3,
+      "better": "higher"
+    },
+    "gap_to_previous_teacher_deg": {
+      "zh": "当前 HybrIK 与上个引导步老师的遮挡关节四元数角距。",
+      "en": "Quaternion angular distance at occluded joints between current HybrIK and the teacher from the preceding guidance step.",
+      "de": "Quaternionen-Winkelabstand an verdeckten Gelenken zwischen aktuellem HybrIK und dem Lehrer des vorigen Guidance-Schritts.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "spatial_drop_pct_median": {
+      "zh": "各轨迹 Spatial 损失相对降幅的中位数，再按轨迹取均值。",
+      "en": "Mean across trajectories of their median relative Spatial loss decrease per update.",
+      "de": "Mittelwert über die Trajektorien ihrer medianen relativen Spatial-Verlustabnahme pro Update.",
+      "digits": 2,
+      "better": "higher"
+    },
+    "direct_drop_pct_median": {
+      "zh": "各轨迹 Direct 姿态先验损失相对降幅的中位数，再按轨迹取均值。",
+      "en": "Mean across trajectories of their median relative Direct pose-prior loss decrease per update.",
+      "de": "Mittelwert über die Trajektorien ihrer medianen relativen Abnahme des Direct-Pose-Prior-Verlusts pro Update.",
+      "digits": 2,
+      "better": "higher"
+    },
+    "wall_minutes": {
+      "zh": "每条轨迹的平均墙钟时间（分钟）。",
+      "en": "Mean wall-clock time per trajectory in minutes.",
+      "de": "Mittlere Laufzeit je Trajektorie in Minuten.",
+      "digits": 1,
+      "better": "lower"
+    }
+  },
+  "references": {}
+}

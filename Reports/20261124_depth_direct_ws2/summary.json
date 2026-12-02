@@ -1,0 +1,349 @@
+{
+  "id": "20261124_depth_direct_ws2",
+  "experiment": "20261124_depth_direct",
+  "date": "2026-11-24",
+  "status": "final",
+  "title": {
+    "zh": "姿态与深度引导 + Direct · ws2",
+    "en": "Pose and depth guidance with Direct · ws2",
+    "de": "Posen- und Tiefenführung mit Direct · ws2"
+  },
+  "question": {
+    "zh": "比较两种 Direct 接法和逐步重算目标，并检验官方 readout 能否在引导阶段读出 2.5D 骨架。",
+    "en": "Compare two ways of adding Direct and a variant that recomputes targets. Test whether the official readouts provide a 2.5D skeleton during guidance.",
+    "de": "Zwei Varianten für Direct und die schrittweise Zielberechnung vergleichen sowie die offiziellen Readouts während der Guidance auf 2,5D-Skelette prüfen."
+  },
+  "conclusion": {
+    "zh": "seq 接近 Z1n，joint 重现球棒，移动目标减少额外球拍。渲染拟合的可见骨段二维误差约 2°，遮挡骨段为 13–30°。三维仍不可靠，加入深度会使遮挡骨段的三维方向偏差增大。",
+    "en": "Sequential Direct resembles Z1n, joint Direct brings back the bat, and moving targets reduce extra rackets. Rendering-based fitting gives 2D direction errors of about 2° for visible bones and 13–30° for occluded bones. 3D remains unreliable, and adding depth increases 3D direction errors for occluded bones.",
+    "de": "Sequenzielles Direct ähnelt Z1n, gemeinsames Direct erzeugt erneut den Baseballschläger, und bewegliche Ziele reduzieren zusätzliche Tennisschläger. Die Anpassung per Rendering ergibt 2D-Richtungsfehler von rund 2° für sichtbare und 13–30° für verdeckte Knochen. 3D bleibt unzuverlässig, und Tiefe vergrößert die 3D-Richtungsfehler verdeckter Knochen."
+  },
+  "result_dir": "1124/depth_direct_20261124_043002_ws2",
+  "batch": "depth_direct_20261124_043002_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "station": "ws1",
+      "desc": {
+        "zh": "原始 SDXL 补图 · 无引导",
+        "en": "Native SDXL inpainting · No guidance",
+        "de": "Natives SDXL-Inpainting · Keine Guidance"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "step100_bone_2d_deg": 48.77388151486715,
+        "step100_bone_3d_deg": 46.36359482646892,
+        "step100_masked_quat_deg": 52.40201053038936,
+        "final_mask_error_diag_without_tennis": 0.0545823139066564,
+        "step100_bone_2d_deg_without_tennis": 51.46440780162811,
+        "step100_bone_3d_deg_without_tennis": 52.10348710969687,
+        "step100_masked_quat_deg_without_tennis": 56.140052185388924
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "第 0 步固定姿态 · 姿态 Spatial，框内 RMS 步长 1/s",
+        "en": "Fixed step-0 pose · Pose Spatial, masked RMS step size 1/s",
+        "de": "Feste Pose aus Schritt 0 · Pose-Spatial, RMS-Schrittweite 1/s in der Maske"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "step100_bone_2d_deg": 45.435400578710755,
+        "step100_bone_3d_deg": 40.6388020911784,
+        "step100_masked_quat_deg": 51.936780597102484,
+        "final_mask_error_diag_without_tennis": 0.026528368831366868,
+        "step100_bone_2d_deg_without_tennis": 10.055731991926828,
+        "step100_bone_3d_deg_without_tennis": 22.262303128368256,
+        "step100_masked_quat_deg_without_tennis": 36.09950501713662
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "Z1n_pose_depth_norm",
+      "short": "Z1n",
+      "source_batch": "depth_readout_20261122_220054_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "第 0 步固定姿态和逆深度 · 姿态和深度梯度各除以框内 RMS 后相加，合成方向走 1/s。",
+        "en": "Fixed step-0 pose and inverse depth · Divide each pose and depth gradient by its masked RMS, sum them, and take a step of size 1/s.",
+        "de": "Feste Pose und inverse Tiefe aus Schritt 0 · Posen- und Tiefengradient jeweils durch ihren RMS in der Maske teilen, addieren und mit Schrittweite 1/s aktualisieren."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.022958805556415728,
+        "step100_bone_2d_deg": 18.83291684029003,
+        "step100_bone_3d_deg": 26.430018134480036,
+        "step100_masked_quat_deg": 40.93526301624767,
+        "final_mask_error_diag_without_tennis": 0.022958805556415728,
+        "step100_bone_2d_deg_without_tennis": 8.706824438335994,
+        "step100_bone_3d_deg_without_tennis": 20.214197425238027,
+        "step100_masked_quat_deg_without_tennis": 32.64862339098434
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "D0_t4a_direct",
+      "short": "D0",
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "第 0 步固定姿态 · T4a 一步后接固定老师 Direct 一步。",
+        "en": "Fixed step-0 pose · One T4a step followed by one fixed-teacher Direct step.",
+        "de": "Feste Pose aus Schritt 0 · Ein T4a-Schritt, gefolgt von einem Direct-Schritt mit festem Lehrer."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.04871592362225549,
+        "step100_bone_2d_deg": 24.61631327867508,
+        "step100_bone_3d_deg": 24.101549950132124,
+        "step100_masked_quat_deg": 42.8347181632929,
+        "final_mask_error_diag_without_tennis": 0.04871592362225549,
+        "step100_bone_2d_deg_without_tennis": 20.88983628153801,
+        "step100_bone_3d_deg_without_tennis": 22.101548245356092,
+        "step100_masked_quat_deg_without_tennis": 38.76018953589594
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "ZD1n_seq",
+      "short": "ZD1n_seq",
+      "source_batch": "depth_direct_20261124_043002_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "第 0 步固定姿态和逆深度 · 先走一步 Z1n Spatial，再在更新后的 latent 上走一步 Direct。Direct 从 0.02 开始，减半回退，HybrIK 旋转损失下降才接受。",
+        "en": "Fixed step-0 pose and inverse depth · Take one Z1n Spatial step, then one Direct step from the updated latent. Direct starts at 0.02 and halves the step until the HybrIK rotation loss decreases.",
+        "de": "Feste Pose und inverse Tiefe aus Schritt 0 · Erst ein Z1n-Spatial-Schritt, dann ein Direct-Schritt auf dem aktualisierten Latent. Direct beginnt bei 0,02 und halbiert die Schrittweite, bis der HybrIK-Rotationsverlust sinkt."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.02304903190052237,
+        "step100_bone_2d_deg": 30.974031170209248,
+        "step100_bone_3d_deg": 32.95702975912913,
+        "step100_masked_quat_deg": 33.00210459837208,
+        "final_mask_error_diag_without_tennis": 0.02304903190052237,
+        "step100_bone_2d_deg_without_tennis": 10.12671560049057,
+        "step100_bone_3d_deg_without_tennis": 18.011138911473964,
+        "step100_masked_quat_deg_without_tennis": 29.261483416129245
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "ZD1n_joint",
+      "short": "ZD1n_joint",
+      "source_batch": "depth_direct_20261124_043002_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "第 0 步固定姿态和逆深度 · 在同一 latent 上计算姿态、深度和 Direct 梯度，各除以框内 RMS 后相加，合成方向走 1/s。Direct 分量约为 (1/s)/√3，无回退。",
+        "en": "Fixed step-0 pose and inverse depth · Compute pose, depth and Direct gradients at the same latent. Divide each by its masked RMS, sum them, and take a single step of size 1/s. The Direct component is about (1/s)/√3, with no backtracking.",
+        "de": "Feste Pose und inverse Tiefe aus Schritt 0 · Posen-, Tiefen- und Direct-Gradient am selben Latent berechnen, jeweils durch ihren RMS in der Maske teilen und addieren. Ein gemeinsamer Schritt mit Weite 1/s, davon ungefähr (1/s)/√3 für Direct, ohne Backtracking."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.047971252666742896,
+        "step100_bone_2d_deg": 19.214947323004406,
+        "step100_bone_3d_deg": 28.31141665951593,
+        "step100_masked_quat_deg": 37.709229893443506,
+        "final_mask_error_diag_without_tennis": 0.047971252666742896,
+        "step100_bone_2d_deg_without_tennis": 11.65192985534668,
+        "step100_bone_3d_deg_without_tennis": 26.025158580016374,
+        "step100_masked_quat_deg_without_tennis": 32.847207702193344
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "ZM1n_moving",
+      "short": "ZM1n_moving",
+      "source_batch": "depth_direct_20261124_043002_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "每个引导步重算姿态和逆深度 · H3 加深度。当前预览 → HybrIK → NRDF → 新姿态图和逆深度图，再走一步姿态＋深度 Spatial。",
+        "en": "Pose and inverse depth recomputed at each guidance step · H3 plus depth. Current preview → HybrIK → NRDF → new pose and inverse-depth maps, followed by one pose-plus-depth Spatial step.",
+        "de": "Neue Pose und inverse Tiefe bei jedem Guidance-Schritt · H3 mit Tiefe. Aktuelle Vorschau → HybrIK → NRDF → neue Posen- und inverse Tiefenkarte, gefolgt von einem gemeinsamen Spatial-Schritt."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.02481485118824352,
+        "step100_bone_2d_deg": 38.64722749590873,
+        "step100_bone_3d_deg": 40.287793894248125,
+        "step100_masked_quat_deg": 51.676394127061435,
+        "final_mask_error_diag_without_tennis": 0.02481485118824352,
+        "step100_bone_2d_deg_without_tennis": 18.631401161352795,
+        "step100_bone_3d_deg_without_tennis": 29.705160617789023,
+        "step100_masked_quat_deg_without_tennis": 39.19631171416973
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "H3_t4a_moving_nrdf",
+      "short": "H3",
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "每个引导步重算姿态 · 姿态 Spatial，框内 RMS 步长 1/s",
+        "en": "Pose recomputed at each guidance step · Pose Spatial, masked RMS step size 1/s",
+        "de": "Neue Pose bei jedem Guidance-Schritt · Pose-Spatial, RMS-Schrittweite 1/s in der Maske"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.049790505306286204,
+        "step100_bone_2d_deg": 39.515455259217156,
+        "step100_bone_3d_deg": 36.60983162068556,
+        "step100_masked_quat_deg": 44.80044623805866,
+        "final_mask_error_diag_without_tennis": 0.049790505306286204,
+        "step100_bone_2d_deg_without_tennis": 39.300850888093315,
+        "step100_bone_3d_deg_without_tennis": 37.2546537875743,
+        "step100_masked_quat_deg_without_tennis": 46.004960049695924
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "框内匹配的终图 OpenPose 关节到原图骨架的平均像素距离，除以图像对角线。",
+      "en": "Mean pixel distance from matched final-image OpenPose joints inside the mask to the original-image skeleton, divided by the image diagonal.",
+      "de": "Mittlerer Pixelabstand zugeordneter OpenPose-Gelenke im Endbild zum Originalbildskelett innerhalb der Maske, geteilt durch die Bilddiagonale.",
+      "digits": 4,
+      "better": "lower"
+    },
+    "final_mask_error_diag_without_tennis": {
+      "zh": "框内匹配的终图 OpenPose 关节到原图骨架的平均像素距离，除以图像对角线。 排除俯拍网球（430225）。",
+      "en": "Mean pixel distance from matched final-image OpenPose joints inside the mask to the original-image skeleton, divided by the image diagonal. Excludes overhead tennis (430225).",
+      "de": "Mittlerer Pixelabstand zugeordneter OpenPose-Gelenke im Endbild zum Originalbildskelett innerhalb der Maske, geteilt durch die Bilddiagonale. Ohne Tennis-Draufsicht (430225).",
+      "digits": 4,
+      "better": "lower"
+    },
+    "step100_bone_2d_deg": {
+      "zh": "第 100 步 HybrIK 遮挡骨段投影与固定老师投影的平均二维方向夹角。",
+      "en": "Mean 2D direction angle of projected occluded bones between step-100 HybrIK and the fixed teacher.",
+      "de": "Mittlerer 2D-Richtungswinkel projizierter verdeckter Knochen zwischen HybrIK bei Schritt 100 und dem festen Lehrer.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_2d_deg_without_tennis": {
+      "zh": "第 100 步 HybrIK 遮挡骨段投影与固定老师投影的平均二维方向夹角。 排除俯拍网球（430225）。",
+      "en": "Mean 2D direction angle of projected occluded bones between step-100 HybrIK and the fixed teacher. Excludes overhead tennis (430225).",
+      "de": "Mittlerer 2D-Richtungswinkel projizierter verdeckter Knochen zwischen HybrIK bei Schritt 100 und dem festen Lehrer. Ohne Tennis-Draufsicht (430225).",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_3d_deg": {
+      "zh": "第 100 步 HybrIK 遮挡骨段与固定老师的平均三维方向夹角。",
+      "en": "Mean 3D direction angle of occluded bones between step-100 HybrIK and the fixed teacher.",
+      "de": "Mittlerer 3D-Richtungswinkel verdeckter Knochen zwischen HybrIK bei Schritt 100 und dem festen Lehrer.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_3d_deg_without_tennis": {
+      "zh": "第 100 步 HybrIK 遮挡骨段与固定老师的平均三维方向夹角。 排除俯拍网球（430225）。",
+      "en": "Mean 3D direction angle of occluded bones between step-100 HybrIK and the fixed teacher. Excludes overhead tennis (430225).",
+      "de": "Mittlerer 3D-Richtungswinkel verdeckter Knochen zwischen HybrIK bei Schritt 100 und dem festen Lehrer. Ohne Tennis-Draufsicht (430225).",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_masked_quat_deg": {
+      "zh": "第 100 步 HybrIK 遮挡关节旋转到固定老师的平均四元数角距。",
+      "en": "Mean quaternion angular distance from step-100 HybrIK occluded-joint rotations to the fixed teacher.",
+      "de": "Mittlerer Quaternionen-Winkelabstand der verdeckten HybrIK-Gelenkrotationen bei Schritt 100 zum festen Lehrer.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_masked_quat_deg_without_tennis": {
+      "zh": "第 100 步 HybrIK 遮挡关节旋转到固定老师的平均四元数角距。 排除俯拍网球（430225）。",
+      "en": "Mean quaternion angular distance from step-100 HybrIK occluded-joint rotations to the fixed teacher. Excludes overhead tennis (430225).",
+      "de": "Mittlerer Quaternionen-Winkelabstand der verdeckten HybrIK-Gelenkrotationen bei Schritt 100 zum festen Lehrer. Ohne Tennis-Draufsicht (430225).",
+      "digits": 1,
+      "better": "lower"
+    }
+  },
+  "references": {}
+}

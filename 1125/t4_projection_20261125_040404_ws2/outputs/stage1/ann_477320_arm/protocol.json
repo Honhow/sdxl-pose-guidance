@@ -1,0 +1,228 @@
+{
+  "case": "ann_477320/arm",
+  "seeds": [
+    100,
+    101
+  ],
+  "methods": [
+    [
+      "T4p_fixed_projection",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "H3p_moving_projection",
+      "spatial",
+      "reciprocal"
+    ]
+  ],
+  "trajectories": 4,
+  "strength": 1.0,
+  "missing_rgb": [
+    0,
+    0,
+    0
+  ],
+  "steps": 100,
+  "cfg": 7.5,
+  "prompt": "frozen empty text",
+  "model": {
+    "repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+        "bytes": 246144867
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+        "bytes": 1389382884
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+        "bytes": 5135178560
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+        "bytes": 167335338
+      }
+    },
+    "snapshot": "<ws2-batches>/hf_cache_web_colour/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e"
+  },
+  "readout_target": "Whole-image Spatial targets specified per group",
+  "visible_spatial_support_pixels": 389,
+  "pose_anchor_input": "HybrIK on black-masked available_rgb.png; dilated mask excluded",
+  "spatial_only_optimizer": "Original fresh AdamW lr .02, betas (.9,.999), eps 1e-8, weight_decay 0",
+  "fixed_visible_shape": false,
+  "fixed_visible_shape_methods": [],
+  "direct_schedules": [],
+  "active_steps": null,
+  "dose_study": null,
+  "active_steps_by_method": {
+    "T4p_fixed_projection": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "H3p_moving_projection": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ]
+  },
+  "guidance_window_study": false,
+  "source_skeleton_used": false,
+  "reused_archived_noise_and_conditioning": false,
+  "direct_initial_eta": 0.02,
+  "direct_line_search_trials": 12,
+  "teacher": "RDFGrad",
+  "teacher_initial_eta": 0.05,
+  "teacher_steps": 20,
+  "only_nrdf_means": "No Spatial correction; HybrIK to RDFGrad teacher to quaternion tracking VJP into latent",
+  "shared_VAE_conditioning_per_image": true,
+  "latent_noise_FP16_rounded": true,
+  "computation": "FP32 IEEE",
+  "hidden_RGB_used": false,
+  "RGB_content_repair_enabled": false,
+  "RGB_harmonization_display_only": true,
+  "recording": "All 100 raw RGB, composite RGB and readout frames; 40-60 each step for RGB OpenPose",
+  "conditioning_sha256": {
+    "context": "cdb7637775d78275a11125607ae807c95c6a162ccd592a4b38ac0a1167302db4",
+    "text_embeds": "9249aa4928dde23f8b6ec2fb2cab13b5728ec3e4f98ea9d3b190d7ec40f2b3ec",
+    "time_ids": "911558d600fc9d20a5a6b0559f78ae89b8e5c3fcf83fc58eb0c60445366871d3",
+    "mask": "7910c17f37407591567b485ccdc7c251f4321d6e125a5f25374c94282f0b1111",
+    "masked_image_latent": "ad883279b7a76c88ed7441d7cd4ccfe722240f1e49dd14da096a1463ef6dc0f8"
+  },
+  "input_sha256": "43b5bc997defc065e77e17e5fbb1f6a73154e2b9f34ff4eb5f3ca9b03f6550e3",
+  "reference_inputs": {
+    "conditioning": {
+      "source": "<ws2-batches>/t4_projection_20261125_040404_ws2/cases/ann_477320/arm/frozen_conditioning.npz",
+      "source_sha256": "5ee817550d6ba2e5a6068590909d276d2b9121c04e1655085f41a466e7b3fbc7",
+      "policy": "use_saved_tensors",
+      "max_abs_diff": {
+        "context": 0.0,
+        "text_embeds": 0.0,
+        "time_ids": 0.0,
+        "mask": 0.0,
+        "masked_image_latent": 0.0
+      }
+    }
+  },
+  "host_alias": "ws2",
+  "baseline_prefix_policy": {
+    "baseline_host": "ws1",
+    "cross_host": true,
+    "png_comparison": "record RGB difference",
+    "tensor_state": "pre-Euler latent and CFG epsilon"
+  },
+  "robust_hybrik_study": {
+    "groups": {
+      "T4p_fixed_projection": {
+        "method": "spatial",
+        "schedule": "reciprocal",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "teacher_source": "projection",
+        "moving_spatial": false,
+        "direct_gate": null,
+        "initial_target_sha256": {
+          "100": "de7a72234a1e3a345d1d065ffa8cadc8e8f02266394d76051b8258a5231842df",
+          "101": "de7a72234a1e3a345d1d065ffa8cadc8e8f02266394d76051b8258a5231842df"
+        },
+        "teacher_npz_sha256": {
+          "100": "140a159b84410cdecbae0ca47c075aacba2e450553a8b102be476615d1490362",
+          "101": "140a159b84410cdecbae0ca47c075aacba2e450553a8b102be476615d1490362"
+        }
+      },
+      "H3p_moving_projection": {
+        "method": "spatial",
+        "schedule": "reciprocal",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "teacher_source": "projection",
+        "moving_spatial": true,
+        "direct_gate": null,
+        "initial_target_sha256": {
+          "100": "de7a72234a1e3a345d1d065ffa8cadc8e8f02266394d76051b8258a5231842df",
+          "101": "de7a72234a1e3a345d1d065ffa8cadc8e8f02266394d76051b8258a5231842df"
+        },
+        "teacher_npz_sha256": {
+          "100": "140a159b84410cdecbae0ca47c075aacba2e450553a8b102be476615d1490362",
+          "101": "140a159b84410cdecbae0ca47c075aacba2e450553a8b102be476615d1490362"
+        }
+      }
+    },
+    "baseline_case": "<ws2-batches>/t4_projection_20261125_040404_ws2/reference_b0/ann_477320_arm",
+    "visible_pose_sha256": "850902acab00261a339e475d317b8acb8d7e72ca4c47d1205897fc8d467cd97c",
+    "blur_sigma": 0.0,
+    "observation": "Pre-guidance HybrIK/NRDF, with separate deviations from the T4 input and consensus anchors",
+    "t4a_target_sha256": {
+      "100": "b803d87e8b41cd0f8392f5a98c74433d7dccb5b4c7d3612b34af5f0d51ec559e",
+      "101": "b803d87e8b41cd0f8392f5a98c74433d7dccb5b4c7d3612b34af5f0d51ec559e"
+    },
+    "consensus_sha256": "abd34c6261cd00dec2813410f20e5504224a1417dd7c8a1e1a5ef1533769efe7",
+    "visible_slack_px": 6.0,
+    "trust_threshold_px": 30.0,
+    "trust_rule": "Median Euclidean deviation on each reference's visible OpenPose18 joints <= threshold",
+    "moving_target": "H3 stitches the current pre-guidance NRDF projection onto the T4 input anchors",
+    "direct_gate": "D2 gates on T4 input anchors before Spatial; Direct runs after Spatial",
+    "direct_rotation_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "moving_projection_target": "H3p renders the full current pre-guidance NRDF projection"
+  }
+}

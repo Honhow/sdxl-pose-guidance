@@ -1,0 +1,13 @@
+.panel .final-overview { min-width: 960px; }
+.group-table th:nth-child(2), .group-table td:nth-child(2) {
+  max-width: none;
+  text-align: left;
+  white-space: normal;
+}
+.group-table td:nth-child(2) { min-width: 15rem; }
+.metrics th[scope="row"] { min-width: 18rem; text-align: left; white-space: normal; }
+.metrics th small { display: block; font-weight: normal; }
+.metrics td { text-align: right; }
+.target-check, #gif-grid figure { margin-inline: 0; }
+.target-check img, #gif-grid img { display: block; width: 100%; height: auto; }
+.findings li + li { margin-top: .7rem; }

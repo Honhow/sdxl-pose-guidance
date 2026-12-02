@@ -1,0 +1,61 @@
+'use strict';
+(() => {
+ const D=window.FROZEN_DATA,V=window.FROZEN_STEP_DATA,I=window.I18N,$=id=>document.getElementById(id),t=I.t,val=I.value,C=k=>val(window.FROZEN_TEXT[k]);
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=(v,d=1)=>Number.isFinite(v)?v.toFixed(d):'—';
+ const a=(p,label)=>'<a href="'+esc(p)+'">'+esc(label)+'</a>',group=id=>D.groups.find(g=>g.id===id),name=c=>val(c.label)+' · '+c.ann;
+ const table=(head,rows,cls='')=>'<div class="table-scroll"><table class="'+cls+'"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((x,i)=>(i?'<td>':'<th scope="row">')+x+(i?'</td>':'</th>')).join('')+'</tr>').join('')+'</tbody></table></div>';
+ const sel=(id,label,items,value)=>'<label>'+esc(label)+'<select id="'+id+'">'+items.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(value)===String(v)?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>';
+ const state={case:D.cases[0].id,seed:100,mode:'full'},stepState={groups:D.groups.map(g=>g.id),step:20};let viewer;const loaded=new Map();
+ V.loadCase=id=>{if(V.trajectories[id+'|100|'+D.groups[0].id])return Promise.resolve();if(!loaded.has(id))loaded.set(id,new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=V.caseFiles[id];s.onload=resolve;s.onerror=()=>{loaded.delete(id);s.remove();reject(Error(s.src));};document.head.appendChild(s);}));return loaded.get(id);};
+ // Report-local text adapts the shared viewer to a single frozen snapshot.
+ Object.assign(window.REPORT_TEXT,{
+ svFocus:['20–50 步','Steps 20–50','Schritte 20–50'],
+ svLegend:['浅色带：20–50步引导区间；标记：实际记录/引导；竖线：当前步。','Band: guidance interval 20–50; ticks: actual records/guidance; cursor: current step.','Band: Guidance-Intervall 20–50; Marken: tatsächliche Einträge/Guidance; Linie: aktueller Schritt.'],
+ svTeacherMode:['红色 3D 老师 / 角距模式','Red 3D teacher / angular-distance mode','Roter 3D-Lehrer / Winkelabstandsmodus'],
+ svTeacherSchedule:['二维五个图层独立；此模式切换红色3D老师及其角距。B0/T1 的冻结目标只用于分析。','The five 2D layers are independent; this mode switches the red 3D teacher and its angular distance. Frozen B0/T1 targets are analysis-only.','Die fünf 2D-Ebenen sind unabhängig; dieser Modus wechselt den roten 3D-Lehrer und seinen Winkelabstand. Eingefrorene B0/T1-Ziele dienen nur der Analyse.'],
+ svTeacherNotYet:['尚未到第20步；不显示未来冻结快照。','Before step 20; no future frozen snapshot is shown.','Vor Schritt 20; keine zukünftige eingefrorene Momentaufnahme.'],
+ svTeacherHeldFrom:['冻结快照来自第 {n} 步','Frozen snapshot from step {n}','Eingefrorene Momentaufnahme aus Schritt {n}'],
+ svTeacherLast:['第 {n} 步冻结后保持不变','Unchanged since freezing at step {n}','Seit dem Einfrieren bei Schritt {n} unverändert'],
+ svTeacherGap:['当前步到冻结 q̄ 的角距：{n}°','Current distance to frozen q̄: {n}°','Aktueller Winkelabstand zum eingefrorenen q̄: {n}°'],
+ svTeacherCurve:['到冻结 q̄ 的角距','Distance to frozen q̄','Abstand zum eingefrorenen q̄'],
+ svTeacherCurveHelp:['固定第20步 q̄；不在20步前显示冻结老师。','Fixed step-20 q̄; the frozen teacher is not shown before step 20.','Festes q̄ aus Schritt 20; vor Schritt 20 wird der eingefrorene Lehrer nicht angezeigt.'],
+ svHeldLayers:['二维图层保持各自来源；红色3D老师为冻结快照，按当前骨盆对齐。','2D layers retain their own sources; the red 3D teacher is the frozen snapshot aligned to the current pelvis.','2D-Ebenen behalten ihre Quellen; der rote 3D-Lehrer ist die eingefrorene Momentaufnahme am aktuellen Becken.']
+ });
+ function flow(){const box=(s,accent=false)=>'<span class="flow-box'+(accent?' accent':'')+'">'+esc(s)+'</span>',row=items=>'<div class="flow-line">'+items.map((x,i)=>(i?'<span class="flow-arrow" aria-hidden="true">→</span>':'')+box(x)).join('')+'</div>';return '<figure class="flow-chart" aria-label="'+esc(C('models'))+'">'+row([C('flowInput'),'SDXL · U-Net',C('flowPreview'),'HybrIK · q(s)','NRDF · teacher(s)'])+row([C('flowFreeze'),'q̄',C('flowT2'),'latent'])+row(['OpenPose + HybrIK + q̄',C('flowTurns'),C('flowTarget'),C('flowSpatial'),'latent'])+row(['U-Net features','Spatial readout','2D target → loss → ∇latent'])+'<figcaption>'+C('flowLoop')+'</figcaption></figure>';}
+ function models(){return flow()+'<div class="model-grid">'+window.FROZEN_MODELS.map(m=>'<article><h3>'+a(m.url,m.name)+'</h3><p>'+esc(val(m.text))+'</p></article>').join('')+'</div><div class="new-models"><h3>'+C('frozen')+'</h3><p>'+esc(val(window.FROZEN_NEW.frozen))+'</p><h3>'+C('construct')+'</h3><p>'+esc(val(window.FROZEN_NEW.construct))+'</p><h3>'+C('batchDifference')+'</h3><p>'+esc(C('batchNote'))+'</p><p>'+a(D.raw.find(p=>p.endsWith('host.json')),'host.json')+' · '+D.conditioning.map(r=>a(r.protocol,'protocol · '+D.cases.find(c=>c.id===r.case).ann)).join(' · ')+'</p></div><h3>'+C('groups')+'</h3><p>'+C('schedule')+'</p>'+table([t('group'),'1–19','20 / 25 / … / 50','51–100'],D.groups.map(g=>[g.short,g.short==='B0'?C('native'):C('early'),g.short==='B0'?C('native'):C('row'+g.short),C('free')]),'group-table');}
+ function findings(){return D.sentences.map(sentence=>'<p>'+esc(val(sentence))+'</p>').join('');}
+ function metrics(){return '<p>'+C('metricNote')+'</p>'+table([t('metric'),...D.groups.map(g=>g.short)],D.fields.map(f=>[esc(val(f.label))+'<small><code>'+esc(f.id)+'</code></small>',...D.groups.map(g=>{const r=D.comparison[g.id][f.id];return '<span title="ws1: '+r.ws1+'; ws2: '+r.ws2+'">'+num(r.ws1,f.digits)+' / '+num(r.ws2,f.digits)+f.unit+'</span>';})]),'metrics')+'<div class="metric-defs">'+D.fields.map(f=>'<p><strong>'+esc(val(f.label))+'：</strong>'+esc(val(D.metric_defs[f.id]))+'</p>').join('')+'</div><p>'+C('raw')+' · '+D.raw.filter(p=>p.endsWith('.csv')).map(p=>a(p,(p.includes(D.provenance.batch)?'ws1 · ':'ws2 · ')+p.split('/').at(-1))).join(' · ')+'</p>';}
+ const caseOpts=()=>D.cases.map(c=>[c.id,name(c)]),seedOpts=()=>[[100,'100'],[101,'101']];
+ function galleryControls(){return '<div class="controls">'+sel('gallery-case',t('image'),caseOpts(),state.case)+sel('gallery-seed',t('seed'),seedOpts(),state.seed)+sel('gallery-mode',t('mode'),['full','nrdf_teacher','steps040-060'].map(k=>[k,t(k)]),state.mode)+'<button id="replay-gifs" type="button">'+t('replay')+'</button></div>';}
+ function figure(m,title){return '<figure><button class="media-button" data-zoom="'+esc(m.path)+'" data-title="'+esc(title)+'"><img '+(m.kind==='final'?'loading="lazy" ':'')+'src="'+esc(m.path)+'" alt="'+esc(title)+'"></button><figcaption>'+esc(title)+' · '+a(m.path,t('original'))+'</figcaption></figure>';}
+ function gallery(){const media=kind=>D.groups.map(g=>D.media.find(m=>m.case===state.case&&m.seed===Number(state.seed)&&m.kind===kind&&m.group===g.id));$('gif-grid').innerHTML=media(state.mode).map(m=>figure(m,group(m.group).short+' · '+t(state.mode))).join('');$('final-grid').innerHTML=media('final').map(m=>figure(m,group(m.group).short+' · '+C('final'))).join('');bindZoom($('report'));}
+ function curves(){
+  const W=520,H=290,L=48,R=12,T=28,B=40,ymax=Math.ceil(Math.max(...D.curves.flatMap(r=>[...r.ws1,...r.ws2].map(p=>p.value)))/10)*10,x=n=>L+(n-1)/99*(W-L-R),y=v=>H-B-v/ymax*(H-T-B);
+  return '<p>'+C('curvesNote')+'</p><div class="chart-legend"><span>━ ws1</span><span>┄ ws2</span></div><div class="curves">'+D.groups.map(g=>{
+   const rs=D.curves.find(r=>r.group===g.id);let body='<rect x="'+x(20)+'" y="'+T+'" width="'+(x(50)-x(20))+'" height="'+(H-T-B)+'" fill="#f0c66c" opacity=".18"/>';
+   for(let j=0;j<=4;j++){const v=ymax*j/4;body+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e0e5e7"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+num(v,0)+'°</text>';}
+   for(const ws of ['ws1','ws2'])body+='<polyline points="'+rs[ws].map(r=>x(r.step)+','+y(r.value)).join(' ')+'" fill="none" stroke="'+g.color+'" stroke-width="'+(ws==='ws1'?3:2)+'" '+(ws==='ws2'?'stroke-dasharray="7 5"':'')+'><title>'+g.short+' · '+ws+'</title></polyline>';
+   body+='<line x1="'+x(20)+'" x2="'+x(20)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#7d5f2c" stroke-dasharray="2 4"/><text x="'+(x(20)+4)+'" y="18">20</text><path d="M'+L+' '+T+'V'+(H-B)+'H'+(W-R)+'" fill="none" stroke="#6b7d82"/>'+[1,20,50,75,100].map(n=>'<text x="'+x(n)+'" y="'+(H-B+18)+'" text-anchor="middle">'+n+'</text>').join('')+'<text x="'+(W/2)+'" y="'+(H-4)+'" text-anchor="middle">'+esc(t('denoiseStep'))+'</text>';
+   return '<article class="curve-card"><h4 style="color:'+g.color+'">'+g.short+' · n=8</h4><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(g.short+' · '+C('curves'))+'">'+body+'</svg></article>';
+  }).join('')+'</div>';
+ }
+ function gpuCurves(){
+  const W=620,H=300,L=60,R=18,T=24,B=40,cap=24576,max=26000,rs=D.gpu,first=rs[0].seconds,last=rs.at(-1).seconds,x=v=>L+(v-first)/(last-first)*(W-L-R),y=v=>H-B-v/max*(H-T-B);
+  return '<p>'+esc(C('gpuNote'))+'</p><div class="curves">'+[0,1].map(card=>{
+   const key='gpu'+card,color=card?'#477fc0':'#187a6c',peak=Math.max(...rs.map(r=>r[key]));let body='';
+   for(const v of [0,8192,16384])body+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e0e5e7"/><text x="'+(L-7)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>';
+   body+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(cap)+'" y2="'+y(cap)+'" stroke="#c64e4e" stroke-dasharray="6 4"/><text x="'+(W-R)+'" y="'+(y(cap)-6)+'" text-anchor="end">24 GB · 24576 MiB</text><polyline points="'+rs.map(r=>x(r.seconds)+','+y(r[key])).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2"/><path d="M'+L+' '+T+'V'+(H-B)+'H'+(W-R)+'" fill="none" stroke="#6b7d82"/>';
+   for(const fraction of [0,.25,.5,.75,1]){const r=rs[Math.round((rs.length-1)*fraction)];body+='<text x="'+x(r.seconds)+'" y="'+(H-B+22)+'" text-anchor="middle">'+r.time.slice(0,5)+'</text>';}
+   return '<article class="curve-card"><h4>GPU '+card+' · MiB</h4><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="GPU '+card+' · '+esc(C('gpu'))+'">'+body+'</svg><p>'+esc(C('peak'))+': '+peak+' MiB ('+(peak/1024).toFixed(2)+' GiB)</p></article>';
+  }).join('')+'</div><p>'+a(D.raw.find(p=>p.endsWith('gpu_mem.log')),'gpu_mem.log')+'</p>';
+ }
+ function bindZoom(root){root.querySelectorAll('[data-zoom]').forEach(e=>{e.onclick=()=>{$('dialog-title').textContent=e.dataset.title;$('dialog-image').src=e.dataset.zoom;$('dialog-image').alt=e.dataset.title;$('dialog-original').href=e.dataset.zoom;$('image-dialog').showModal();};});}
+ const section=(id,k,body)=>'<section class="panel" id="'+id+'"><h2>'+C(k)+'</h2>'+body+'</section>';
+ function render(){viewer?.destroy();$('page-title').textContent=C('title');document.title=C('title');$('page-lead').textContent=C('lead');$('page-meta').textContent=C('meta');$('page-nav').innerHTML=[['models','models'],['conclusion','conclusion'],['metrics','metrics'],['figures','figures'],['anomalies','anomalies']].map(([id,k])=>'<a href="#'+id+'">'+C(k)+'</a>').join('');
+ const figs='<h3>'+C('gifs')+'</h3>'+galleryControls()+'<div class="gallery-scroll"><div id="gif-grid" class="four-grid"></div></div><h3>'+C('viewer')+'</h3><p>'+C('viewerNote')+'</p><div id="step-viewer-root"></div><h3>'+C('final')+'</h3><div class="gallery-scroll"><div id="final-grid" class="four-grid"></div></div><h3>'+C('curves')+'</h3>'+curves()+'<h3>'+C('gpu')+'</h3>'+gpuCurves();
+ $('report').innerHTML=section('models','models',models())+section('conclusion','conclusion',findings())+section('metrics','metrics',metrics())+section('figures','figures',figs)+section('anomalies','anomalies','<p class="amber-callout">'+C('anomaly')+'</p>');$('footer').textContent=C('footer');
+ for(const [id,key]of [['gallery-case','case'],['gallery-seed','seed'],['gallery-mode','mode']])$(id).addEventListener('change',e=>{state[key]=e.target.value;gallery();});$('replay-gifs').onclick=()=>{const el=$('gif-grid');el.querySelectorAll('img').forEach(img=>{const src=img.getAttribute('src');img.removeAttribute('src');img.setAttribute('src',src);});};
+ gallery();viewer=window.StepViewer.mount($('step-viewer-root'),V,{state:stepState,idPrefix:'frozen-sv'});window.FROZEN_VIEWER=viewer;window.REPORT_READY=true;
+ }
+ $('close-dialog').addEventListener('click',()=>$('image-dialog').close());$('image-dialog').addEventListener('close',()=>$('dialog-image').removeAttribute('src'));I.onChange(render);render();
+})();

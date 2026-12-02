@@ -1,0 +1,930 @@
+[
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C0_visible_spatial_seed100_full.webp",
+    "exists": true,
+    "bytes": 2783495
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C0_visible_spatial_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1662648
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C0_visible_spatial_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2705174
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/runs/C0_visible_spatial_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 1243241
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C1_direct_every5_seed100_full.webp",
+    "exists": true,
+    "bytes": 2772412
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C1_direct_every5_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1660739
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C1_direct_every5_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2695067
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/runs/C1_direct_every5_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 1238802
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C2a_direct_each_5to50_seed100_full.webp",
+    "exists": true,
+    "bytes": 2860155
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C2a_direct_each_5to50_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 7747263
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C2a_direct_each_5to50_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2849905
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/runs/C2a_direct_each_5to50_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 1311676
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/comparison_seed100_full.webp",
+    "exists": true,
+    "bytes": 3861801
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C0_visible_spatial_seed101_full.webp",
+    "exists": true,
+    "bytes": 2768993
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C0_visible_spatial_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1634505
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C0_visible_spatial_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2712890
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/runs/C0_visible_spatial_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 1241189
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C1_direct_every5_seed101_full.webp",
+    "exists": true,
+    "bytes": 2760547
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C1_direct_every5_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1629499
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C1_direct_every5_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2702215
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/runs/C1_direct_every5_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 1240845
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C2a_direct_each_5to50_seed101_full.webp",
+    "exists": true,
+    "bytes": 2782488
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C2a_direct_each_5to50_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 7506072
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/C2a_direct_each_5to50_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2743997
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/runs/C2a_direct_each_5to50_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 1262866
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_430225_lower_right_region/gifs/comparison_seed101_full.webp",
+    "exists": true,
+    "bytes": 3784797
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C0_visible_spatial_seed100_full.webp",
+    "exists": true,
+    "bytes": 2305362
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C0_visible_spatial_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1148394
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C0_visible_spatial_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2295062
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/runs/C0_visible_spatial_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 812415
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C1_direct_every5_seed100_full.webp",
+    "exists": true,
+    "bytes": 2293541
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C1_direct_every5_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1143720
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C1_direct_every5_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2284799
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/runs/C1_direct_every5_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 811114
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C2a_direct_each_5to50_seed100_full.webp",
+    "exists": true,
+    "bytes": 2326656
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C2a_direct_each_5to50_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 5289030
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C2a_direct_each_5to50_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2309677
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/runs/C2a_direct_each_5to50_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 848599
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/comparison_seed100_full.webp",
+    "exists": true,
+    "bytes": 3321596
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C0_visible_spatial_seed101_full.webp",
+    "exists": true,
+    "bytes": 2300075
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C0_visible_spatial_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1147382
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C0_visible_spatial_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2285105
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/runs/C0_visible_spatial_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 813806
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C1_direct_every5_seed101_full.webp",
+    "exists": true,
+    "bytes": 2288483
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C1_direct_every5_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1144988
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C1_direct_every5_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2279752
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/runs/C1_direct_every5_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 814163
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C2a_direct_each_5to50_seed101_full.webp",
+    "exists": true,
+    "bytes": 2319102
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C2a_direct_each_5to50_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 5288433
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/C2a_direct_each_5to50_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2314460
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/runs/C2a_direct_each_5to50_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 850198
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_477320_arm/gifs/comparison_seed101_full.webp",
+    "exists": true,
+    "bytes": 3310522
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C0_visible_spatial_seed100_full.webp",
+    "exists": true,
+    "bytes": 2759488
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C0_visible_spatial_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1403258
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C0_visible_spatial_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2759645
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/runs/C0_visible_spatial_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 669191
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C1_direct_every5_seed100_full.webp",
+    "exists": true,
+    "bytes": 2749998
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C1_direct_every5_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1402597
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C1_direct_every5_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2748461
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/runs/C1_direct_every5_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 669581
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C2a_direct_each_5to50_seed100_full.webp",
+    "exists": true,
+    "bytes": 2760648
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C2a_direct_each_5to50_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 6460655
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C2a_direct_each_5to50_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2757812
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/runs/C2a_direct_each_5to50_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 669894
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/comparison_seed100_full.webp",
+    "exists": true,
+    "bytes": 4273706
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C0_visible_spatial_seed101_full.webp",
+    "exists": true,
+    "bytes": 2745080
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C0_visible_spatial_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1397431
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C0_visible_spatial_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2734650
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/runs/C0_visible_spatial_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 664381
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C1_direct_every5_seed101_full.webp",
+    "exists": true,
+    "bytes": 2737393
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C1_direct_every5_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1396445
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C1_direct_every5_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2727648
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/runs/C1_direct_every5_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 664012
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C2a_direct_each_5to50_seed101_full.webp",
+    "exists": true,
+    "bytes": 2749770
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C2a_direct_each_5to50_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 6443481
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/C2a_direct_each_5to50_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2744148
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/runs/C2a_direct_each_5to50_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 665291
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_422536_arm/gifs/comparison_seed101_full.webp",
+    "exists": true,
+    "bytes": 4262973
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C0_visible_spatial_seed100_full.webp",
+    "exists": true,
+    "bytes": 2109528
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C0_visible_spatial_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1046256
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C0_visible_spatial_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2105560
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/runs/C0_visible_spatial_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 702972
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C1_direct_every5_seed100_full.webp",
+    "exists": true,
+    "bytes": 2100497
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C1_direct_every5_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1045542
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C1_direct_every5_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2096045
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/runs/C1_direct_every5_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 702185
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C2a_direct_each_5to50_seed100_full.webp",
+    "exists": true,
+    "bytes": 2104862
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C2a_direct_each_5to50_seed100_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 4806144
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C2a_direct_each_5to50_seed100_steps040-060.webp",
+    "exists": true,
+    "bytes": 2102909
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/runs/C2a_direct_each_5to50_seed100/final_composited.jpg",
+    "exists": true,
+    "bytes": 715031
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/comparison_seed100_full.webp",
+    "exists": true,
+    "bytes": 3189911
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C0_visible_spatial_seed101_full.webp",
+    "exists": true,
+    "bytes": 2111865
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C0_visible_spatial_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1053501
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C0_visible_spatial_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2107489
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C0_visible_spatial",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/runs/C0_visible_spatial_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 702635
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C1_direct_every5_seed101_full.webp",
+    "exists": true,
+    "bytes": 2103013
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C1_direct_every5_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 1051324
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C1_direct_every5_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2102780
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C1_direct_every5",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/runs/C1_direct_every5_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 702193
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "full",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C2a_direct_each_5to50_seed101_full.webp",
+    "exists": true,
+    "bytes": 2101264
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "nrdf_teacher",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C2a_direct_each_5to50_seed101_nrdf_teacher.webp",
+    "exists": true,
+    "bytes": 4834190
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "steps040-060",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/C2a_direct_each_5to50_seed101_steps040-060.webp",
+    "exists": true,
+    "bytes": 2098855
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "C2a_direct_each_5to50",
+    "kind": "final",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/runs/C2a_direct_each_5to50_seed101/final_composited.jpg",
+    "exists": true,
+    "bytes": 706909
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "kind": "comparison",
+    "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/gifs/comparison_seed101_full.webp",
+    "exists": true,
+    "bytes": 3189754
+  }
+]

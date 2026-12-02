@@ -1,0 +1,343 @@
+{
+  "id": "20261126_hidden_nrdf_ws2",
+  "experiment": "20261126_hidden_nrdf",
+  "date": "2026-11-26",
+  "status": "final",
+  "title": {
+    "zh": "导师 TODO：NRDF 只改被遮挡关节 + 缝合",
+    "en": "Supervisor TODO: occluded-only NRDF and pose stitching",
+    "de": "Betreuer-TODO: NRDF nur für verdeckte Gelenke und kombinierte Posen"
+  },
+  "question": {
+    "zh": "移动老师为什么不稳？NRDF 改动可见关节是原因吗？",
+    "en": "Why is the moving teacher unstable? Do NRDF updates to visible joints cause the instability?",
+    "de": "Warum ist der dynamische Teacher instabil? Liegt es daran, dass NRDF sichtbare Gelenke verändert?"
+  },
+  "conclusion": {
+    "zh": "最终误差仅用有原图骨架的棒球计算（每组 n=2，仅供参考）。B0 0.085、T4a 0.034、H3 0.069、D0 0.076。P0/P1/P2 为 0.067/0.069/0.070，S0/S1/S2 为 0.071/0.075/0.073。六个新组与 H3 接近，T4a 的误差最低。可见旋转归零后仍复现了缺臂，证据指向预览里的遮挡读数。基于输入图的固定老师 T4a 在本批对比中表现最好。",
+    "en": "Final error is available only for baseball, which has an original-image skeleton (n=2 per group, for reference). B0 scored 0.085, T4a 0.034, H3 0.069 and D0 0.076. P0/P1/P2 scored 0.067/0.069/0.070 and S0/S1/S2 scored 0.071/0.075/0.073. All six new groups were near H3. The arm remained missing after visible rotation changes were reduced to zero, pointing to occluded rotations read from the preview. T4a, with its fixed input-image teacher, performed best in this comparison.",
+    "de": "Der Endfehler ist nur für Baseball verfügbar, da nur dort ein Skelett des Originalbilds vorliegt (n=2 pro Gruppe, als Anhaltspunkt). B0 erreicht 0,085, T4a 0,034, H3 0,069 und D0 0,076. P0/P1/P2 erreichen 0,067/0,069/0,070 und S0/S1/S2 0,071/0,075/0,073. Alle sechs neuen Gruppen liegen nahe bei H3. Der Arm fehlt auch bei 0° Änderung sichtbarer Rotationen. Das deutet auf die Schätzung der verdeckten Rotationen aus der Vorschau hin. T4a mit dem festen Teacher aus dem Eingabebild schneidet in diesem Vergleich am besten ab."
+  },
+  "result_dir": "1127/hidden_nrdf_20261126_183648_ws2",
+  "batch": "hidden_nrdf_20261126_183648_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL 基线",
+        "en": "Unguided SDXL baseline",
+        "de": "SDXL-Baseline ohne Guidance"
+      },
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "station": "ws1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.08500886790801387,
+        "visible_rotation_change_max_deg": null,
+        "teacher_correction_deg": 11.308114528656006,
+        "teacher_drift_deg": 18.102011336220635,
+        "direct_acceptance_rate": null
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 0
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "desc": {
+        "zh": "固定输入图老师，Spatial",
+        "en": "Fixed input-image teacher, Spatial",
+        "de": "Fester Teacher aus dem Eingabebild, Spatial"
+      },
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "station": "ws1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03389202288112125,
+        "visible_rotation_change_max_deg": null,
+        "teacher_correction_deg": 12.362226593494414,
+        "teacher_drift_deg": 33.4516578051779,
+        "direct_acceptance_rate": null
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 0
+      }
+    },
+    {
+      "id": "H3_t4a_moving_nrdf",
+      "short": "H3",
+      "desc": {
+        "zh": "移动 NRDF 老师，Spatial",
+        "en": "Moving NRDF teacher, Spatial",
+        "de": "Dynamischer NRDF-Teacher, Spatial"
+      },
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "station": "ws1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.06857926872289452,
+        "visible_rotation_change_max_deg": null,
+        "teacher_correction_deg": 10.197208547592163,
+        "teacher_drift_deg": 17.27511082755195,
+        "direct_acceptance_rate": null
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 0
+      }
+    },
+    {
+      "id": "D0_t4a_direct",
+      "short": "D0",
+      "desc": {
+        "zh": "固定输入图老师，Spatial + Direct",
+        "en": "Fixed input-image teacher, Spatial + Direct",
+        "de": "Fester Teacher aus dem Eingabebild, Spatial + Direct"
+      },
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "station": "ws1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07630267803748891,
+        "visible_rotation_change_max_deg": null,
+        "teacher_correction_deg": 59.992029142379764,
+        "teacher_drift_deg": 0,
+        "direct_acceptance_rate": 1
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 4
+      }
+    },
+    {
+      "id": "P0",
+      "short": "P0",
+      "desc": {
+        "zh": "Idea 2 并行 · 现有 NRDF，使用软可见锚点，允许更新全部 21 个旋转。",
+        "en": "Idea 2 parallel · Existing NRDF with soft visible anchors. All 21 rotations can be updated.",
+        "de": "Idea 2 parallel · Bisheriges NRDF mit weichen Ankern an sichtbaren Gelenken. Alle 21 Rotationen können sich ändern."
+      },
+      "source_batch": "hidden_nrdf_20261126_183648_ws2",
+      "station": "ws2",
+      "flow": "parallel",
+      "rule": 0,
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.0674258232298856,
+        "visible_rotation_change_max_deg": 14.024556116958022,
+        "teacher_correction_deg": 9.823574354978485,
+        "teacher_drift_deg": 21.636588797931623,
+        "direct_acceptance_rate": 1
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 4
+      }
+    },
+    {
+      "id": "P1",
+      "short": "P1",
+      "desc": {
+        "zh": "Idea 2 并行 · 仅更新遮挡旋转。其余旋转固定为本次 HybrIK 读数。",
+        "en": "Idea 2 parallel · Update only occluded rotations. Keep the remaining rotations from the current HybrIK readout.",
+        "de": "Idea 2 parallel · Nur verdeckte Rotationen aktualisieren. Die übrigen Rotationen stammen aus der aktuellen HybrIK-Schätzung."
+      },
+      "source_batch": "hidden_nrdf_20261126_183648_ws2",
+      "station": "ws2",
+      "flow": "parallel",
+      "rule": 1,
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.06947127311615978,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 20.40322507817985,
+        "teacher_drift_deg": 18.71267974005703,
+        "direct_acceptance_rate": 1
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 4
+      }
+    },
+    {
+      "id": "P2",
+      "short": "P2",
+      "desc": {
+        "zh": "Idea 2 并行 · 先缝合，再仅更新遮挡旋转。遮挡旋转取当前预览，其余旋转、根朝向、体形和相机取第 0 步输入图。",
+        "en": "Idea 2 parallel · Stitch the pose, then update only occluded rotations. Take occluded rotations from the current preview and the remaining rotations, root orientation, body shape and camera from the step-0 input.",
+        "de": "Idea 2 parallel · Pose kombinieren, dann nur verdeckte Rotationen aktualisieren. Verdeckte Rotationen stammen aus der aktuellen Vorschau. Übrige Rotationen, Wurzelausrichtung, Körperform und Kamera stammen aus dem Eingabebild bei Schritt 0."
+      },
+      "source_batch": "hidden_nrdf_20261126_183648_ws2",
+      "station": "ws2",
+      "flow": "parallel",
+      "rule": 2,
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07041811271755254,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 20.503424056724644,
+        "teacher_drift_deg": 17.161706018075346,
+        "direct_acceptance_rate": 1
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 4
+      }
+    },
+    {
+      "id": "S0",
+      "short": "S0",
+      "desc": {
+        "zh": "Idea 1 顺序 · 现有 NRDF，使用软可见锚点，允许更新全部 21 个旋转。",
+        "en": "Idea 1 sequential · Existing NRDF with soft visible anchors. All 21 rotations can be updated.",
+        "de": "Idea 1 sequenziell · Bisheriges NRDF mit weichen Ankern an sichtbaren Gelenken. Alle 21 Rotationen können sich ändern."
+      },
+      "source_batch": "hidden_nrdf_20261126_183648_ws2",
+      "station": "ws2",
+      "flow": "sequential",
+      "rule": 0,
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07065658552955281,
+        "visible_rotation_change_max_deg": 14.41164130113871,
+        "teacher_correction_deg": 10.510608055695778,
+        "teacher_drift_deg": 25.489136508251736,
+        "direct_acceptance_rate": 1
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 4
+      }
+    },
+    {
+      "id": "S1",
+      "short": "S1",
+      "desc": {
+        "zh": "Idea 1 顺序 · 仅更新遮挡旋转。其余旋转固定为本次 HybrIK 读数。",
+        "en": "Idea 1 sequential · Update only occluded rotations. Keep the remaining rotations from the current HybrIK readout.",
+        "de": "Idea 1 sequenziell · Nur verdeckte Rotationen aktualisieren. Die übrigen Rotationen stammen aus der aktuellen HybrIK-Schätzung."
+      },
+      "source_batch": "hidden_nrdf_20261126_183648_ws2",
+      "station": "ws2",
+      "flow": "sequential",
+      "rule": 1,
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07525320791465392,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 21.384196901575795,
+        "teacher_drift_deg": 21.945197673224737,
+        "direct_acceptance_rate": 1
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 4
+      }
+    },
+    {
+      "id": "S2",
+      "short": "S2",
+      "desc": {
+        "zh": "Idea 1 顺序 · 先缝合，再仅更新遮挡旋转。遮挡旋转取当前预览，其余旋转、根朝向、体形和相机取第 0 步输入图。",
+        "en": "Idea 1 sequential · Stitch the pose, then update only occluded rotations. Take occluded rotations from the current preview and the remaining rotations, root orientation, body shape and camera from the step-0 input.",
+        "de": "Idea 1 sequenziell · Pose kombinieren, dann nur verdeckte Rotationen aktualisieren. Verdeckte Rotationen stammen aus der aktuellen Vorschau. Übrige Rotationen, Wurzelausrichtung, Körperform und Kamera stammen aus dem Eingabebild bei Schritt 0."
+      },
+      "source_batch": "hidden_nrdf_20261126_183648_ws2",
+      "station": "ws2",
+      "flow": "sequential",
+      "rule": 2,
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07333465081588121,
+        "visible_rotation_change_max_deg": 0,
+        "teacher_correction_deg": 21.80587412574273,
+        "teacher_drift_deg": 20.769291712297782,
+        "direct_acceptance_rate": 1
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "visible_rotation_change_max_deg": 4,
+        "teacher_correction_deg": 4,
+        "teacher_drift_deg": 4,
+        "direct_acceptance_rate": 4
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "最终误差",
+      "en": "Final error",
+      "de": "Endfehler",
+      "digits": 3,
+      "better": "lower"
+    },
+    "visible_rotation_change_max_deg": {
+      "zh": "可见旋转最大改动 (°)",
+      "en": "Max. visible rotation change (°)",
+      "de": "Max. Änderung sichtbarer Rotationen (°)",
+      "digits": 1,
+      "better": "none"
+    },
+    "teacher_correction_deg": {
+      "zh": "老师修正角 (°)",
+      "en": "Teacher correction (°)",
+      "de": "Teacher-Korrektur (°)",
+      "digits": 1,
+      "better": "none"
+    },
+    "teacher_drift_deg": {
+      "zh": "相邻老师漂移 (°)",
+      "en": "Teacher drift (°)",
+      "de": "Drift zwischen Teachern (°)",
+      "digits": 1,
+      "better": "none"
+    },
+    "direct_acceptance_rate": {
+      "zh": "Direct 接受率",
+      "en": "Direct acceptance rate",
+      "de": "Direct-Akzeptanzrate",
+      "digits": 1,
+      "better": "higher"
+    }
+  },
+  "references": {}
+}

@@ -1,0 +1,898 @@
+[
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed100_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed101_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T1_moving_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T1_moving_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T1_moving_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/T1_moving_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T1_moving_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T1_moving_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T1_moving_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/T1_moving_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T2_frozen_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T2_frozen_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T2_frozen_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/T2_frozen_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T2_frozen_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T2_frozen_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T2_frozen_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/T2_frozen_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T3_frozen_openpose_spatial_seed100_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T3_frozen_openpose_spatial_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T3_frozen_openpose_spatial_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/T3_frozen_openpose_spatial_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T3_frozen_openpose_spatial_seed101_full.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T3_frozen_openpose_spatial_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/gifs/T3_frozen_openpose_spatial_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_430225/lower_right_region",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_430225_lower_right_region/runs/T3_frozen_openpose_spatial_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/B0_sdxl_baseline_seed100_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/B0_sdxl_baseline_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/B0_sdxl_baseline_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/B0_sdxl_baseline_seed101_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/B0_sdxl_baseline_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/B0_sdxl_baseline_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T1_moving_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T1_moving_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T1_moving_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/T1_moving_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T1_moving_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T1_moving_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T1_moving_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/T1_moving_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T2_frozen_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T2_frozen_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T2_frozen_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/T2_frozen_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T2_frozen_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T2_frozen_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T2_frozen_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/T2_frozen_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T3_frozen_openpose_spatial_seed100_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T3_frozen_openpose_spatial_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T3_frozen_openpose_spatial_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/T3_frozen_openpose_spatial_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T3_frozen_openpose_spatial_seed101_full.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T3_frozen_openpose_spatial_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/gifs/T3_frozen_openpose_spatial_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_477320/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_477320_arm/runs/T3_frozen_openpose_spatial_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/B0_sdxl_baseline_seed100_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/B0_sdxl_baseline_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/B0_sdxl_baseline_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/B0_sdxl_baseline_seed101_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/B0_sdxl_baseline_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/B0_sdxl_baseline_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T1_moving_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T1_moving_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T1_moving_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/T1_moving_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T1_moving_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T1_moving_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T1_moving_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/T1_moving_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T2_frozen_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T2_frozen_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T2_frozen_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/T2_frozen_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T2_frozen_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T2_frozen_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T2_frozen_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/T2_frozen_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T3_frozen_openpose_spatial_seed100_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T3_frozen_openpose_spatial_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T3_frozen_openpose_spatial_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/T3_frozen_openpose_spatial_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T3_frozen_openpose_spatial_seed101_full.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T3_frozen_openpose_spatial_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/gifs/T3_frozen_openpose_spatial_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_422536/arm",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_422536_arm/runs/T3_frozen_openpose_spatial_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/B0_sdxl_baseline_seed100_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/B0_sdxl_baseline_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/B0_sdxl_baseline_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/B0_sdxl_baseline_seed101_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/B0_sdxl_baseline_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/B0_sdxl_baseline_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "B0_sdxl_baseline",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T1_moving_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T1_moving_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T1_moving_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/T1_moving_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T1_moving_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T1_moving_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T1_moving_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T1_moving_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/T1_moving_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T2_frozen_direct_seed100_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T2_frozen_direct_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T2_frozen_direct_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/T2_frozen_direct_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T2_frozen_direct_seed101_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T2_frozen_direct_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T2_frozen_direct_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T2_frozen_direct",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/T2_frozen_direct_seed101/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T3_frozen_openpose_spatial_seed100_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T3_frozen_openpose_spatial_seed100_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T3_frozen_openpose_spatial_seed100_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 100,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/T3_frozen_openpose_spatial_seed100/final_composited.jpg"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "full",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T3_frozen_openpose_spatial_seed101_full.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "nrdf_teacher",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T3_frozen_openpose_spatial_seed101_nrdf_teacher.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "steps040-060",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/gifs/T3_frozen_openpose_spatial_seed101_steps040-060.webp"
+  },
+  {
+    "case": "ann_450790/leg",
+    "seed": 101,
+    "group": "T3_frozen_openpose_spatial",
+    "kind": "final",
+    "path": "../../1118/ws1_frozen_rerun_20261118_152243/outputs/stage1/ann_450790_leg/runs/T3_frozen_openpose_spatial_seed101/final_composited.jpg"
+  }
+]

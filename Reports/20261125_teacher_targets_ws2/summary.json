@@ -1,0 +1,323 @@
+{
+  "id": "20261125_teacher_targets_ws2",
+  "experiment": "20261125_teacher_targets",
+  "date": "2026-11-25",
+  "status": "final",
+  "title": {
+    "zh": "换老师做固定目标",
+    "en": "Alternative teachers for fixed targets",
+    "de": "Andere Teacher für feste Ziele"
+  },
+  "question": {
+    "zh": "基准测试里更准的老师，换进 T4a 后能让生成更好吗？",
+    "en": "Do teachers that score better in the benchmark produce better images in T4a?",
+    "de": "Erzeugen Teacher mit besseren Benchmark-Ergebnissen in T4a bessere Bilder?"
+  },
+  "conclusion": {
+    "zh": "T4r 的终图和姿态指标最好。T4m 在基准中最准，但会继承 B0 的姿态错误。HuMR 和 DPoser-X 的众数目标偏离原图，生成也没有跟上。",
+    "en": "T4r gives the best final images and pose metrics. T4m leads the benchmark but inherits pose errors from B0. HuMR and DPoser-X give offset targets that the generated poses follow poorly.",
+    "de": "T4r liefert die besten Endbilder und Pose-Kennzahlen. T4m führt im Benchmark, übernimmt aber Posefehler von B0. Die Ziele von HuMR und DPoser-X weichen vom Original ab, und die erzeugten Posen folgen ihnen nur schlecht."
+  },
+  "result_dir": "1125/teacher_targets_20261125_201015_ws2",
+  "batch": "teacher_targets_20261125_201015_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "station": "ws1",
+      "desc": {
+        "zh": "原始 SDXL，无姿态引导。",
+        "en": "Original SDXL without pose guidance.",
+        "de": "Ursprüngliches SDXL ohne Pose-Guidance."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "hybrik_final_to_fixed_target_deg": 46.96011042262069,
+        "closer_fraction": 0.2037037037037037,
+        "gap_to_previous_teacher_deg": 16.061710203135455,
+        "wall_minutes": 5.162345408044429,
+        "final_mask_error_diag_without_tennis": 0.0545823139066564,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 50.31691044486062,
+        "closer_fraction_without_tennis": 0.25,
+        "gap_to_previous_teacher_deg_without_tennis": 10.097723199261559,
+        "wall_minutes_without_tennis": 5.088702038337518
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "closer_fraction": 6,
+        "gap_to_previous_teacher_deg": 6,
+        "wall_minutes": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4,
+        "closer_fraction_without_tennis": 4,
+        "gap_to_previous_teacher_deg_without_tennis": 4,
+        "wall_minutes_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "黑框输入图由 HybrIK 读取，再经 NRDF 得到固定目标。",
+        "en": "HybrIK reads the black-masked input, then NRDF produces the fixed target.",
+        "de": "HybrIK liest das schwarz maskierte Eingabebild, anschließend liefert NRDF das feste Ziel."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "hybrik_final_to_fixed_target_deg": 28.155209843344725,
+        "closer_fraction": 0.1851851851851852,
+        "gap_to_previous_teacher_deg": 22.21604218306365,
+        "wall_minutes": 4.807727010483333,
+        "final_mask_error_diag_without_tennis": 0.026528368831366868,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 10.04730437302561,
+        "closer_fraction_without_tennis": 0.25,
+        "gap_to_previous_teacher_deg_without_tennis": 8.912250333362156,
+        "wall_minutes_without_tennis": 4.756501476545827
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "closer_fraction": 6,
+        "gap_to_previous_teacher_deg": 6,
+        "wall_minutes": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4,
+        "closer_fraction_without_tennis": 4,
+        "gap_to_previous_teacher_deg_without_tennis": 4,
+        "wall_minutes_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4r",
+      "short": "T4r",
+      "source_batch": "teacher_targets_20261125_201015_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "直接用黑框输入图上的 HybrIK 原始读数，不经 NRDF。",
+        "en": "Use the raw HybrIK estimate from the black-masked input, bypassing NRDF.",
+        "de": "Die HybrIK-Rohschätzung aus dem schwarz maskierten Eingabebild geht direkt in das Ziel ein."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.021450477437627524,
+        "hybrik_final_to_fixed_target_deg": 7.051801496575926,
+        "closer_fraction": 0.2222222222222222,
+        "gap_to_previous_teacher_deg": 12.709138539102343,
+        "wall_minutes": 6.97144378048122,
+        "final_mask_error_diag_without_tennis": 0.021450477437627524,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 8.859110362497393,
+        "closer_fraction_without_tennis": 0.3055555555555555,
+        "gap_to_previous_teacher_deg_without_tennis": 8.59272176027298,
+        "wall_minutes_without_tennis": 6.939576416480122
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "closer_fraction": 6,
+        "gap_to_previous_teacher_deg": 6,
+        "wall_minutes": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4,
+        "closer_fraction_without_tennis": 4,
+        "gap_to_previous_teacher_deg_without_tennis": 4,
+        "wall_minutes_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4m",
+      "short": "T4m",
+      "source_batch": "teacher_targets_20261125_201015_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "以两 seed 的 B0 终图的原始 HybrIK 读数取遮挡骨段方向的圆中位，沿用 input 骨长，生成两 seed 共用的目标。",
+        "en": "Build a shared target for both seeds using the circular median of each occluded bone direction from the two raw B0 final-image HybrIK estimates and the input bone lengths.",
+        "de": "Beide Seeds nutzen dasselbe Ziel aus der zirkulären Medianrichtung jedes verdeckten Knochens in den zwei B0-Rohschätzungen von HybrIK und den Knochenlängen der Eingabe."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.022831308732440186,
+        "hybrik_final_to_fixed_target_deg": 38.539006629758966,
+        "closer_fraction": 0.16666666666666666,
+        "gap_to_previous_teacher_deg": 19.062739570935566,
+        "wall_minutes": 6.84296942650528,
+        "final_mask_error_diag_without_tennis": 0.022831308732440186,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 47.46023149917822,
+        "closer_fraction_without_tennis": 0.19444444444444442,
+        "gap_to_previous_teacher_deg_without_tennis": 8.866401784949833,
+        "wall_minutes_without_tennis": 6.848872016220412
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "closer_fraction": 6,
+        "gap_to_previous_teacher_deg": 6,
+        "wall_minutes": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4,
+        "closer_fraction_without_tennis": 4,
+        "gap_to_previous_teacher_deg_without_tennis": 4,
+        "wall_minutes_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4h",
+      "short": "T4h",
+      "source_batch": "teacher_targets_20261125_201015_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "在黑框输入图上以整张画布为人框，取 HuMR 的零潜变量众数假设，不经 NRDF。",
+        "en": "Run HuMR on the black-masked input with the full canvas as the person box and use its zero-latent mode directly.",
+        "de": "HuMR liest das schwarz maskierte Eingabebild mit der gesamten Bildfläche als Personenbox. Die Hypothese mit Null-Latent dient direkt als Modus."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.032186699426050916,
+        "hybrik_final_to_fixed_target_deg": 52.45641114738178,
+        "closer_fraction": 0.12962962962962962,
+        "gap_to_previous_teacher_deg": 22.033131881996436,
+        "wall_minutes": 6.524218085166326,
+        "final_mask_error_diag_without_tennis": 0.032186699426050916,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 47.3881467435942,
+        "closer_fraction_without_tennis": 0.19444444444444442,
+        "gap_to_previous_teacher_deg_without_tennis": 9.24262653456794,
+        "wall_minutes_without_tennis": 6.772917813295013
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "closer_fraction": 6,
+        "gap_to_previous_teacher_deg": 6,
+        "wall_minutes": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4,
+        "closer_fraction_without_tennis": 4,
+        "gap_to_previous_teacher_deg_without_tennis": 4,
+        "wall_minutes_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4d",
+      "short": "T4d",
+      "source_batch": "teacher_targets_20261125_201015_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "从黑框输入图出发，用 DPoser-X 采样 10 个补全，取遮挡关节旋转距离最居中的样本（medoid），不经 NRDF。",
+        "en": "Use the medoid of ten DPoser-X completions from the black-masked input, selecting the sample with the smallest total occluded-joint rotation distance.",
+        "de": "Von zehn DPoser-X-Ergänzungen des schwarz maskierten Eingabebilds dient die Stichprobe mit dem kleinsten Gesamtabstand der Rotationen an verdeckten Gelenken direkt als Medoid."
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.029850289214327544,
+        "hybrik_final_to_fixed_target_deg": 79.64037293822275,
+        "closer_fraction": 0.0925925925925926,
+        "gap_to_previous_teacher_deg": 18.002342043099578,
+        "wall_minutes": 6.176115882100162,
+        "final_mask_error_diag_without_tennis": 0.029850289214327544,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 74.27537257208962,
+        "closer_fraction_without_tennis": 0.1111111111111111,
+        "gap_to_previous_teacher_deg_without_tennis": 8.50689744287067,
+        "wall_minutes_without_tennis": 6.284234914858341
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "closer_fraction": 6,
+        "gap_to_previous_teacher_deg": 6,
+        "wall_minutes": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4,
+        "closer_fraction_without_tennis": 4,
+        "gap_to_previous_teacher_deg_without_tennis": 4,
+        "wall_minutes_without_tennis": 4
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "遮挡框内匹配的 OpenPose 关节相对原图的平均像素误差，除以框对角线",
+      "en": "Mean pixel error of matched OpenPose joints inside the mask against the source image, divided by the mask diagonal",
+      "de": "Mittlerer Pixelfehler zugeordneter OpenPose-Gelenke in der Maske gegenüber dem Original, geteilt durch die Maskendiagonale",
+      "digits": 4,
+      "better": "lower"
+    },
+    "final_mask_error_diag_without_tennis": {
+      "digits": 4,
+      "better": "lower",
+      "zh": "遮挡框内匹配的 OpenPose 关节相对原图的平均像素误差，除以框对角线（去网球）",
+      "en": "Mean pixel error of matched OpenPose joints inside the mask against the source image, divided by the mask diagonal (excluding overhead tennis)",
+      "de": "Mittlerer Pixelfehler zugeordneter OpenPose-Gelenke in der Maske gegenüber dem Original, geteilt durch die Maskendiagonale (ohne Tennis aus der Draufsicht)"
+    },
+    "hybrik_final_to_fixed_target_deg": {
+      "zh": "实际终图 HybrIK 与本组固定目标的遮挡骨段方向角差（二维）",
+      "en": "2D angular error of occluded bone directions between HybrIK on the actual final image and the group’s fixed target",
+      "de": "2D-Winkelfehler der verdeckten Knochenrichtungen zwischen HybrIK im tatsächlichen Endbild und dem festen Ziel der Gruppe",
+      "digits": 1,
+      "better": "none"
+    },
+    "hybrik_final_to_fixed_target_deg_without_tennis": {
+      "digits": 1,
+      "better": "none",
+      "zh": "实际终图 HybrIK 与本组固定目标的遮挡骨段方向角差（二维）（去网球）",
+      "en": "2D angular error of occluded bone directions between HybrIK on the actual final image and the group’s fixed target (excluding overhead tennis)",
+      "de": "2D-Winkelfehler der verdeckten Knochenrichtungen zwischen HybrIK im tatsächlichen Endbild und dem festen Ziel der Gruppe (ohne Tennis aus der Draufsicht)"
+    },
+    "closer_fraction": {
+      "zh": "下一检查点比上一检查点更接近上一检查点老师的比例",
+      "en": "Fraction of checkpoint transitions that move closer to the previous checkpoint’s teacher",
+      "de": "Anteil der Übergänge zwischen Prüfpunkten, die sich dem Teacher des vorherigen Prüfpunkts annähern",
+      "digits": 3,
+      "better": "higher"
+    },
+    "closer_fraction_without_tennis": {
+      "digits": 3,
+      "better": "higher",
+      "zh": "下一检查点比上一检查点更接近上一检查点老师的比例（去网球）",
+      "en": "Fraction of checkpoint transitions that move closer to the previous checkpoint’s teacher (excluding overhead tennis)",
+      "de": "Anteil der Übergänge zwischen Prüfpunkten, die sich dem Teacher des vorherigen Prüfpunkts annähern (ohne Tennis aus der Draufsicht)"
+    },
+    "gap_to_previous_teacher_deg": {
+      "zh": "检查点的 HybrIK 姿态到上一检查点老师的平均关节角距",
+      "en": "Mean joint rotation distance from the HybrIK pose at a checkpoint to the previous checkpoint’s teacher",
+      "de": "Mittlerer Gelenkrotationsabstand von der HybrIK-Pose an einem Prüfpunkt zum Teacher des vorherigen Prüfpunkts",
+      "digits": 1,
+      "better": "lower"
+    },
+    "gap_to_previous_teacher_deg_without_tennis": {
+      "digits": 1,
+      "better": "lower",
+      "zh": "检查点的 HybrIK 姿态到上一检查点老师的平均关节角距（去网球）",
+      "en": "Mean joint rotation distance from the HybrIK pose at a checkpoint to the previous checkpoint’s teacher (excluding overhead tennis)",
+      "de": "Mittlerer Gelenkrotationsabstand von der HybrIK-Pose an einem Prüfpunkt zum Teacher des vorherigen Prüfpunkts (ohne Tennis aus der Draufsicht)"
+    },
+    "wall_minutes": {
+      "zh": "单条轨迹耗时",
+      "en": "Elapsed time per trajectory",
+      "de": "Laufzeit pro Trajektorie",
+      "digits": 1,
+      "better": "none"
+    },
+    "wall_minutes_without_tennis": {
+      "digits": 1,
+      "better": "none",
+      "zh": "单条轨迹耗时（去网球）",
+      "en": "Elapsed time per trajectory (excluding overhead tennis)",
+      "de": "Laufzeit pro Trajektorie (ohne Tennis aus der Draufsicht)"
+    }
+  },
+  "references": {}
+}

@@ -1,0 +1,303 @@
+{
+  "case": "ann_430225/lower_right_region",
+  "seeds": [
+    100,
+    101
+  ],
+  "methods": [
+    [
+      "T1h_moving_direct",
+      "direct_nrdf",
+      "reciprocal"
+    ],
+    [
+      "T1h_front",
+      "direct_nrdf",
+      "reciprocal"
+    ],
+    [
+      "T2h_frozen_direct",
+      "direct_nrdf",
+      "reciprocal"
+    ],
+    [
+      "T4a_fixed_every5",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "T4b_fixed_front",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "T4c_fixed_front_blur",
+      "spatial",
+      "reciprocal"
+    ]
+  ],
+  "trajectories": 12,
+  "strength": 1.0,
+  "missing_rgb": [
+    0,
+    0,
+    0
+  ],
+  "steps": 100,
+  "cfg": 7.5,
+  "prompt": "frozen empty text",
+  "model": {
+    "repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+        "bytes": 246144867
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+        "bytes": 1389382884
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+        "bytes": 5135178560
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+        "bytes": 167335338
+      }
+    },
+    "snapshot": "~/.cache/huggingface/hub/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e"
+  },
+  "readout_target": "T4: seed-specific precomputed fixed target / HybrIK visible anchors",
+  "visible_spatial_support_pixels": 385,
+  "pose_anchor_input": "HybrIK on black-masked available_rgb.png; dilated mask excluded",
+  "spatial_only_optimizer": "Original fresh AdamW lr .02, betas (.9,.999), eps 1e-8, weight_decay 0",
+  "fixed_visible_shape": false,
+  "fixed_visible_shape_methods": [],
+  "direct_schedules": [],
+  "active_steps": null,
+  "dose_study": null,
+  "active_steps_by_method": {
+    "T1h_moving_direct": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "T1h_front": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ],
+    "T2h_frozen_direct": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "T4a_fixed_every5": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "T4b_fixed_front": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ],
+    "T4c_fixed_front_blur": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ]
+  },
+  "guidance_window_study": false,
+  "source_skeleton_used": false,
+  "reused_archived_noise_and_conditioning": false,
+  "direct_initial_eta": 0.02,
+  "direct_line_search_trials": 12,
+  "teacher": "RDFGrad",
+  "teacher_initial_eta": 0.05,
+  "teacher_steps": 20,
+  "only_nrdf_means": "No Spatial correction; HybrIK to RDFGrad teacher to quaternion tracking VJP into latent",
+  "shared_VAE_conditioning_per_image": true,
+  "latent_noise_FP16_rounded": true,
+  "computation": "FP32 IEEE",
+  "hidden_RGB_used": false,
+  "RGB_content_repair_enabled": false,
+  "RGB_harmonization_display_only": true,
+  "recording": "All 100 raw RGB, composite RGB and readout frames; 40-60 each step for RGB OpenPose",
+  "conditioning_sha256": {
+    "context": "cdb7637775d78275a11125607ae807c95c6a162ccd592a4b38ac0a1167302db4",
+    "text_embeds": "9249aa4928dde23f8b6ec2fb2cab13b5728ec3e4f98ea9d3b190d7ec40f2b3ec",
+    "time_ids": "911558d600fc9d20a5a6b0559f78ae89b8e5c3fcf83fc58eb0c60445366871d3",
+    "mask": "04bd6264a5237fccbacaa9a420c98e4d6748a16d94e25e71d748c8ae2b542b88",
+    "masked_image_latent": "cd1c7f2a2463f544824a588ff60fcba07ccc5f408d7fd0a1153cd71fea0d32ea"
+  },
+  "input_sha256": "f912488010bed62f92888a4ddfce3080679a2ac2a09af8a07c782749c4d38455",
+  "reference_inputs": {
+    "conditioning": {
+      "source": "<ws1-batches>/t4_teacher_oracle_20261119_141448_ws1/cases/ann_430225/lower_right_region/frozen_conditioning.npz",
+      "source_sha256": "e1e31208d12706bef297b2d970459534dd059d48cd7da644045cbc2cbd7277d1",
+      "policy": "use_saved_tensors",
+      "max_abs_diff": {
+        "context": 0.0,
+        "text_embeds": 0.0,
+        "time_ids": 0.0,
+        "mask": 0.0,
+        "masked_image_latent": 0.00040966272354125977
+      }
+    }
+  },
+  "host_alias": "ws1",
+  "baseline_prefix_policy": {
+    "baseline_host": "ws1",
+    "cross_host": false,
+    "png_comparison": "exact SHA256",
+    "tensor_state": "pre-Euler latent and CFG epsilon"
+  },
+  "t4_study": {
+    "groups": {
+      "T1h_moving_direct": {
+        "method": "direct_nrdf",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ]
+      },
+      "T1h_front": {
+        "method": "direct_nrdf",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ]
+      },
+      "T2h_frozen_direct": {
+        "method": "direct_nrdf",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ]
+      },
+      "T4a_fixed_every5": {
+        "method": "spatial",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ]
+      },
+      "T4b_fixed_front": {
+        "method": "spatial",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ]
+      },
+      "T4c_fixed_front_blur": {
+        "method": "spatial",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ]
+      }
+    },
+    "teacher_source": "input",
+    "baseline_case": "<ws1-batches>/t4_teacher_oracle_20261119_141448_ws1/reference_b0/ann_430225_lower_right_region",
+    "visible_pose_sha256": "bcfdade02a4068d4e4367994c51b519b8a8b9e80b1f7bb174e9e9d1d0edc2c45",
+    "fixed_target_sha256": {
+      "100": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf",
+      "101": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf"
+    },
+    "blur_sigma": 3.0,
+    "observation": "HybrIK/NRDF every step on pre-guidance preview, isolated RNG; never used by fixed Spatial"
+  }
+}

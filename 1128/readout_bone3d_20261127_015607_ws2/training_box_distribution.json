@@ -1,0 +1,13 @@
+{
+  "updates": 10000,
+  "samples": 80000,
+  "distribution": {
+    "one_limb/0%-10%": 7838,
+    "one_limb/20%-30%": 11846,
+    "one_limb/10%-20%": 15188,
+    "all_black/100%": 23747,
+    "two_limbs/20%-30%": 9166,
+    "one_limb/30%-40%": 4610,
+    "two_limbs/30%-40%": 7605
+  }
+}

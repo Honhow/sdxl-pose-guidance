@@ -1,0 +1,484 @@
+{
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "color": "#576b76",
+      "desc": {
+        "zh": "原始 SDXL 补图 · 无引导 · —",
+        "en": "Native SDXL inpainting · No guidance · —",
+        "de": "Ursprüngliches SDXL-Inpainting · Keine Guidance · —"
+      },
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "hybrik_to_fixed_target_deg": 46.979224129501056,
+        "step100_bone_2d_deg": 48.77388151486715,
+        "step100_bone_3d_deg": 46.36359482646892,
+        "step100_masked_quat_deg": 52.40201053038936,
+        "total_guidance_update_rms": 0,
+        "wall_minutes": 5.162345408044429
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.0545823139066564,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 50.318970326489634,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 51.46440780162811,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 52.10348710969687,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 56.140052185388924,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 0,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 5.088702038337518,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "color": "#187a6c",
+      "desc": {
+        "zh": "全图姿态固定目标 · 框内 RMS 归一化，步长 1/s · 5, 10, …, 50",
+        "en": "Fixed whole-image pose target · Masked RMS normalization, step size 1/s · 5, 10, …, 50",
+        "de": "Festes Posenziel für das gesamte Bild · RMS-Normierung innerhalb der Maske, Schrittweite 1/s · 5, 10, …, 50"
+      },
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "hybrik_to_fixed_target_deg": 28.207630315534445,
+        "step100_bone_2d_deg": 45.435400578710755,
+        "step100_bone_3d_deg": 40.6388020911784,
+        "step100_masked_quat_deg": 51.936780597102484,
+        "total_guidance_update_rms": 0.5857936652998129,
+        "wall_minutes": 4.807727010483333
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.026528368831366868,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 10.05691406543928,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 10.055731991926828,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 22.262303128368256,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 36.09950501713662,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 0.5857936651445925,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 4.756501476545827,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "Z1n_pose_depth_norm",
+      "short": "Z1n",
+      "color": "#7162aa",
+      "desc": {
+        "zh": "固定姿态和逆深度目标，梯度分别归一化 · 框内 RMS 归一化，步长 1/s · 5, 10, …, 50",
+        "en": "Fixed pose and inverse-depth targets with separately normalized gradients · Masked RMS normalization, step size 1/s · 5, 10, …, 50",
+        "de": "Feste Posen- und inverse Tiefenziele mit getrennt normierten Gradienten · RMS-Normierung innerhalb der Maske, Schrittweite 1/s · 5, 10, …, 50"
+      },
+      "source_batch": "depth_readout_20261122_220054_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.022958805556415728,
+        "hybrik_to_fixed_target_deg": 17.542826438320258,
+        "step100_bone_2d_deg": 18.83291684029003,
+        "step100_bone_3d_deg": 26.430018134480036,
+        "step100_masked_quat_deg": 40.93526301624767,
+        "total_guidance_update_rms": 0.5857936646789312,
+        "wall_minutes": 5.076879784102817
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.022958805556415728,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 8.535881284386388,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 8.706824438335994,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 20.214197425238027,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 32.64862339098434,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 0.5857936646789312,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 5.389652189029341,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "O1_t4a_official",
+      "short": "O1",
+      "color": "#a24e30",
+      "desc": {
+        "zh": "全图姿态固定目标 · 每步新建 AdamW，lr 0.02，更新一次 · 0–49",
+        "en": "Fixed whole-image pose target · Fresh AdamW each step, one update at lr 0.02 · 0–49",
+        "de": "Festes Posenziel für das gesamte Bild · Pro Schritt ein neuer AdamW-Optimierer, ein Update mit Lernrate 0,02 · 0–49"
+      },
+      "source_batch": "official_rg_20261123_023723_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.05086928039248233,
+        "hybrik_to_fixed_target_deg": 34.5686462034785,
+        "step100_bone_2d_deg": 39.12773436970181,
+        "step100_bone_3d_deg": 34.35406494516474,
+        "step100_masked_quat_deg": 47.78584116390682,
+        "total_guidance_update_rms": 0.8514064769260585,
+        "wall_minutes": 5.640698991952782
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.05086928039248233,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 27.700696863978536,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 28.000046928723652,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 28.266615913136924,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 41.16230961711394,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 0.8693963624536991,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 5.529516248966684,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "O1s_t4a_official_skip5",
+      "short": "O1s",
+      "color": "#a27a21",
+      "desc": {
+        "zh": "全图姿态固定目标 · 每步新建 AdamW，lr 0.02，更新一次 · 5–49",
+        "en": "Fixed whole-image pose target · Fresh AdamW each step, one update at lr 0.02 · 5–49",
+        "de": "Festes Posenziel für das gesamte Bild · Pro Schritt ein neuer AdamW-Optimierer, ein Update mit Lernrate 0,02 · 5–49"
+      },
+      "source_batch": "official_rg_20261123_023723_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.031122650498055543,
+        "hybrik_to_fixed_target_deg": 23.007446210395926,
+        "step100_bone_2d_deg": 23.323596749040817,
+        "step100_bone_3d_deg": 26.552584500412348,
+        "step100_masked_quat_deg": 37.71210416815395,
+        "total_guidance_update_rms": 0.7757205978656808,
+        "wall_minutes": 5.3814828567751745
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.031122650498055543,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 9.342308131082472,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 9.623097012440363,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 16.09401635814182,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 28.904350512569387,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 0.7925566867925227,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 5.299628107100095,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "O2_z1n_official",
+      "short": "O2",
+      "color": "#b24971",
+      "desc": {
+        "zh": "固定姿态和逆深度目标，梯度分别归一化 · 每步新建 AdamW，lr 0.02，更新一次 · 0–49",
+        "en": "Fixed pose and inverse-depth targets with separately normalized gradients · Fresh AdamW each step, one update at lr 0.02 · 0–49",
+        "de": "Feste Posen- und inverse Tiefenziele mit getrennt normierten Gradienten · Pro Schritt ein neuer AdamW-Optimierer, ein Update mit Lernrate 0,02 · 0–49"
+      },
+      "source_batch": "official_rg_20261123_023723_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.029524305725287234,
+        "hybrik_to_fixed_target_deg": 21.246126791369935,
+        "step100_bone_2d_deg": 22.404620870947838,
+        "step100_bone_3d_deg": 22.51102817594357,
+        "step100_masked_quat_deg": 35.206979848373884,
+        "total_guidance_update_rms": 1.0000024267161887,
+        "wall_minutes": 6.791358215808415
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.029524305725287234,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 11.15804111846013,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 11.421649473408857,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 18.316710595807816,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 30.204022974613345,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 1.0000024614855647,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 6.7180941382709225,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "U1_t4a_recur3",
+      "short": "U1",
+      "color": "#3068a2",
+      "desc": {
+        "zh": "全图姿态固定目标 · 框内 RMS 归一化，步长 1/s，自循环 3 次 · 5, 10, …, 50",
+        "en": "Fixed whole-image pose target · Masked RMS normalization, step size 1/s, 3 recurrence passes · 5, 10, …, 50",
+        "de": "Festes Posenziel für das gesamte Bild · RMS-Normierung innerhalb der Maske, Schrittweite 1/s, 3 Wiederholungen · 5, 10, …, 50"
+      },
+      "source_batch": "official_rg_20261123_023723_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026831020836102636,
+        "hybrik_to_fixed_target_deg": 12.043498474000897,
+        "step100_bone_2d_deg": 13.646728803714113,
+        "step100_bone_3d_deg": 22.099717097523214,
+        "step100_masked_quat_deg": 36.619604235371455,
+        "total_guidance_update_rms": 1.7573809859653313,
+        "wall_minutes": 4.970915852780551
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.026831020836102636,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 8.136205718278047,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 8.561055834094685,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 17.817863386974835,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 33.677904902723846,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 1.7573809688910842,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 4.909841906170914,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "U2_z1n_recur3",
+      "short": "U2",
+      "color": "#44783a",
+      "desc": {
+        "zh": "固定姿态和逆深度目标，梯度分别归一化 · 框内 RMS 归一化，步长 1/s，自循环 3 次 · 5, 10, …, 50",
+        "en": "Fixed pose and inverse-depth targets with separately normalized gradients · Masked RMS normalization, step size 1/s, 3 recurrence passes · 5, 10, …, 50",
+        "de": "Feste Posen- und inverse Tiefenziele mit getrennt normierten Gradienten · RMS-Normierung innerhalb der Maske, Schrittweite 1/s, 3 Wiederholungen · 5, 10, …, 50"
+      },
+      "source_batch": "official_rg_20261123_023723_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.03283213486346029,
+        "hybrik_to_fixed_target_deg": 14.015199361160626,
+        "step100_bone_2d_deg": 21.6929880703489,
+        "step100_bone_3d_deg": 24.843705292391274,
+        "step100_masked_quat_deg": 40.46952131928197,
+        "total_guidance_update_rms": 1.757380982550482,
+        "wall_minutes": 5.624265784352772
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "final_mask_error_diag": {
+          "mean": 0.03283213486346029,
+          "n": 4
+        },
+        "hybrik_to_fixed_target_deg": {
+          "mean": 10.41709837153482,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 10.72756040096283,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 20.269821411760027,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 31.479716244584253,
+          "n": 4
+        },
+        "total_guidance_update_rms": {
+          "mean": 1.7573809796012938,
+          "n": 4
+        },
+        "wall_minutes": {
+          "mean": 5.537593162404179,
+          "n": 4
+        }
+      }
+    }
+  ]
+}

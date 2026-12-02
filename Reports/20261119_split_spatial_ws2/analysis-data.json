@@ -1,0 +1,562 @@
+{
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL，姿态探测只记录。",
+        "en": "Native SDXL with log-only pose probes.",
+        "de": "Natives SDXL mit rein protokollierten Posenmessungen."
+      },
+      "n": 8,
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "metrics": {
+        "hybrik_to_fixed_target_deg": 36.2917491569818,
+        "openpose_to_fixed_target_deg": 37.83562467071671,
+        "final_mask_error_diag": 0.04307007797274001,
+        "closer_fraction": 0.15277777777777776,
+        "gap_to_previous_teacher_deg": 13.71491751074791,
+        "spatial_visible_drop_pct": null,
+        "spatial_hidden_drop_pct": null,
+        "wall_minutes": 5.082797623381248
+      },
+      "metric_n": {
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 7,
+        "final_mask_error_diag": 6,
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "spatial_visible_drop_pct": 0,
+        "spatial_hidden_drop_pct": 0,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "V1_split_l1",
+      "short": "V1",
+      "desc": {
+        "zh": "固定目标，Spatial = 可见项 + 1×遮挡项，无 Direct。",
+        "en": "Fixed target, Spatial = visible + 1× occluded, without Direct.",
+        "de": "Festes Ziel, Spatial = sichtbar + 1× verdeckt, ohne Direct."
+      },
+      "n": 8,
+      "source_batch": "split_spatial_20261119_125641_ws2",
+      "metrics": {
+        "hybrik_to_fixed_target_deg": 15.3545474600388,
+        "openpose_to_fixed_target_deg": 23.659893969384797,
+        "final_mask_error_diag": 0.02855321790320924,
+        "closer_fraction": 0.19444444444444442,
+        "gap_to_previous_teacher_deg": 14.984065767791536,
+        "spatial_visible_drop_pct": 0.018800605272862453,
+        "spatial_hidden_drop_pct": 3.1800850122212014,
+        "wall_minutes": 7.314379469368761
+      },
+      "metric_n": {
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "final_mask_error_diag": 6,
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "spatial_visible_drop_pct": 8,
+        "spatial_hidden_drop_pct": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "V3_direct_front_fullvis",
+      "short": "V3",
+      "desc": {
+        "zh": "全框外可见 Spatial + Direct，每个引导步重算老师。",
+        "en": "Visible Spatial over the entire area outside the box + Direct with a teacher recomputed at every guidance step.",
+        "de": "Sichtbares Spatial im gesamten Bereich außerhalb der Maske + Direct mit jeweils neu berechnetem Lehrer."
+      },
+      "n": 8,
+      "source_batch": "split_spatial_20261119_125641_ws2",
+      "metrics": {
+        "hybrik_to_fixed_target_deg": 34.5405434809477,
+        "openpose_to_fixed_target_deg": 24.346389651680116,
+        "final_mask_error_diag": 0.03065268702698036,
+        "closer_fraction": 0.2222222222222222,
+        "gap_to_previous_teacher_deg": 15.466206047270033,
+        "spatial_visible_drop_pct": 0.5193612508823449,
+        "spatial_hidden_drop_pct": -0.7520470501403913,
+        "wall_minutes": 9.37899220484376
+      },
+      "metric_n": {
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "final_mask_error_diag": 6,
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "spatial_visible_drop_pct": 8,
+        "spatial_hidden_drop_pct": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "V4_frozen_direct_fullvis",
+      "short": "V4",
+      "desc": {
+        "zh": "全框外可见 Spatial + Direct，第 20 步冻结老师。",
+        "en": "Visible Spatial over the entire area outside the box + Direct with the teacher frozen at step 20.",
+        "de": "Sichtbares Spatial im gesamten Bereich außerhalb der Maske + Direct mit bei Schritt 20 eingefrorenem Lehrer."
+      },
+      "n": 8,
+      "source_batch": "split_spatial_20261119_125641_ws2",
+      "metrics": {
+        "hybrik_to_fixed_target_deg": 23.95252971366779,
+        "openpose_to_fixed_target_deg": 19.62845529366138,
+        "final_mask_error_diag": 0.02516963142058255,
+        "closer_fraction": 0.027777777777777776,
+        "gap_to_previous_teacher_deg": 13.22703602578905,
+        "spatial_visible_drop_pct": 0.5174046440255771,
+        "spatial_hidden_drop_pct": -1.497038287667159,
+        "wall_minutes": 9.172591237450007
+      },
+      "metric_n": {
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "final_mask_error_diag": 6,
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "spatial_visible_drop_pct": 8,
+        "spatial_hidden_drop_pct": 8,
+        "wall_minutes": 8
+      }
+    }
+  ],
+  "curves": {
+    "B0_sdxl_baseline": [],
+    "V1_split_l1": [
+      {
+        "step": 1,
+        "visible": {
+          "before": 0.011798438616096973,
+          "after": 0.01182830985635519,
+          "drop_pct": -0.1780742601968477
+        },
+        "hidden": {
+          "before": 0.02471703663468361,
+          "after": 0.021899577230215073,
+          "drop_pct": 10.780786630836232
+        }
+      },
+      {
+        "step": 2,
+        "visible": {
+          "before": 0.011514113750308752,
+          "after": 0.01149693876504898,
+          "drop_pct": -0.06880537462213843
+        },
+        "hidden": {
+          "before": 0.021609247662127018,
+          "after": 0.019917498342692852,
+          "drop_pct": 5.80874683787676
+        }
+      },
+      {
+        "step": 4,
+        "visible": {
+          "before": 0.01089345570653677,
+          "after": 0.01087288185954094,
+          "drop_pct": 0.0232102993120209
+        },
+        "hidden": {
+          "before": 0.019212551414966583,
+          "after": 0.018335411325097084,
+          "drop_pct": 4.04251178741627
+        }
+      },
+      {
+        "step": 7,
+        "visible": {
+          "before": 0.010037900879979134,
+          "after": 0.010022552218288183,
+          "drop_pct": 0.09643874124140028
+        },
+        "hidden": {
+          "before": 0.01735462248325348,
+          "after": 0.01690175896510482,
+          "drop_pct": 2.186487421279754
+        }
+      },
+      {
+        "step": 11,
+        "visible": {
+          "before": 0.009182590991258621,
+          "after": 0.009178868494927883,
+          "drop_pct": 0.008417719167297388
+        },
+        "hidden": {
+          "before": 0.0159830991178751,
+          "after": 0.01564126741141081,
+          "drop_pct": 1.9887690970901484
+        }
+      },
+      {
+        "step": 16,
+        "visible": {
+          "before": 0.00836479477584362,
+          "after": 0.008362438064068556,
+          "drop_pct": -0.009767235289059872
+        },
+        "hidden": {
+          "before": 0.014871207065880299,
+          "after": 0.014494278933852911,
+          "drop_pct": 2.49935140701068
+        }
+      },
+      {
+        "step": 22,
+        "visible": {
+          "before": 0.007639125222340226,
+          "after": 0.00763597572222352,
+          "drop_pct": -0.0022285095688523437
+        },
+        "hidden": {
+          "before": 0.013949761167168617,
+          "after": 0.013616813346743584,
+          "drop_pct": 2.5716669680752755
+        }
+      },
+      {
+        "step": 29,
+        "visible": {
+          "before": 0.007180460030212998,
+          "after": 0.007174757542088628,
+          "drop_pct": 0.01487385481665493
+        },
+        "hidden": {
+          "before": 0.013252040836960077,
+          "after": 0.012945832684636116,
+          "drop_pct": 2.9725029297002328
+        }
+      },
+      {
+        "step": 37,
+        "visible": {
+          "before": 0.0069722512271255255,
+          "after": 0.006968154106289148,
+          "drop_pct": 0.03521381921434141
+        },
+        "hidden": {
+          "before": 0.012927704025059938,
+          "after": 0.012569388840347528,
+          "drop_pct": 3.5213610203086168
+        }
+      },
+      {
+        "step": 46,
+        "visible": {
+          "before": 0.0068691575434058905,
+          "after": 0.006864271126687527,
+          "drop_pct": 0.04583171775996986
+        },
+        "hidden": {
+          "before": 0.012981018051505089,
+          "after": 0.012353894300758839,
+          "drop_pct": 4.728984273262149
+        }
+      }
+    ],
+    "V3_direct_front_fullvis": [
+      {
+        "step": 1,
+        "visible": {
+          "before": 0.011798438616096973,
+          "after": 0.011628073640167713,
+          "drop_pct": 1.3412343449496211
+        },
+        "hidden": {
+          "before": 0.02471703663468361,
+          "after": 0.025837302207946777,
+          "drop_pct": -8.161845868257211
+        }
+      },
+      {
+        "step": 2,
+        "visible": {
+          "before": 0.011310046073049307,
+          "after": 0.011213349178433418,
+          "drop_pct": 0.8727992490304037
+        },
+        "hidden": {
+          "before": 0.025713376700878143,
+          "after": 0.027730681002140045,
+          "drop_pct": -4.997938024076465
+        }
+      },
+      {
+        "step": 4,
+        "visible": {
+          "before": 0.010609651450067759,
+          "after": 0.010551516897976398,
+          "drop_pct": 0.5559681355381207
+        },
+        "hidden": {
+          "before": 0.027313414961099625,
+          "after": 0.027911345474421978,
+          "drop_pct": -3.05642532713164
+        }
+      },
+      {
+        "step": 7,
+        "visible": {
+          "before": 0.009734801948070526,
+          "after": 0.009697859175503254,
+          "drop_pct": 0.38842279193668783
+        },
+        "hidden": {
+          "before": 0.027912813238799572,
+          "after": 0.02828065026551485,
+          "drop_pct": -1.588073848845728
+        }
+      },
+      {
+        "step": 11,
+        "visible": {
+          "before": 0.008914936799556017,
+          "after": 0.008891185745596886,
+          "drop_pct": 0.32488649094469246
+        },
+        "hidden": {
+          "before": 0.027958432212471962,
+          "after": 0.02829980757087469,
+          "drop_pct": -0.6894872175838729
+        }
+      },
+      {
+        "step": 16,
+        "visible": {
+          "before": 0.00810496462509036,
+          "after": 0.00808255048468709,
+          "drop_pct": 0.3017627608954576
+        },
+        "hidden": {
+          "before": 0.028813183307647705,
+          "after": 0.02912859246134758,
+          "drop_pct": -0.43011287037023616
+        }
+      },
+      {
+        "step": 22,
+        "visible": {
+          "before": 0.007369957864284515,
+          "after": 0.007345273857936263,
+          "drop_pct": 0.34326175693085714
+        },
+        "hidden": {
+          "before": 0.029224086552858353,
+          "after": 0.02941015176475048,
+          "drop_pct": -0.17195067808037923
+        }
+      },
+      {
+        "step": 29,
+        "visible": {
+          "before": 0.006860255729407072,
+          "after": 0.006834091618657112,
+          "drop_pct": 0.41891532333317993
+        },
+        "hidden": {
+          "before": 0.03010907582938671,
+          "after": 0.030390622094273567,
+          "drop_pct": 0.15867387143969625
+        }
+      },
+      {
+        "step": 37,
+        "visible": {
+          "before": 0.006627453025430441,
+          "after": 0.006593229714781046,
+          "drop_pct": 0.5185687026339758
+        },
+        "hidden": {
+          "before": 0.03192990832030773,
+          "after": 0.03188573010265827,
+          "drop_pct": 0.06726470485670655
+        }
+      },
+      {
+        "step": 46,
+        "visible": {
+          "before": 0.006522787502035499,
+          "after": 0.006486283149570227,
+          "drop_pct": 0.5098999105199065
+        },
+        "hidden": {
+          "before": 0.031642571091651917,
+          "after": 0.03154648654162884,
+          "drop_pct": 0.14123114702151995
+        }
+      }
+    ],
+    "V4_frozen_direct_fullvis": [
+      {
+        "step": 5,
+        "visible": {
+          "before": 0.010586758144199848,
+          "after": 0.010536608286201954,
+          "drop_pct": 0.48512044117258735
+        },
+        "hidden": {
+          "before": 0.02366152871400118,
+          "after": 0.02404842246323824,
+          "drop_pct": -1.665814977469804
+        }
+      },
+      {
+        "step": 10,
+        "visible": {
+          "before": 0.009346900042146444,
+          "after": 0.009308111388236284,
+          "drop_pct": 0.41601494873954037
+        },
+        "hidden": {
+          "before": 0.023350991308689117,
+          "after": 0.02421495597809553,
+          "drop_pct": -2.588480216909117
+        }
+      },
+      {
+        "step": 15,
+        "visible": {
+          "before": 0.008457984309643507,
+          "after": 0.008425015257671475,
+          "drop_pct": 0.4253893855370616
+        },
+        "hidden": {
+          "before": 0.02343191485852003,
+          "after": 0.02367324661463499,
+          "drop_pct": -2.435269767201975
+        }
+      },
+      {
+        "step": 20,
+        "visible": {
+          "before": 0.007757161278277636,
+          "after": 0.007729765959084034,
+          "drop_pct": 0.4030767792216783
+        },
+        "hidden": {
+          "before": 0.022953403182327747,
+          "after": 0.023369447328150272,
+          "drop_pct": -1.723270402613153
+        }
+      },
+      {
+        "step": 25,
+        "visible": {
+          "before": 0.007256023585796356,
+          "after": 0.007230010349303484,
+          "drop_pct": 0.3469898735488641
+        },
+        "hidden": {
+          "before": 0.023645823821425438,
+          "after": 0.0243611391633749,
+          "drop_pct": -0.39692476160450574
+        }
+      },
+      {
+        "step": 30,
+        "visible": {
+          "before": 0.006972069386392832,
+          "after": 0.006944514345377684,
+          "drop_pct": 0.3496235614178944
+        },
+        "hidden": {
+          "before": 0.024904701858758926,
+          "after": 0.02479416225105524,
+          "drop_pct": -0.9516211072403746
+        }
+      },
+      {
+        "step": 35,
+        "visible": {
+          "before": 0.006788062863051891,
+          "after": 0.006756494753062725,
+          "drop_pct": 0.38516042191880095
+        },
+        "hidden": {
+          "before": 0.026430437341332436,
+          "after": 0.026891005225479603,
+          "drop_pct": -0.69145682017554
+        }
+      },
+      {
+        "step": 40,
+        "visible": {
+          "before": 0.006697533652186394,
+          "after": 0.006659745937213302,
+          "drop_pct": 0.48385778479520525
+        },
+        "hidden": {
+          "before": 0.026159011758863926,
+          "after": 0.027031048201024532,
+          "drop_pct": -1.024721181830912
+        }
+      },
+      {
+        "step": 45,
+        "visible": {
+          "before": 0.006621269276365638,
+          "after": 0.0065714113879948854,
+          "drop_pct": 0.6278607808432923
+        },
+        "hidden": {
+          "before": 0.026850366033613682,
+          "after": 0.027634544298052788,
+          "drop_pct": -1.2783272246099209
+        }
+      },
+      {
+        "step": 50,
+        "visible": {
+          "before": 0.006563512375578284,
+          "after": 0.006504999939352274,
+          "drop_pct": 0.6483527519937637
+        },
+        "hidden": {
+          "before": 0.028120165690779686,
+          "after": 0.028651176020503044,
+          "drop_pct": -0.6682957967497072
+        }
+      }
+    ]
+  },
+  "references": {
+    "closer_fraction": {
+      "value": [
+        0.06944444444444445,
+        0.18055555555555558
+      ],
+      "source": {
+        "zh": "旧方法 T1/T2（frozen_teacher_20261118_0225）",
+        "en": "Historical T1/T2 (frozen_teacher_20261118_0225)",
+        "de": "Frühere T1/T2 (frozen_teacher_20261118_0225)"
+      }
+    },
+    "gap_to_previous_teacher_deg": {
+      "value": [
+        9.937805440690783,
+        12.37134372525745
+      ],
+      "source": {
+        "zh": "旧方法 T1/T2（frozen_teacher_20261118_0225）",
+        "en": "Historical T1/T2 (frozen_teacher_20261118_0225)",
+        "de": "Frühere T1/T2 (frozen_teacher_20261118_0225)"
+      }
+    },
+    "final_mask_error_diag": {
+      "value": [
+        0.026958681211859098,
+        0.030151489333495984
+      ],
+      "source": {
+        "zh": "旧方法 T1/T2（frozen_teacher_20261118_0225）",
+        "en": "Historical T1/T2 (frozen_teacher_20261118_0225)",
+        "de": "Frühere T1/T2 (frozen_teacher_20261118_0225)"
+      }
+    }
+  }
+}

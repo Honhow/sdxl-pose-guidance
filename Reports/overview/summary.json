@@ -1,0 +1,33 @@
+{
+  "id": "overview",
+  "kind": "overview",
+  "date": "2026-12-02",
+  "title": {
+    "zh": "PoseGuidance 实验总览",
+    "en": "PoseGuidance experiment overview",
+    "de": "Überblick über die PoseGuidance Experimente"
+  },
+  "label": {
+    "zh": "整体报告",
+    "en": "Project overview",
+    "de": "Projektüberblick"
+  },
+  "question": {
+    "zh": "用 SDXL 在遮挡框内补出合理的肢体姿态。生成端只用遮挡输入、模型读数与姿态先验；原图骨架只用于事后评估。",
+    "en": "Use SDXL to reconstruct a plausible limb inside a mask. Generation uses the masked input, model estimates and a pose prior. The original-image skeleton is reserved for evaluation.",
+    "de": "SDXL soll innerhalb einer Maske eine plausible Gliedmaßenpose ergänzen. Die Generierung nutzt die maskierte Eingabe, Modellschätzungen und einen Pose-Prior. Das Skelett des Originalbilds dient der Auswertung."
+  },
+  "conclusion": {
+    "zh": "目前首选 T4a。它从遮挡输入准备固定姿态目标，样例画面整体最干净。Z1n 在兼顾二维、三维方向的组里最终误差最低（0.0230，n=4），样例中出现了多余球拍。只用深度的 Z0 最终误差更低（0.0200），但二维方向较差。",
+    "en": "T4a is the current preference. It prepares a fixed pose target from the masked input and gave the cleanest images overall. Z1n had the lowest final error among the groups that balanced 2D and 3D direction (0.0230, n=4), with extra rackets in the examples. Depth-only Z0 had a lower final error (0.0200) but poorer 2D direction.",
+    "de": "T4a ist derzeit die bevorzugte Methode. Sie bereitet ein festes Pose-Ziel aus der maskierten Eingabe vor und lieferte insgesamt die saubersten Bilder. Unter den Gruppen mit ausgewogener 2D- und 3D-Richtung hatte Z1n den geringsten Endfehler (0,0230, n=4). In den Beispielen traten zusätzliche Schläger auf. Z0 mit reiner Tiefenführung hatte einen geringeren Endfehler (0,0200), aber eine schlechtere 2D-Richtung."
+  },
+  "builder": {
+    "path": "overview/builder.html",
+    "label": {
+      "zh": "拼组合",
+      "en": "Build a combination",
+      "de": "Module kombinieren"
+    }
+  }
+}

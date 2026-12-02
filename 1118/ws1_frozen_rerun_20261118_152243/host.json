@@ -1,0 +1,26 @@
+{
+  "paths": {
+    "sdxl_snapshot": "~/.cache/huggingface/hub/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e",
+    "spatial_head": "~/readout_guidance/weights/readout_sdxl_spatial_pose.pt",
+    "nrdf_checkpoint": "~/readout_guidance/readout_smpl/nrdf_dist_jit.pt",
+    "hybrik_repo": "~/HybrIK",
+    "conda_envs": "~/miniconda3/envs"
+  },
+  "environment": {
+    "LD_LIBRARY_PATH": "/usr/lib/x86_64-linux-gnu"
+  },
+  "memory_gib": {
+    "dual_main_start": 20,
+    "dual_worker_start": 3,
+    "study_main_start": 20,
+    "study_worker_start": 3,
+    "single_start": 22,
+    "allocation_min": 19.2,
+    "allocation_shared_min": 21.5,
+    "allocation_reserve": 0.5,
+    "allocation_shared_reserve": 3.5,
+    "resource_guard_min": 19.2,
+    "hybrik_start": 3,
+    "hybrik_limit": 3
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "id": "20261125_teacher_benchmark_ws2",
+  "experiment": "20261125_teacher_benchmark",
+  "date": "2026-11-25",
+  "status": "final",
+  "title": {
+    "zh": "老师基准测试",
+    "en": "Pose teacher benchmark",
+    "de": "Benchmark für Pose-Teacher"
+  },
+  "question": {
+    "zh": "input 老师从黑框输入图读姿态，b0_final 老师从 SDXL 无姿态引导的补全终图读姿态。两者都可能读错，也可能一致地读错。因此用有人工真值的图直接测量遮挡骨段的方向误差。",
+    "en": "The input teacher reads pose from the black-masked input. The b0_final teacher reads pose from the image completed by SDXL without pose guidance. Both can be wrong, even when they agree. Human annotations let us measure the direction errors of the occluded bones directly.",
+    "de": "Der input-Teacher liest die Pose aus dem schwarz maskierten Eingabebild. Der b0_final-Teacher liest sie aus dem von SDXL ohne Pose-Guidance ergänzten Endbild. Beide können sich irren, auch wenn sie übereinstimmen. Manuelle Annotationen erlauben es, die Richtungsfehler der verdeckten Knochen direkt zu messen."
+  },
+  "conclusion": {
+    "zh": "NRDF 下 b0_final 比 input 准，input 的 HybrIK 原始误差更低。两 seed 的一致性能提示可靠性。HuMR 的 25 个假设几乎总有接近真值的候选，DPoser-X 众数误差较大。",
+    "en": "With NRDF, b0_final is more accurate than input. Raw HybrIK improves the input estimate. Seed agreement is a useful reliability cue. HuMR’s 25 hypotheses almost always cover the reference, and the DPoser-X mode has larger errors.",
+    "de": "Mit NRDF ist b0_final genauer als input. Die HybrIK-Rohschätzung verbessert input. Die Seed-Übereinstimmung gibt Hinweise auf die Zuverlässigkeit. HuMR deckt die Referenz mit 25 Hypothesen fast immer ab. Der DPoser-X-Modus hat größere Fehler."
+  },
+  "cohort": {
+    "zh": "40 个实例 · 每组 n 为骨段读数",
+    "en": "40 instances · group n counts bone readings",
+    "de": "40 Instanzen · Gruppen-n zählt Knochenmessungen"
+  },
+  "result_dir": "../../1125/teacher_benchmark_20261125_130146_ws2",
+  "batch": "teacher_benchmark_20261125_130146_ws2",
+  "images": [
+    "case_001",
+    "case_002",
+    "case_003",
+    "case_004",
+    "case_005",
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012",
+    "case_013",
+    "case_014",
+    "case_015",
+    "case_016",
+    "case_017",
+    "case_018",
+    "case_019",
+    "case_020",
+    "case_021",
+    "case_022",
+    "case_023",
+    "case_024",
+    "case_025",
+    "case_026",
+    "case_027",
+    "case_028",
+    "case_029",
+    "case_030",
+    "case_031",
+    "case_032",
+    "case_033",
+    "case_034",
+    "case_035",
+    "case_036",
+    "case_037",
+    "case_038",
+    "case_039",
+    "case_040"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "input_hybrik_single",
+      "short": "input · HybrIK",
+      "desc": {
+        "zh": "input · HybrIK，黑框输入",
+        "en": "input · HybrIK, black-masked input",
+        "de": "input · HybrIK, schwarz maskiertes Eingabebild"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 16.97465326953,
+        "teacher_bone_gt45_pct": 7.5
+      }
+    },
+    {
+      "id": "input_nrdf_single",
+      "short": "input · NRDF",
+      "desc": {
+        "zh": "input · NRDF，黑框输入",
+        "en": "input · NRDF, black-masked input",
+        "de": "input · NRDF, schwarz maskiertes Eingabebild"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 18.727206581975,
+        "teacher_bone_gt45_pct": 10
+      }
+    },
+    {
+      "id": "input_t4_single",
+      "short": "input · T4",
+      "desc": {
+        "zh": "input · T4，黑框输入",
+        "en": "input · T4, black-masked input",
+        "de": "input · T4, schwarz maskiertes Eingabebild"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 18.757493851486252,
+        "teacher_bone_gt45_pct": 10
+      }
+    },
+    {
+      "id": "b0_final_hybrik_circular_median_2",
+      "short": "b0_final · HybrIK",
+      "desc": {
+        "zh": "b0_final · HybrIK，两 seed 圆中位",
+        "en": "b0_final · HybrIK, two-seed circular median",
+        "de": "b0_final · HybrIK, zirkulärer Median aus zwei Seeds"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 13.641328514651244,
+        "teacher_bone_gt45_pct": 5
+      }
+    },
+    {
+      "id": "b0_final_nrdf_circular_median_2",
+      "short": "b0_final · NRDF",
+      "desc": {
+        "zh": "b0_final · NRDF，两 seed 圆中位",
+        "en": "b0_final · NRDF, two-seed circular median",
+        "de": "b0_final · NRDF, zirkulärer Median aus zwei Seeds"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 14.392164877963747,
+        "teacher_bone_gt45_pct": 7.5
+      }
+    },
+    {
+      "id": "b0_final_t4_circular_median_2",
+      "short": "b0_final · T4",
+      "desc": {
+        "zh": "b0_final · T4，两 seed 圆中位",
+        "en": "b0_final · T4, two-seed circular median",
+        "de": "b0_final · T4, zirkulärer Median aus zwei Seeds"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 14.770695670793748,
+        "teacher_bone_gt45_pct": 7.5
+      }
+    },
+    {
+      "id": "dposer_projected_mode",
+      "short": "DPoser-X · mode",
+      "desc": {
+        "zh": "DPoser-X，投影众数",
+        "en": "DPoser-X, projected mode",
+        "de": "DPoser-X, projizierter Modus"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 40.86988409673502,
+        "teacher_bone_gt45_pct": 30
+      }
+    },
+    {
+      "id": "humr_projected_mode",
+      "short": "HuMR · mode",
+      "desc": {
+        "zh": "HuMR，投影众数",
+        "en": "HuMR, projected mode",
+        "de": "HuMR, projizierter Modus"
+      },
+      "n": 80,
+      "metrics": {
+        "teacher_bone_error_deg": 19.570990952390005,
+        "teacher_bone_gt45_pct": 13.750000000000002
+      }
+    }
+  ],
+  "metric_defs": {
+    "teacher_bone_error_deg": {
+      "zh": "平均骨段方向误差（度）",
+      "en": "Mean bone direction error (degrees)",
+      "de": "Mittlerer Knochenrichtungsfehler (Grad)",
+      "better": "lower",
+      "digits": 1
+    },
+    "teacher_bone_gt45_pct": {
+      "zh": "骨段误差 >45°（%）",
+      "en": "Bone errors above 45° (%)",
+      "de": "Knochenfehler über 45° (%)",
+      "better": "lower",
+      "digits": 1
+    }
+  },
+  "references": {}
+}

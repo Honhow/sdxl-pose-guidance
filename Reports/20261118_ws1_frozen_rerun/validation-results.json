@@ -1,0 +1,22 @@
+{
+  "trajectories": 32,
+  "referenceTrajectories": 32,
+  "steps": 3200,
+  "relativePaths": 9807,
+  "groupCsvReconciled": true,
+  "gpuSamples": 517,
+  "gpuPeakMiB": [
+    12902,
+    23355
+  ],
+  "maxConditioningDifference": 0.0031380653381347656,
+  "browserStarted": false,
+  "syntaxFiles": 10,
+  "staticPaths": 17,
+  "inMemorySmoke": {
+    "languages": 3,
+    "galleryStates": 72,
+    "viewerStates": 64,
+    "layerHistoryAnd3dSources": true
+  }
+}

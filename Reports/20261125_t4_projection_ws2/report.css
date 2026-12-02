@@ -1,0 +1,11 @@
+.panel .gif-strip { grid-template-columns: repeat(6, minmax(260px, 1fr)); }
+.panel .final-overview { min-width: 960px; }
+.metrics th[scope="row"] { min-width: 13rem; }
+.metrics th small { display: block; font-weight: normal; }
+.metrics td { text-align: right; }
+.target-overlays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.target-overlays figure { margin: 0; }
+.target-overlays img, #dialog-image.target-overlay { image-rendering: pixelated; }
+.target-overlays img { display: block; width: 100%; height: auto; }
+.target-overlays figcaption { font-size: 13px; margin-top: 6px; }
+@media (max-width: 750px) { .target-overlays { grid-template-columns: 1fr; } }

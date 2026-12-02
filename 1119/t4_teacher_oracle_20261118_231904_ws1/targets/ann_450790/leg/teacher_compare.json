@@ -1,0 +1,132 @@
+{
+  "case": "ann_450790/leg",
+  "seeds": [
+    {
+      "seed": 100,
+      "teachers": [
+        {
+          "source": "input",
+          "angle_to_source": {
+            "mean_deg": 5.085505756057363,
+            "per_bone_deg": [
+              6.520641649889126,
+              4.795821960636466,
+              3.940053657646497
+            ],
+            "matched": 3,
+            "wanted": 3
+          }
+        },
+        {
+          "source": "b0_final",
+          "angle_to_source": {
+            "mean_deg": 8.162802104660164,
+            "per_bone_deg": [
+              6.636303467502229,
+              2.5752923129812055,
+              15.276810533497057
+            ],
+            "matched": 3,
+            "wanted": 3
+          }
+        },
+        {
+          "source": "b0_step20",
+          "angle_to_source": {
+            "mean_deg": 7.003152325741266,
+            "per_bone_deg": [
+              5.744572989576071,
+              2.110618597719136,
+              13.154265389928591
+            ],
+            "matched": 3,
+            "wanted": 3
+          }
+        }
+      ],
+      "b0_final_hybrik_to_source": {
+        "mean_deg": 9.062289830211611,
+        "per_bone_deg": [
+          6.422025357318462,
+          2.058595436253281,
+          18.706248697063092
+        ],
+        "matched": 3,
+        "wanted": 3
+      },
+      "source_pose_available": true,
+      "missing_source_reason": null
+    },
+    {
+      "seed": 101,
+      "teachers": [
+        {
+          "source": "input",
+          "angle_to_source": {
+            "mean_deg": 5.085505756057363,
+            "per_bone_deg": [
+              6.520641649889126,
+              4.795821960636466,
+              3.940053657646497
+            ],
+            "matched": 3,
+            "wanted": 3
+          }
+        },
+        {
+          "source": "b0_final",
+          "angle_to_source": {
+            "mean_deg": 3.504539870679441,
+            "per_bone_deg": [
+              6.817495575072611,
+              0.1753056878815445,
+              3.5208183490841662
+            ],
+            "matched": 3,
+            "wanted": 3
+          }
+        },
+        {
+          "source": "b0_step20",
+          "angle_to_source": {
+            "mean_deg": 4.087271642541413,
+            "per_bone_deg": [
+              6.8900572863205465,
+              0.6550518970619664,
+              4.716705744241727
+            ],
+            "matched": 3,
+            "wanted": 3
+          }
+        }
+      ],
+      "b0_final_hybrik_to_source": {
+        "mean_deg": 3.1777850299607286,
+        "per_bone_deg": [
+          6.10902561782515,
+          1.0222320055051262,
+          2.40209746655191
+        ],
+        "matched": 3,
+        "wanted": 3
+      },
+      "source_pose_available": true,
+      "missing_source_reason": null
+    }
+  ],
+  "masked_bones": [
+    [
+      1,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ]
+  ],
+  "comparison": "2D bone directions, matched bones only; source_pose is evaluation-only"
+}

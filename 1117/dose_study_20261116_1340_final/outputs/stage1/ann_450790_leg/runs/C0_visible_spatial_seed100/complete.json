@@ -1,0 +1,38 @@
+{
+  "case": "ann_450790/leg",
+  "tag": "C0_visible_spatial_seed100",
+  "label": "C0_visible_spatial",
+  "method": "spatial",
+  "seed": 100,
+  "schedule": "reciprocal",
+  "steps": 100,
+  "initial_sha256": "e7d187c667adbda78d6da9332a949b34ef29bca7dc426fc6137b42dc20ed1fa6",
+  "noise_sha256": "8f1c1155624c4fc0f320c3e268d96e2bc1bcf81da4049deed5b16dcfc62ed913",
+  "wall_seconds": 204.41254515387118,
+  "observed": {
+    "steps": 100,
+    "spatial_updates": 10,
+    "direct_updates": 0,
+    "hybrik_target_calls": 10,
+    "nrdf_teacher_calls": 0,
+    "readout_3d_updates": 0,
+    "accepted_quaternion_teacher_steps": 0,
+    "student_loaded": false,
+    "actual_torch_execution": true
+  },
+  "recorded_frames": 100,
+  "active_guidance_steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "step50_latent_sha256": "45884e6ad2a53acc7a500e9089378256d183080e5d7d66410ac91b8ea72aa1d1",
+  "final_sha256": "da0a1904775708a41c0cdaf51cf3cc792886f5110cb3d1d4f1ddbfd5683ad089"
+}

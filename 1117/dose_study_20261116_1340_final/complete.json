@@ -1,0 +1,14 @@
+{
+  "cases": [
+    "stage1/ann_430225/lower_right_region",
+    "stage1/ann_477320/arm",
+    "stage1/ann_422536/arm",
+    "stage1/ann_450790/leg",
+    "stage2/ann_430225/lower_right_region",
+    "stage2/ann_477320/arm",
+    "stage2/ann_422536/arm",
+    "stage2/ann_450790/leg"
+  ],
+  "trajectories": 48,
+  "colour_correction_applied": false
+}

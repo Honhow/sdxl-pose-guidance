@@ -1,0 +1,745 @@
+{
+  "reconciliation": [
+    {
+      "group": "C0_visible_spatial",
+      "field": "closer_fraction",
+      "mean": 0.08333333333333333,
+      "median": 0,
+      "n": 8,
+      "csvMean": 0.08333333333333333,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "gap_to_previous_teacher_deg",
+      "mean": 14.684345987108019,
+      "median": 9.429022762510511,
+      "n": 8,
+      "csvMean": 14.684345987108019,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "teacher_correction_deg",
+      "mean": 7.97169885635376,
+      "median": 5.742364668846131,
+      "n": 8,
+      "csvMean": 7.97169885635376,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "openpose_turn_10_100",
+      "mean": 95.67771841493038,
+      "median": 126.36156025377036,
+      "n": 6,
+      "csvMean": 95.67771841493038,
+      "csvN": 6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "mean": null,
+      "median": null,
+      "n": 0,
+      "csvMean": null,
+      "csvN": 0,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "final_mask_error_diag",
+      "mean": 0.029553632198555144,
+      "median": 0.028209805839444345,
+      "n": 6,
+      "csvMean": 0.029553632198555144,
+      "csvN": 6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "wall_minutes",
+      "mean": 4.641677739106429,
+      "median": 3.6989222615996065,
+      "n": 8,
+      "csvMean": 4.641677739106429,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "teacher_drift_deg",
+      "mean": 11.183561192618477,
+      "median": 6.6029119160440235,
+      "n": 8,
+      "csvMean": 11.183561192618477,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "hybrik_turn_10_50",
+      "mean": 24.21139881014824,
+      "median": 16.107569694519043,
+      "n": 8,
+      "csvMean": 24.21139881014824,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "mean": 0.6230078778855335,
+      "median": 0.5466380296070078,
+      "n": 8,
+      "csvMean": 0.6230078778855335,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C0_visible_spatial",
+      "field": "direct_inner_accepted_mean",
+      "mean": null,
+      "median": null,
+      "n": 0,
+      "csvMean": null,
+      "csvN": 0,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "closer_fraction",
+      "mean": 0.20833333333333334,
+      "median": 0.2222222222222222,
+      "n": 8,
+      "csvMean": 0.20833333333333334,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "gap_to_previous_teacher_deg",
+      "mean": 12.489732017119724,
+      "median": 9.411398569742838,
+      "n": 8,
+      "csvMean": 12.489732017119724,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "teacher_correction_deg",
+      "mean": 7.814809954166412,
+      "median": 5.688444185256958,
+      "n": 8,
+      "csvMean": 7.814809954166412,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "openpose_turn_10_100",
+      "mean": 88.62452969186322,
+      "median": 119.72109285822894,
+      "n": 5,
+      "csvMean": 88.62452969186322,
+      "csvN": 5,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "mean": 3.388735290215087,
+      "median": 3.6500474145486463,
+      "n": 8,
+      "csvMean": 3.388735290215087,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "final_mask_error_diag",
+      "mean": 0.02845430357770123,
+      "median": 0.023485223482411867,
+      "n": 6,
+      "csvMean": 0.02845430357770123,
+      "csvN": 6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "wall_minutes",
+      "mean": 5.85666245923591,
+      "median": 5.20003407280116,
+      "n": 8,
+      "csvMean": 5.85666245923591,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "teacher_drift_deg",
+      "mean": 9.152754864758915,
+      "median": 6.995699577861362,
+      "n": 8,
+      "csvMean": 9.152754864758915,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "hybrik_turn_10_50",
+      "mean": 25.57833883166313,
+      "median": 13.657966136932373,
+      "n": 8,
+      "csvMean": 25.57833883166313,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "mean": 0.6208487314012051,
+      "median": 0.5376412046472157,
+      "n": 8,
+      "csvMean": 0.6208487314012051,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C1_direct_every5",
+      "field": "direct_inner_accepted_mean",
+      "mean": 1,
+      "median": 1,
+      "n": 8,
+      "csvMean": 1,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "closer_fraction",
+      "mean": 0.2638888888888889,
+      "median": 0.2222222222222222,
+      "n": 8,
+      "csvMean": 0.2638888888888889,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "gap_to_previous_teacher_deg",
+      "mean": 13.234121945169237,
+      "median": 10.839568800396389,
+      "n": 8,
+      "csvMean": 13.234121945169237,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "teacher_correction_deg",
+      "mean": 6.7714660741064865,
+      "median": 5.803165974824324,
+      "n": 8,
+      "csvMean": 6.771466074106486,
+      "csvN": 8,
+      "delta": 8.881784197001252e-16,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "openpose_turn_10_100",
+      "mean": 103.29501073511211,
+      "median": 127.70917120726361,
+      "n": 6,
+      "csvMean": 103.29501073511211,
+      "csvN": 6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "mean": 3.0187288085829174,
+      "median": 3.013084399706328,
+      "n": 8,
+      "csvMean": 3.0187288085829174,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "final_mask_error_diag",
+      "mean": 0.048552713318523066,
+      "median": 0.034863125958200264,
+      "n": 6,
+      "csvMean": 0.048552713318523066,
+      "csvN": 6,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "wall_minutes",
+      "mean": 14.648758143594993,
+      "median": 13.180144021458304,
+      "n": 8,
+      "csvMean": 14.648758143594993,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "teacher_drift_deg",
+      "mean": 10.3132300277551,
+      "median": 7.964662459161547,
+      "n": 8,
+      "csvMean": 10.3132300277551,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "hybrik_turn_10_50",
+      "mean": 41.219782799482346,
+      "median": 12.189589023590088,
+      "n": 8,
+      "csvMean": 41.219782799482346,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "mean": 0.3458846945665346,
+      "median": 0.27960938474028973,
+      "n": 8,
+      "csvMean": 0.3458846945665346,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    },
+    {
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_inner_accepted_mean",
+      "mean": 1,
+      "median": 1,
+      "n": 8,
+      "csvMean": 1,
+      "csvN": 8,
+      "delta": 0,
+      "ok": true
+    }
+  ],
+  "stepMedianChecks": [
+    {
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_422536/arm",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_430225/lower_right_region",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_450790/leg",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "group": "C0_visible_spatial",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "group": "C1_direct_every5",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 100,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "direct_drop_pct_median",
+      "ok": true
+    },
+    {
+      "case": "ann_477320/arm",
+      "seed": 101,
+      "group": "C2a_direct_each_5to50",
+      "field": "spatial_drop_pct_median",
+      "ok": true
+    }
+  ],
+  "runTimingChecks": [
+    {
+      "path": "../../1117/dose_study_20261116_1340/outputs/stage1/ann_450790_leg/runs/C2a_direct_each_5to50_seed101/complete.json",
+      "case": "ann_450790/leg",
+      "group": "C2a_direct_each_5to50",
+      "seed": 101,
+      "wallSeconds": 729.3991580260918,
+      "computedMinutes": 12.156652633768196,
+      "csvMinutes": 12.156652633768196,
+      "delta": 0,
+      "ok": true
+    }
+  ],
+  "media": {
+    "total": 104,
+    "existing": 104,
+    "missing": []
+  },
+  "sources": [
+    {
+      "path": "../../1117/dose_study_20261116_1340/analysis_1117_stage1/dose_trajectories.csv",
+      "sha256": "bd5c2511c696f71ebef4cd9748ee9c46a6422ed8b82827e65557bc8aeec2f3bc"
+    },
+    {
+      "path": "../../1117/dose_study_20261116_1340/analysis_1117_stage1/dose_steps.csv",
+      "sha256": "db9cff16ed61ad17a190902043836576c159468ca567fcd6c58d743372e7d664"
+    },
+    {
+      "path": "../../1117/dose_study_20261116_1340/analysis_1117_stage1/dose_groups.csv",
+      "sha256": "768289680cb4f0b1b934e30625e3701eca676bd2d4151dd67ac4383b7cf0c90c"
+    },
+    {
+      "path": "../../1117/dose_study_20261116_1340/analyze_dose.py",
+      "sha256": "3fb52c202fdfbcb739d6c44361815a7c84f4d83ce8d03d96eb6a95f48931e2b8"
+    },
+    {
+      "path": "../../1117/dose_study_20261116_1340/analysis/status_snapshot.txt",
+      "sha256": "9e03dd0aa1d3456a6c0e43fb059664aadd9177227313e5582b7e22491047f81e"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+.wrap { max-width: 1080px; }
+.hero .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.hero .top a { color: #b6e8df; }
+.language { display: flex; gap: .35rem; }
+.language button { padding: .25rem .65rem; }
+.language button[aria-pressed="true"] { background: #b6e8df; border-color: #b6e8df; }
+.panel > :last-child { margin-bottom: 0; }
+.panel li + li { margin-top: .5rem; }
+.training-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.7rem;
+  padding: 0;
+  list-style: none;
+}
+.training-flow li {
+  display: grid;
+  position: relative;
+  align-items: center;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: .86rem;
+  font-weight: 650;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.panel .training-flow li { margin: 0; }
+.training-flow li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .4rem);
+  transform: translateY(-50%);
+  color: var(--accent);
+}
+.method-table td { text-align: left; white-space: normal; }
+.method-table th { white-space: normal; }
+.method-table th:first-child { width: 24%; }
+.trace-chart { overflow-x: auto; color: var(--muted); }
+.trace-chart svg { min-width: 580px; fill: currentColor; font-size: 14px; }
+.chart-grid line { stroke: var(--line); }
+.swatch.dashed { height: 0; border-top: 3px dashed var(--group-color); }
+.case + .case { margin-top: 1.2rem; }
+.case-labels { display: grid; grid-template-columns: repeat(3, 1fr); background: #182532; color: white; }
+.case-labels span { padding: .35rem .5rem; font-size: .82rem; overflow-wrap: anywhere; text-align: center; }
+.case-strip { position: relative; aspect-ratio: 3 / 1; overflow: hidden; background: #808080; }
+.case-strip img { position: absolute; left: 0; }
+@media (max-width: 700px) {
+  .training-flow { grid-template-columns: 1fr; gap: 1.25rem; }
+  .training-flow li:not(:last-child)::after { content: '↓'; top: 100%; left: 50%; transform: translateX(-50%); }
+  .case-labels span { padding-inline: .2rem; }
+}

@@ -1,0 +1,206 @@
+{
+  "id": "20261117_washout",
+  "experiment": "20261117_washout",
+  "date": "2026-11-17",
+  "status": "final",
+  "title": {
+    "zh": "Direct 更新会被洗掉吗？",
+    "en": "Does denoising wash out Direct updates?",
+    "de": "Wäscht das Entrauschen Direct-Updates aus?"
+  },
+  "question": {
+    "zh": "一次 Direct 推动后 5 步，两条分支离固定老师的距离差还剩多少？",
+    "en": "Five steps after a Direct push, how far apart are the branch distances to the fixed teacher?",
+    "de": "Wie groß ist fünf Schritte nach einem Direct-Impuls der Unterschied der Zweigabstände zum festen Lehrer?"
+  },
+  "conclusion": {
+    "zh": "B0 / W1 / W3: closer 0.153 / 0.181 / 0.181; gap 13.715 / 12.371 / 12.676°; finalErr 0.0431 / 0.0302 / 0.0291. Δangle₅ (W1 / W3): 0.000° / 0.277°. closer/gap 每组 n=8，finalErr 每组 n=6；洗掉指标为事件中位数，各 n=80。",
+    "en": "B0 / W1 / W3: closer 0.153 / 0.181 / 0.181; gap 13.715 / 12.371 / 12.676°; finalErr 0.0431 / 0.0302 / 0.0291. Δangle₅ (W1 / W3): 0.000° / 0.277°. closer/gap n=8 per group, finalErr n=6; washout values are event medians, n=80 each.",
+    "de": "B0 / W1 / W3: closer 0.153 / 0.181 / 0.181; gap 13.715 / 12.371 / 12.676°; finalErr 0.0431 / 0.0302 / 0.0291. Δangle₅ (W1 / W3): 0.000° / 0.277°. closer/gap n=8 je Gruppe, finalErr n=6; Washout-Werte sind Ereignismediane, jeweils n=80."
+  },
+  "result_dir": "1117/washout_20261117_1558",
+  "batch": "washout_20261117_1558",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536",
+    "ann_450790"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "references": {},
+  "metric_defs": {
+    "closer_fraction": {
+      "zh": "s=10、15、…、50 的 9 次比较中，当前 HybrIK 比上次 HybrIK 更接近上次老师的比例；仅遮挡肢体旋转关节。",
+      "en": "Fraction of 9 comparisons at s=10, 15, …, 50 in which the current HybrIK pose is closer to the previous teacher than the previous HybrIK pose; occluded-limb rotational joints only.",
+      "de": "Anteil von 9 Vergleichen bei s=10, 15, …, 50, in denen die aktuelle HybrIK-Pose näher am vorherigen teacher liegt als die vorherige HybrIK-Pose; nur Rotationsgelenke der verdeckten Extremität.",
+      "better": "higher",
+      "digits": 3
+    },
+    "gap_to_previous_teacher_deg": {
+      "zh": "当前 HybrIK 到上次老师的平均旋转角差（°），使用同样的 9 次比较。",
+      "en": "Mean rotational angular distance (°) from the current HybrIK pose to the previous teacher, over the same 9 comparisons.",
+      "de": "Mittlerer Rotationswinkelabstand (°) der aktuellen HybrIK-Pose zum vorherigen teacher über dieselben 9 Vergleiche.",
+      "better": "lower",
+      "digits": 3
+    },
+    "teacher_correction_deg": {
+      "zh": "同一步 HybrIK 到新老师的遮挡旋转角距；按第 5、10、…、50 步的 10 次探测求均值。",
+      "en": "Same-step masked rotational distance from HybrIK to the new teacher, averaged over 10 probes at steps 5, 10, …, 50.",
+      "de": "Maskierter Rotationsabstand von HybrIK zum neuen Lehrer desselben Schritts, gemittelt über 10 Proben bei 5, 10, …, 50.",
+      "better": "none",
+      "digits": 3
+    },
+    "direct_drop_pct_median": {
+      "zh": "轨迹内 Direct 更新降幅 100×(1−loss_after/loss_before) 的中位数，再跨轨迹取均值；固定老师的四元数跟踪损失。",
+      "en": "Within-trajectory median of 100×(1−loss_after/loss_before) over Direct updates, then averaged across trajectories; quaternion tracking loss against a fixed teacher.",
+      "de": "Median von 100×(1−loss_after/loss_before) über Direct-Updates je Trajektorie, anschließend Mittelwert über Trajektorien; Quaternionen-Trackingverlust bei festem teacher.",
+      "better": "higher",
+      "digits": 1
+    },
+    "final_mask_error_diag": {
+      "zh": "最终遮挡区匹配关节到原图 OpenPose 参考的平均距离 / 图像对角线；0.03 即 3%。网球无参考。",
+      "en": "Mean distance of matched occluded joints in the final image to the original-image OpenPose reference, divided by image diagonal; 0.03 means 3%. No tennis reference is available.",
+      "de": "Mittlerer Abstand zugeordneter verdeckter Gelenke im Endbild zur OpenPose-Referenz des Originalbilds, geteilt durch die Bilddiagonale; 0.03 entspricht 3%. Für Tennis fehlt die Referenz.",
+      "better": "lower",
+      "digits": 4
+    },
+    "openpose_turn_10_100": {
+      "zh": "所选骨段在第 10 与第 100 步的 OpenPose 2D 方向夹角，范围 0–180°；描述后期转动，不等价于准确度。",
+      "en": "OpenPose 2D angle between selected bone directions at steps 10 and 100, in [0,180°]. It describes late motion, not accuracy.",
+      "de": "OpenPose-2D-Winkel zwischen ausgewählten Knochensegmenten bei Schritt 10 und 100, in [0,180°]. Beschreibt späte Bewegung, nicht Genauigkeit.",
+      "better": "none",
+      "digits": 3
+    },
+    "openpose_turn_30_100": {
+      "zh": "第 30 步至第 100 步，指定遮挡肢体 OpenPose 骨段的二维夹角；缺失任一端点则为空。",
+      "en": "2D angle between the selected masked OpenPose bone at steps 30 and 100; null if an endpoint is missing.",
+      "de": "2D-Winkel des gewählten maskierten OpenPose-Knochens zwischen Schritt 30 und 100; leer bei fehlenden Endpunkten.",
+      "better": "none",
+      "digits": 3
+    },
+    "wall_minutes": {
+      "zh": "成功轨迹生成分钟数；不含失败重试、排队和评估。",
+      "en": "Generation time in minutes for the successful trajectory; excludes failed retries, queueing and evaluation.",
+      "de": "Generierungsdauer der erfolgreichen Trajektorie in Minuten; ohne fehlgeschlagene Wiederholungen, Wartezeit und Bewertung.",
+      "better": "lower",
+      "digits": 1
+    },
+    "washout_delta_angle_k5_median": {
+      "zh": "事件等权的 Δangle₅ 中位数（°）；正值表示引导分支更靠近固定老师。",
+      "en": "Event-weighted median Δangle₅ (°); positive means the guided branch is closer to the fixed teacher.",
+      "de": "Ereignisgewichteter Median Δangle₅ (°); positiv bedeutet, dass der geführte Zweig dem festen Lehrer näher ist.",
+      "better": "none",
+      "digits": 3
+    }
+  },
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL；无任何引导。C0 是 Spatial-only，二者不同。",
+        "en": "Native SDXL; no guidance. C0 is Spatial-only, a different group.",
+        "de": "Natives SDXL ohne Guidance. C0 ist eine andere Gruppe mit ausschließlich Spatial."
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.15277777777777776,
+        "gap_to_previous_teacher_deg": 13.715340617630215,
+        "teacher_correction_deg": 7.784204716980458,
+        "direct_drop_pct_median": null,
+        "final_mask_error_diag": 0.04307007797274001,
+        "openpose_turn_10_100": 67.93256325684949,
+        "openpose_turn_30_100": 50.29170030253299,
+        "wall_minutes": 6.399786102093731,
+        "washout_delta_angle_k5_median": null
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "direct_drop_pct_median": 0,
+        "final_mask_error_diag": 6,
+        "openpose_turn_10_100": 5,
+        "openpose_turn_30_100": 5,
+        "wall_minutes": 8,
+        "washout_delta_angle_k5_median": 0
+      },
+      "metric_aggregation": {
+        "washout_delta_angle_k5_median": "median over Direct events; other metrics are trajectory means"
+      }
+    },
+    {
+      "id": "W1_direct_every5",
+      "short": "W1",
+      "desc": {
+        "zh": "可见 Spatial + Direct ×1；对应剂量 C1。",
+        "en": "Visible Spatial + Direct ×1; matches dose C1.",
+        "de": "Sichtbares Spatial + Direct ×1; entspricht Dosis C1."
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.18055555555555555,
+        "gap_to_previous_teacher_deg": 12.37134372525745,
+        "teacher_correction_deg": 7.772654882073402,
+        "direct_drop_pct_median": 3.7215470164652897,
+        "final_mask_error_diag": 0.030151489333495984,
+        "openpose_turn_10_100": 97.67105220881975,
+        "openpose_turn_30_100": 73.14806661354822,
+        "wall_minutes": 11.384809235800017,
+        "washout_delta_angle_k5_median": 0.00014494314732793612
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "direct_drop_pct_median": 8,
+        "final_mask_error_diag": 6,
+        "openpose_turn_10_100": 6,
+        "openpose_turn_30_100": 6,
+        "wall_minutes": 8,
+        "washout_delta_angle_k5_median": 80
+      },
+      "metric_aggregation": {
+        "washout_delta_angle_k5_median": "median over Direct events; other metrics are trajectory means"
+      }
+    },
+    {
+      "id": "W3_direct_every5_inner4",
+      "short": "W3",
+      "desc": {
+        "zh": "可见 Spatial + Direct ×4；对应剂量 C3。",
+        "en": "Visible Spatial + Direct ×4; matches dose C3.",
+        "de": "Sichtbares Spatial + Direct ×4; entspricht Dosis C3."
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.18055555555555558,
+        "gap_to_previous_teacher_deg": 12.675890505313873,
+        "teacher_correction_deg": 7.6791347652673725,
+        "direct_drop_pct_median": 9.81971361598482,
+        "final_mask_error_diag": 0.029069756937198276,
+        "openpose_turn_10_100": 94.47813826980165,
+        "openpose_turn_30_100": 49.22257175246164,
+        "wall_minutes": 16.302244099277086,
+        "washout_delta_angle_k5_median": 0.27695572911843946
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "direct_drop_pct_median": 8,
+        "final_mask_error_diag": 6,
+        "openpose_turn_10_100": 5,
+        "openpose_turn_30_100": 3,
+        "wall_minutes": 8,
+        "washout_delta_angle_k5_median": 80
+      },
+      "metric_aggregation": {
+        "washout_delta_angle_k5_median": "median over Direct events; other metrics are trajectory means"
+      }
+    }
+  ]
+}

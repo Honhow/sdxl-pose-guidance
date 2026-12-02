@@ -1,0 +1,16 @@
+occlusion,cohort_instances,cohort_label,limb,rule,n_total,n_valid,n_missing,median_deg,fraction_gt45
+full,40,仅全挡、40 个实例,all,always_b0_final,160,160,0,7.777188509649999,0.08125
+full,40,仅全挡、40 个实例,all,always_input,80,80,0,10.78120000505,0.1
+full,40,仅全挡、40 个实例,all,b0_circular_median_2,80,80,0,6.746229818050001,0.075
+full,40,仅全挡、40 个实例,all,b0_if_agree_else_input,80,80,0,7.76896236005,0.075
+full,40,仅全挡、40 个实例,all,mean_input_and_b0,160,160,0,8.5266429176,0.0625
+full,40,仅全挡、40 个实例,arm,always_b0_final,80,80,0,8.1622440818,0.1125
+full,40,仅全挡、40 个实例,arm,always_input,40,40,0,14.12565134135,0.15
+full,40,仅全挡、40 个实例,arm,b0_circular_median_2,40,40,0,6.5204546714,0.1
+full,40,仅全挡、40 个实例,arm,b0_if_agree_else_input,40,40,0,7.5547608994,0.125
+full,40,仅全挡、40 个实例,arm,mean_input_and_b0,80,80,0,11.98220791425,0.1
+full,40,仅全挡、40 个实例,leg,always_b0_final,80,80,0,7.777188509649999,0.05
+full,40,仅全挡、40 个实例,leg,always_input,40,40,0,9.15595652825,0.05
+full,40,仅全挡、40 个实例,leg,b0_circular_median_2,40,40,0,6.804193602,0.05
+full,40,仅全挡、40 个实例,leg,b0_if_agree_else_input,40,40,0,7.9619167808,0.025
+full,40,仅全挡、40 个实例,leg,mean_input_and_b0,80,80,0,7.25497660065,0.025

@@ -1,0 +1,118 @@
+{
+  "id": "20261129_readout_kp25d_ws2",
+  "experiment": "20261129_readout_kp25d_v2",
+  "date": "2026-11-29",
+  "status": "final",
+  "title": {
+    "zh": "3D readout 头改成热图 + 深度（两版）",
+    "en": "Two 3D readout heads with heatmaps and depth maps",
+    "de": "Zwei 3D-Readout-Köpfe mit Heatmaps und Tiefenkarten"
+  },
+  "question": {
+    "zh": "逐关节热图和深度图能否让 readout 更准确地读出被遮挡骨的 3D 方向？",
+    "en": "Can per-joint heatmaps and depth maps improve the readout of occluded 3D bone directions?",
+    "de": "Verbessern Heatmaps und Tiefenkarten pro Gelenk das Auslesen verdeckter 3D-Knochenrichtungen?"
+  },
+  "conclusion": {
+    "zh": "v2 在同源验证集上改善，COCO 大黑框误差却从第一版的 32.9° 升到 33.4°。两版都落后于 bone3d 的 27.4°。",
+    "en": "v2 improved on in-domain validation, but COCO error with rectangular masks rose from 32.9° in v1 to 33.4°. Both versions trailed bone3d at 27.4°.",
+    "de": "v2 verbesserte sich bei der Validierung auf Daten derselben Herkunft. Auf COCO mit Rechteckmasken stieg der Fehler von 32,9° in v1 auf 33,4°. Beide Versionen lagen hinter bone3d mit 27,4°."
+  },
+  "cohort": {
+    "zh": "COCO2014-Val EFT 2,000 人 · n 为跨步骨段读数",
+    "en": "2,000 COCO2014-Val EFT people · n counts bone readings across steps",
+    "de": "2.000 Personen aus COCO2014-Val EFT · n zählt Knochenmessungen über die Schritte"
+  },
+  "result_dir": "../../1130/readout_kp25d_v2_20261129_060311_ws2",
+  "batch": "readout_kp25d_v2_20261129_060311_ws2",
+  "result_dirs": {
+    "v1": "../../1130/readout_kp25d_20261128_175922_ws2",
+    "v2": "../../1130/readout_kp25d_v2_20261129_060311_ws2"
+  },
+  "batches": {
+    "v1": "readout_kp25d_20261128_175922_ws2",
+    "v2": "readout_kp25d_v2_20261129_060311_ws2"
+  },
+  "images": [
+    "ann_430225/lower_right_region",
+    "ann_477320/arm",
+    "ann_422536/arm"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "v2_rect",
+      "short": "v2 · Rect.",
+      "desc": {
+        "zh": "v2 · 大黑框",
+        "en": "v2 · Large rectangular mask",
+        "de": "v2 · Große Rechteckmaske"
+      },
+      "n": 412944,
+      "metrics": {
+        "coco_eft_occluded_bone_error_deg": 33.38849413163983
+      }
+    },
+    {
+      "id": "v1_rect",
+      "short": "v1 · Rect.",
+      "desc": {
+        "zh": "第一版 · 大黑框",
+        "en": "v1 · Large rectangular mask",
+        "de": "v1 · Große Rechteckmaske"
+      },
+      "n": 412944,
+      "metrics": {
+        "coco_eft_occluded_bone_error_deg": 32.85459166006096
+      }
+    },
+    {
+      "id": "v2_black",
+      "short": "v2 · Full black",
+      "desc": {
+        "zh": "v2 · 全黑",
+        "en": "v2 · Full black",
+        "de": "v2 · Ganz schwarz"
+      },
+      "n": 552000,
+      "metrics": {
+        "coco_eft_occluded_bone_error_deg": 40.32101978528672
+      }
+    },
+    {
+      "id": "v1_black",
+      "short": "v1 · Full black",
+      "desc": {
+        "zh": "第一版 · 全黑",
+        "en": "v1 · Full black",
+        "de": "v1 · Ganz schwarz"
+      },
+      "n": 552000,
+      "metrics": {
+        "coco_eft_occluded_bone_error_deg": 38.63136472514056
+      }
+    }
+  ],
+  "metric_defs": {
+    "coco_eft_occluded_bone_error_deg": {
+      "zh": "COCO EFT 遮挡骨方向平均角误差（°），按骨数加权，第 5–60 步每 5 步采样。",
+      "en": "Mean angular error (°) for occluded bones against COCO EFT, weighted by bone count, at steps 5–60 in increments of five.",
+      "de": "Mittlerer Winkelfehler (°) verdeckter Knochen gegenüber COCO EFT, nach Knochenanzahl gewichtet, alle fünf Schritte von 5 bis 60.",
+      "better": "lower",
+      "digits": 1
+    }
+  },
+  "references": {
+    "coco_eft_occluded_bone_error_deg": {
+      "value": 13.840743565384793,
+      "source": {
+        "zh": "HybrIK 干净原图 · 矩形框遮挡骨",
+        "en": "HybrIK on clean originals · rectangle-occluded bones",
+        "de": "HybrIK auf sauberen Originalbildern · durch Rechtecke verdeckte Knochen"
+      }
+    }
+  }
+}

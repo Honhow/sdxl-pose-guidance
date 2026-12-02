@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>readout 三维骨架 vs HybrIK</title>
+<style>
+body{font-family:system-ui,"Microsoft YaHei",sans-serif;margin:16px;background:#fafafa;color:#222}
+h1{font-size:18px;margin:0 0 6px} .note{font-size:13px;color:#555;max-width:1200px;line-height:1.5}
+.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.bar label{font-size:13px} select,input{font-size:13px}
+.row{display:flex;gap:16px;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px}
+.panel h2{font-size:14px;margin:0 0 6px}
+canvas{display:block;background:#fff;cursor:grab}
+.legend span{display:inline-block;margin-right:12px;font-size:12px}
+.legend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:4px}
+.stats{font-size:12px;color:#444;margin-top:6px;line-height:1.5}
+</style></head><body>
+<h1>readout 读出的三维骨架 vs HybrIK（B0，不引导）</h1>
+<div class="note">
+每个时点：官方<b>关键点头</b>（18 张热图取最大值）或<b>彩色姿态头</b>（颜色解析 r3）给出关节的二维位置，<b>深度头</b>在这些位置给出前后（S1：用框外身体像素对齐到老师网格深度），反投影成三维点（“原始点”）；再用 IK + NRDF 拟合成 SMPL 骨架（I1 从固定老师出发，I2 从零姿态出发）。
+对照：<b>HybrIK（最终图）</b>是第 100 步最终图上的读数；<b>固定老师</b>是第 0 步 HybrIK + NRDF 的目标。所有骨架都以骨盆为原点。粗线 = 被遮挡的肢体。左键拖动旋转，滚轮缩放。
+渲染拟合直接匹配整张彩色姿态图。PD 同时匹配 S1 对齐后的深度。选择变体后可对比 I1 和 I2。
+</div>
+<div class="bar">
+<label>图 / seed <select id="case"></select></label>
+<label>步 <input id="step" type="range" min="0" max="12" value="7"> <b id="stepv"></b></label>
+<label>来源 <select id="src"><option value="keypoint">关键点头</option><option value="color">彩色姿态头（颜色解析）</option></select></label>
+<label id="renderOptions" hidden>渲染拟合变体 <select id="renderVariant"></select></label>
+<label><input type="checkbox" id="raw" checked> 原始点</label>
+<label><input type="checkbox" id="fitI2" checked> 拟合 I2（零姿态起点）</label>
+<label><input type="checkbox" id="fitI1"> 拟合 I1（老师起点）</label>
+<label><input type="checkbox" id="hyb" checked> HybrIK（最终图）</label>
+<label><input type="checkbox" id="tea" checked> 固定老师</label>
+<button id="front">正视（相机）</button><button id="side">侧视</button><button id="top">俯视</button>
+</div>
+<div class="row">
+<div class="panel"><h2>当前步的生成预览 + 二维关节</h2><canvas id="img" width="512" height="512"></canvas>
+<div class="legend" id="overlayLegend"></div></div>
+<div class="panel"><h2>三维（相机坐标：x 右，y 下，z 远离镜头）</h2><canvas id="c3" width="620" height="560"></canvas>
+<div class="legend"><span><i style="background:#e4572e"></i>readout 拟合</span><span><i style="background:#f0a202"></i>readout 拟合 I1</span><span><i style="background:#111"></i>原始点</span><span><i style="background:#2e86de"></i>HybrIK 最终图</span><span><i style="background:#27ae60"></i>固定老师</span></div>
+<div class="stats" id="stats"></div></div>
+</div>
+<script src="../readout3d/data.js"></script>
+<script src="../readout_render/render_data.js"></script>
+<script>
+const D=window.DATA, RD=window.RENDER_DATA, P=D.parents;
+const STEPS=RD ? RD.steps : D.steps;
+const KP='../../outputs/stage1/';
+const caseSel=document.getElementById('case');
+Object.keys(D.cases).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k.replace('ann_','').replace('_lower_right_region',' 网球').replace('477320_arm','477320 棒球').replace('422536_arm','422536 女子网球');caseSel.appendChild(o)});
+caseSel.value='ann_477320_arm_seed101';
+let yaw=0,pitch=0,zoom=1;
+const $=id=>document.getElementById(id);
+$('step').max=STEPS.length-1;
+$('step').value=Math.max(0,STEPS.indexOf(50));
+if(RD){
+ $('src').add(new Option('渲染拟合','render'));
+ for(const method of ['P','PD'])for(const state of ['off','on']){
+  const key=method+'_NRDF_'+state;
+  const present=Object.values(RD.cases).some(C=>Object.values(C.steps).some(S=>S.render?.[key]));
+  if(present)$('renderVariant').add(new Option(method+' · NRDF '+(state==='on'?'有':'无'),key));
+ }
+ $('src').value='render';
+}
+['case','step','src','renderVariant','raw','fitI2','fitI1','hyb','tea'].forEach(id=>$(id).addEventListener('input',draw));
+$('front').onclick=()=>{yaw=0;pitch=0;draw()};$('side').onclick=()=>{yaw=Math.PI/2;pitch=0;draw()};$('top').onclick=()=>{yaw=0;pitch=-Math.PI/2;draw()};
+const c3=$('c3'),g=c3.getContext('2d');let drag=null;
+c3.onmousedown=e=>drag=[e.clientX,e.clientY];window.onmouseup=()=>drag=null;
+window.onmousemove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*0.01;pitch+=(e.clientY-drag[1])*0.01;drag=[e.clientX,e.clientY];draw()};
+c3.onwheel=e=>{e.preventDefault();zoom*=e.deltaY<0?1.1:0.9;draw()};
+function rot(p){const[x,y,z]=p;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const x1=cy*x+sy*z,z1=-sy*x+cy*z;const y2=cp*y-sp*z1,z2=sp*y+cp*z1;return[x1,y2,z2]}
+function scr(p){const r=rot(p);const s=230*zoom;return[c3.width/2+r[0]*s,c3.height/2+r[1]*s+20]}
+function skel(J,color,hidden,dash){if(!J)return;g.setLineDash(dash?[6,4]:[]);
+ for(let j=1;j<24;j++){const p=P[j];if(!J[j]||!J[p])continue;const a=scr(J[p]),b=scr(J[j]);
+  g.strokeStyle=color;g.lineWidth=hidden.includes(j)?5:2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
+ g.setLineDash([])}
+function pts(J,hidden){if(!J)return;for(let j=0;j<24;j++){if(!J[j])continue;const a=scr(J[j]);g.fillStyle=hidden.includes(j)?'#c0392b':'#111';g.beginPath();g.arc(a[0],a[1],hidden.includes(j)?5:3,0,7);g.fill()}}
+function dir(J,a,b){if(!J||!J[a]||!J[b])return null;const v=[0,1,2].map(i=>J[b][i]-J[a][i]);const n=Math.hypot(...v);return n?v.map(x=>x/n):null}
+function ang(u,v){if(!u||!v)return'–';return (Math.acos(Math.max(-1,Math.min(1,u[0]*v[0]+u[1]*v[1]+u[2]*v[2])))*180/Math.PI).toFixed(0)+'°'}
+const imgC=$('img'),ig=imgC.getContext('2d');const cache={};
+function draw(){const key=caseSel.value,C=D.cases[key],si=+$('step').value,step=STEPS[si];$('stepv').textContent=step;
+ const S=C.steps[String(step)]||{},src=$('src').value,H=C.hidden;
+ const render=src==='render', variant=$('renderVariant').value;
+ const renderCase=RD?.cases[key];
+ const R=(render?renderCase?.steps[step]?.render?.[variant]:S[src])||{};
+ $('renderOptions').hidden=!render;
+ $('raw').disabled=render;
+ const bones=(render&&renderCase?.bones)||H.map(j=>[P[j],j]);
+ g.clearRect(0,0,c3.width,c3.height);
+ // axes
+ g.strokeStyle='#ddd';g.lineWidth=1;[[[0,0,0],[.3,0,0],'x'],[[0,0,0],[0,.3,0],'y'],[[0,0,0],[0,0,.3],'z']].forEach(([a,b,t])=>{const A=scr(a),B=scr(b);g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();g.fillStyle='#999';g.fillText(t,B[0]+3,B[1])});
+ if($('tea').checked)skel(C.teacher,'#27ae60',H,true);
+ if($('hyb').checked)skel(C.hybrik_final,'#2e86de',H,false);
+ if($('fitI1').checked)skel(R.fit_I1,'#f0a202',H,false);
+ if($('fitI2').checked)skel(R.fit_I2,'#e4572e',H,false);
+ if($('raw').checked)pts(R.raw,H);
+ // stats: occluded bones direction vs HybrIK final
+ let s='遮挡骨头三维方向（对 HybrIK 最终图）：';
+ bones.forEach(([a,b])=>{s+=`<br>骨头 ${a}→${b}：拟合 I2 ${ang(dir(R.fit_I2,a,b),dir(C.hybrik_final,a,b))}，拟合 I1 ${ang(dir(R.fit_I1,a,b),dir(C.hybrik_final,a,b))}，固定老师 ${ang(dir(C.teacher,a,b),dir(C.hybrik_final,a,b))}`});
+ s+=`<br>NRDF 改动：I1 ${R.nrdf_I1??'–'}°，I2 ${R.nrdf_I2??'–'}°`;
+ if(render){
+  const fmt=(v,n=1)=>v==null?'–':Number(v).toFixed(n);
+  s=s.split('<br>NRDF 改动')[0];
+  for(const i of ['I1','I2']){
+   const m=R['metrics_'+i]||{};
+   s+=`<br>${i} · 二维误差 ${fmt(m.masked_bone_angle_2d_deg)}° · 姿态 MSE ${fmt(m.pose_mse,6)} · 逆深度 MSE ${fmt(m.depth_mse,6)}`;
+  }
+  s+=`<br>I1 / I2 平均关节旋转角距 ${fmt(R.i1_i2_rotation_deg)}° · 遮挡骨头角距 ${fmt(R.i1_i2_masked_direction_deg)}°`;
+  if(!R.fit_I1&&!R.fit_I2)s+='<br>该变体在此步没有拟合结果。';
+ }else if(!S[src])s+='<br>此来源未导出该步。';
+ $('stats').innerHTML=s;
+ // image
+ const [flat,seed]=[key.replace(/_seed\d+$/,''),key.match(/seed(\d+)/)[1]];
+ const url=KP+flat+'/frames/B0_keypoint_seed'+seed+'/composite_'+String(step-1).padStart(3,'0')+'.png';
+ const im=cache[url]||(cache[url]=Object.assign(new Image(),{src:url}));
+ const paint=()=>{ig.clearRect(0,0,512,512);if(im.naturalWidth)ig.drawImage(im,0,0,512,512);
+  const LM=D.landmarks, hidOP=LM.filter(([s,o])=>H.includes(s)).map(([s,o])=>o);
+  const layers=render
+   ? [['I1','#f0a202'],['I2','#e4572e']].filter(([i])=>$('fit'+i).checked)
+   : [['keypoint','#e4572e'],['color','#2e86de']];
+  $('overlayLegend').textContent=render?'渲染拟合 · I1 橙黄，I2 红橙 · 空心圈 = 遮挡关节':'关键点头 · 红橙，颜色解析 · 蓝 · 空心圈 = 遮挡关节';
+  layers.forEach(([n,col])=>{const px=(render?R['px_'+n]:S[n]?.px)||[];px.forEach((p,j)=>{if(!p)return;ig.strokeStyle=col;ig.fillStyle=col;ig.lineWidth=2;ig.beginPath();ig.arc(p[0]/2,p[1]/2,hidOP.includes(j)?6:3.5,0,7);hidOP.includes(j)?ig.stroke():ig.fill()})})};
+ im.complete?paint():im.onload=paint;
+ drawTitle();}
+function drawTitle(){}
+draw();
+</script></body></html>

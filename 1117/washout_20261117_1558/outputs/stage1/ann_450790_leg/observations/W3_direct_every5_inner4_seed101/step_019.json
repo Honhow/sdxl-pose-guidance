@@ -1,0 +1,587 @@
+{
+  "spatial_before": 0.14204220473766327,
+  "spatial_after": 0.14134620130062103,
+  "spatial_lr": 0.05,
+  "spatial_gradient_norm": 0.0002658343582879752,
+  "spatial_displacement_norm": 3.641428232192993,
+  "spatial_optimizer": "masked_rms_gd",
+  "spatial_step_size": 0.05,
+  "spatial_schedule": "reciprocal",
+  "sampling_step": 20,
+  "scheduler_step_index": 19,
+  "optimizer_steps": 1,
+  "spatial_inner_steps": 1,
+  "spatial_loss_mode": "visible_pose_support",
+  "gradient_mask_rms": 2.6061875360028353e-06,
+  "spatial_actual_update_rms": 0.05000000074505806,
+  "backtracking": false,
+  "loss_increase_allowed": true,
+  "loss_increased": false,
+  "step_applied": true,
+  "rmsprop_used": false,
+  "teacher_loaded": false,
+  "direct": {
+    "teacher": {
+      "teacher_requested": true,
+      "teacher_iterations": 20,
+      "accepted_teacher_steps": 20,
+      "raw_before": 0.0733712837100029,
+      "raw_after": 0.010123670101165771,
+      "visible_after": 0.0,
+      "history": [
+        {
+          "iteration": 0,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.0733712837100029,
+          "raw_before": 0.0733712837100029,
+          "raw_after": 0.06372424960136414,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.06372424960136414,
+              "raw": 0.06372424960136414,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 1,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.06372424960136414,
+          "raw_before": 0.06372424960136414,
+          "raw_after": 0.05560827627778053,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.05560827627778053,
+              "raw": 0.05560827627778053,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 2,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.05560827627778053,
+          "raw_before": 0.05560827627778053,
+          "raw_after": 0.048775866627693176,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.048775866627693176,
+              "raw": 0.048775866627693176,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 3,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.048775866627693176,
+          "raw_before": 0.048775866627693176,
+          "raw_after": 0.04300578683614731,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.04300578683614731,
+              "raw": 0.04300578683614731,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 4,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.04300578683614731,
+          "raw_before": 0.04300578683614731,
+          "raw_after": 0.03811169043183327,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.03811169043183327,
+              "raw": 0.03811169043183327,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 5,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.03811169043183327,
+          "raw_before": 0.03811169043183327,
+          "raw_after": 0.03394174948334694,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.03394174948334694,
+              "raw": 0.03394174948334694,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 6,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.03394174948334694,
+          "raw_before": 0.03394174948334694,
+          "raw_after": 0.030371766537427902,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.030371766537427902,
+              "raw": 0.030371766537427902,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 7,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.030371766537427902,
+          "raw_before": 0.030371766537427902,
+          "raw_after": 0.027301132678985596,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.027301132678985596,
+              "raw": 0.027301132678985596,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 8,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.027301132678985596,
+          "raw_before": 0.027301132678985596,
+          "raw_after": 0.024646764621138573,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.024646764621138573,
+              "raw": 0.024646764621138573,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 9,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.024646764621138573,
+          "raw_before": 0.024646764621138573,
+          "raw_after": 0.022340044379234314,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.022340044379234314,
+              "raw": 0.022340044379234314,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 10,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.022340044379234314,
+          "raw_before": 0.022340044379234314,
+          "raw_after": 0.02032513916492462,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.02032513916492462,
+              "raw": 0.02032513916492462,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 11,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.02032513916492462,
+          "raw_before": 0.02032513916492462,
+          "raw_after": 0.018557710573077202,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.018557710573077202,
+              "raw": 0.018557710573077202,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 12,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.018557710573077202,
+          "raw_before": 0.018557710573077202,
+          "raw_after": 0.01700393483042717,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.01700393483042717,
+              "raw": 0.01700393483042717,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 13,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.01700393483042717,
+          "raw_before": 0.01700393483042717,
+          "raw_after": 0.01563529297709465,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.01563529297709465,
+              "raw": 0.01563529297709465,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 14,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.01563529297709465,
+          "raw_before": 0.01563529297709465,
+          "raw_after": 0.014426703564822674,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.014426703564822674,
+              "raw": 0.014426703564822674,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 15,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.014426703564822674,
+          "raw_before": 0.014426703564822674,
+          "raw_after": 0.013356226496398449,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.013356226496398449,
+              "raw": 0.013356226496398449,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 16,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.013356226496398449,
+          "raw_before": 0.013356226496398449,
+          "raw_after": 0.012405595742166042,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.012405595742166042,
+              "raw": 0.012405595742166042,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 17,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.012405595742166042,
+          "raw_before": 0.012405595742166042,
+          "raw_after": 0.011558856815099716,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.011558856815099716,
+              "raw": 0.011558856815099716,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 18,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.011558856815099716,
+          "raw_before": 0.011558856815099716,
+          "raw_after": 0.010802315548062325,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.010802315548062325,
+              "raw": 0.010802315548062325,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        },
+        {
+          "iteration": 19,
+          "accepted": true,
+          "scale": 0,
+          "objective": 0.010802315548062325,
+          "raw_before": 0.010802315548062325,
+          "raw_after": 0.010123670101165771,
+          "visible_before": 0.0,
+          "visible_after": 0.0,
+          "trials": [
+            {
+              "scale": 0,
+              "eta": 0.05,
+              "objective": 0.010123670101165771,
+              "raw": 0.010123670101165771,
+              "visible": 0.0,
+              "accepted": true
+            }
+          ]
+        }
+      ],
+      "replaced_openpose_indices": [
+        5,
+        6,
+        7,
+        2,
+        3,
+        4,
+        11,
+        12,
+        13,
+        8,
+        9,
+        10
+      ],
+      "native_crop_max_abs": 7.152557373046875e-07,
+      "native_inverse_forward_max_abs_m": 3.159046173095703e-06,
+      "native_target_fk_max_abs_m": 3.5762786865234375e-07,
+      "native_camera_max_abs_px": 6.103515625e-05,
+      "target_fixed_for_candidates": true,
+      "student_loaded": false,
+      "full_source_rgb_used": false,
+      "source_skeleton_used": false,
+      "visible_anchor_count": 10,
+      "fixed_visible_shape": false,
+      "max_bone_length_difference_from_preview": null,
+      "ipc_folder": "<ws2-batches>/washout_20261117_1558/outputs/stage1/ann_450790_leg/ipc/job_001186"
+    },
+    "rgb_gradient": {
+      "loss": 0.0008468571468256414,
+      "adapter": true,
+      "adapter_sites": {
+        "<module 'hybrik.models.layers.smpl.lbs' from '~/HybrIK/hybrik/models/layers/smpl/lbs.py'>.batch_inverse_kinematics_transform": 1,
+        "<module 'hybrik.models.layers.smpl.lbs' from '~/HybrIK/hybrik/models/layers/smpl/lbs.py'>.batch_inverse_kinematics_transform_naive": 1,
+        "<class 'hybrik.models.layers.smpl.SMPL.SMPL_layer'>.forward": 3,
+        "<class 'hybrik.models.layers.smpl.SMPL.SMPL_layer'>.hybrik": 3
+      },
+      "rgb_gradient_norm": 0.010918852873146534,
+      "ipc_folder": "<ws2-batches>/washout_20261117_1558/outputs/stage1/ann_450790_leg/ipc/job_001187"
+    },
+    "full_chain_finite_differences": [],
+    "full_latent_gradient_norm": 0.00010705343447625637,
+    "accepted": true,
+    "lr": 0.02,
+    "trials": [
+      {
+        "scale": 0,
+        "lr": 0.02,
+        "before": 0.0008468571468256414,
+        "after": 0.0007920761127024889,
+        "accepted": true,
+        "visible_max_error_increase_px": null,
+        "tracking_ok": true,
+        "visible_ok": true
+      }
+    ],
+    "prior_before": 0.0008468571468256414,
+    "prior_after": 0.0007081841467879713,
+    "direct_update_rms": 0.04583873972296715,
+    "direct_inner_steps_requested": 4,
+    "direct_inner_steps_accepted": 4,
+    "inner": [
+      {
+        "gradient_norm": 0.00010705343447625637,
+        "accepted": true,
+        "lr": 0.02,
+        "trials": [
+          {
+            "scale": 0,
+            "lr": 0.02,
+            "before": 0.0008468571468256414,
+            "after": 0.0007920761127024889,
+            "accepted": true,
+            "visible_max_error_increase_px": null,
+            "tracking_ok": true,
+            "visible_ok": true
+          }
+        ],
+        "before": 0.0008468571468256414,
+        "after": 0.0007920761127024889,
+        "inner_index": 0
+      },
+      {
+        "gradient_norm": 8.40760039864108e-05,
+        "accepted": true,
+        "lr": 0.02,
+        "trials": [
+          {
+            "scale": 0,
+            "lr": 0.02,
+            "before": 0.0007920761127024889,
+            "after": 0.0007443305803462863,
+            "accepted": true,
+            "visible_max_error_increase_px": null,
+            "tracking_ok": true,
+            "visible_ok": true
+          }
+        ],
+        "before": 0.0007920761127024889,
+        "after": 0.0007443305803462863,
+        "inner_index": 1
+      },
+      {
+        "gradient_norm": 6.258072971832007e-05,
+        "accepted": true,
+        "lr": 0.02,
+        "trials": [
+          {
+            "scale": 0,
+            "lr": 0.02,
+            "before": 0.0007443305803462863,
+            "after": 0.0007371988031081855,
+            "accepted": true,
+            "visible_max_error_increase_px": null,
+            "tracking_ok": true,
+            "visible_ok": true
+          }
+        ],
+        "before": 0.0007443305803462863,
+        "after": 0.0007371988031081855,
+        "inner_index": 2
+      },
+      {
+        "gradient_norm": 7.109591388143599e-05,
+        "accepted": true,
+        "lr": 0.02,
+        "trials": [
+          {
+            "scale": 0,
+            "lr": 0.02,
+            "before": 0.0007371988031081855,
+            "after": 0.0007081841467879713,
+            "accepted": true,
+            "visible_max_error_increase_px": null,
+            "tracking_ok": true,
+            "visible_ok": true
+          }
+        ],
+        "before": 0.0007371988031081855,
+        "after": 0.0007081841467879713,
+        "inner_index": 3
+      }
+    ],
+    "no_spatial_loss_rejection": true,
+    "no_percentage_cap": true,
+    "visible_gate_slack_px": null,
+    "rejected_preserves_spatial": true,
+    "manual_cross_process_chain_rule": true
+  },
+  "update_alignment": {
+    "spatial_move_norm": 3.641428232192993,
+    "nrdf_move_norm": 3.338369846343994,
+    "displacement_cosine": 0.15757964551448822,
+    "interpretation": "Sequential displacement directions, not gradients at the same point"
+  }
+}

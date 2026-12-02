@@ -1,0 +1,60 @@
+{
+  "case": "ann_430225/lower_right_region",
+  "seeds": [
+    {
+      "seed": 100,
+      "teachers": [
+        {
+          "source": "input",
+          "angle_to_source": null
+        },
+        {
+          "source": "b0_final",
+          "angle_to_source": null
+        },
+        {
+          "source": "b0_step20",
+          "angle_to_source": null
+        }
+      ],
+      "b0_final_hybrik_to_source": null,
+      "source_pose_available": false,
+      "missing_source_reason": "No source_pose for tennis ann_430225"
+    },
+    {
+      "seed": 101,
+      "teachers": [
+        {
+          "source": "input",
+          "angle_to_source": null
+        },
+        {
+          "source": "b0_final",
+          "angle_to_source": null
+        },
+        {
+          "source": "b0_step20",
+          "angle_to_source": null
+        }
+      ],
+      "b0_final_hybrik_to_source": null,
+      "source_pose_available": false,
+      "missing_source_reason": "No source_pose for tennis ann_430225"
+    }
+  ],
+  "masked_bones": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ]
+  ],
+  "comparison": "2D bone directions, matched bones only; source_pose is evaluation-only"
+}

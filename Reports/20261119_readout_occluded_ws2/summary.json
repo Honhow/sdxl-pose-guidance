@@ -1,0 +1,278 @@
+{
+  "id": "20261119_readout_occluded_ws2",
+  "experiment": "20261119_readout_occluded",
+  "date": "2026-11-20",
+  "status": "final",
+  "title": {
+    "zh": "ws2 · 只引导遮挡肢体的 Readout Guidance",
+    "en": "ws2 · Readout Guidance for occluded limbs",
+    "de": "ws2 · Readout Guidance für verdeckte Gliedmaßen"
+  },
+  "question": {
+    "zh": "去掉可见区域的姿态约束后，补图会不会走样？单用 Direct 会不会产生伪影？",
+    "en": "Does dropping the visible-pose constraint distort the completion? Does Direct alone produce artifacts?",
+    "de": "Verzerrt das Weglassen der Vorgabe für die sichtbare Pose die Ergänzung? Erzeugt Direct allein Artefakte?"
+  },
+  "conclusion": {
+    "zh": "Claude 看图认为 R1 补出的肢体干净。棒球两枚 seed 的手臂都伸了出去，手上拿球或球棒。网球 seed 100 的手很自然。D1 的终图与 B0 几乎一样，单用 Direct 的可见效果很小，未见伪影。R2 偶尔生成额外物体，例如网球 seed 101 的红球。b 版伪影更多，女子网球 seed 100 中，R1b 出现篮球，R2b 出现红球。 终图误差 final_mask_error_diag（每组 n=6）为 B0 0.0431、R1 0.0289、R2 0.0281、D1 0.0491、R1b 0.0284、R2b 0.0223、D1b 0.0459。R2b 数值最低，图中仍出现伪影。该指标只量化关节位置偏差，无法识别额外物体。",
+    "en": "In Claude’s visual review, R1 produced clean limb completions. In both baseball seeds, the arm extended and held a ball or a bat. The hand looked natural in tennis at seed 100. D1 looked almost identical to B0, with little visible effect from Direct alone and no observed artifacts. R2 occasionally added an object, such as a red ball in tennis at seed 101. Artifacts were more frequent in the b variants. In women’s tennis at seed 100, R1b added a basketball and R2b a red ball. Final mask error (final_mask_error_diag, n=6 per group) was B0 0.0431, R1 0.0289, R2 0.0281, D1 0.0491, R1b 0.0284, R2b 0.0223, and D1b 0.0459. R2b scored lowest and still showed artifacts. The metric measures joint-position error and cannot detect extra objects.",
+    "de": "Bei Claudes Sichtprüfung ergänzte R1 die Gliedmaßen sauber. In beiden Baseball-Seeds war der Arm ausgestreckt und hielt einen Ball oder Schläger. Beim Tennis mit Seed 100 wirkte die Hand natürlich. D1 sah fast wie B0 aus. Direct allein hatte kaum sichtbare Wirkung und zeigte keine Artefakte. R2 erzeugte gelegentlich zusätzliche Objekte, etwa einen roten Ball beim Tennis mit Seed 101. In den b-Varianten traten häufiger Artefakte auf. Beim Damentennis mit Seed 100 erzeugte R1b einen Basketball und R2b einen roten Ball. Der Endfehler final_mask_error_diag (n=6 je Gruppe) betrug 0.0431 für B0, 0.0289 für R1, 0.0281 für R2, 0.0491 für D1, 0.0284 für R1b, 0.0223 für R2b und 0.0459 für D1b. R2b erzielte den kleinsten Wert und zeigte dennoch Artefakte. Die Kennzahl misst Abweichungen der Gelenkpositionen und erfasst keine zusätzlichen Objekte."
+  },
+  "result_dir": "1120/readout_occluded_20261119_172713_ws2",
+  "batch": "readout_occluded_20261119_172713_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536",
+    "ann_450790"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL，姿态探测只记录。",
+        "en": "Native SDXL with log-only pose probes.",
+        "de": "Natives SDXL mit rein protokollierten Posenmessungen."
+      },
+      "n": 8,
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "metrics": {
+        "final_mask_error_diag": 0.04307007797274001,
+        "hybrik_to_fixed_target_deg": 36.2917491569818,
+        "openpose_to_fixed_target_deg": 37.83562467071671,
+        "spatial_drop_pct_median": null,
+        "direct_drop_pct_median": null,
+        "wall_minutes": 5.082797623381248
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 7,
+        "spatial_drop_pct_median": 0,
+        "direct_drop_pct_median": 0,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "R1_readout_occluded",
+      "short": "R1",
+      "desc": {
+        "zh": "仅遮挡项，input 老师。",
+        "en": "Occluded readout only, input teacher.",
+        "de": "Nur Readout im verdeckten Bereich, Lehrer aus dem Eingabebild."
+      },
+      "n": 8,
+      "source_batch": "readout_occluded_20261119_172713_ws2",
+      "metrics": {
+        "final_mask_error_diag": 0.02887547173721818,
+        "hybrik_to_fixed_target_deg": 20.40161246355349,
+        "openpose_to_fixed_target_deg": 46.153570981990086,
+        "spatial_drop_pct_median": 3.055880319477633,
+        "direct_drop_pct_median": null,
+        "wall_minutes": 13.82409937274584
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 0,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "R2_readout_occluded_direct",
+      "short": "R2",
+      "desc": {
+        "zh": "遮挡项 + Direct，input 老师。",
+        "en": "Occluded readout + Direct, input teacher.",
+        "de": "Readout im verdeckten Bereich + Direct, Lehrer aus dem Eingabebild."
+      },
+      "n": 8,
+      "source_batch": "readout_occluded_20261119_172713_ws2",
+      "metrics": {
+        "final_mask_error_diag": 0.02808315063427992,
+        "hybrik_to_fixed_target_deg": 16.268411351618294,
+        "openpose_to_fixed_target_deg": 21.420719685246553,
+        "spatial_drop_pct_median": 3.2081190828623525,
+        "direct_drop_pct_median": 18.444686181422263,
+        "wall_minutes": 12.831957153997905
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "D1_direct_only",
+      "short": "D1",
+      "desc": {
+        "zh": "仅 Direct，input 老师。",
+        "en": "Direct only, input teacher.",
+        "de": "Nur Direct, Lehrer aus dem Eingabebild."
+      },
+      "n": 8,
+      "source_batch": "readout_occluded_20261119_172713_ws2",
+      "metrics": {
+        "final_mask_error_diag": 0.049144507979963836,
+        "hybrik_to_fixed_target_deg": 28.79790560274383,
+        "openpose_to_fixed_target_deg": 36.80800167312575,
+        "spatial_drop_pct_median": null,
+        "direct_drop_pct_median": 16.55100883567485,
+        "wall_minutes": 11.362785463593733
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "spatial_drop_pct_median": 0,
+        "direct_drop_pct_median": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "R1b_b0final",
+      "short": "R1b",
+      "desc": {
+        "zh": "同 R1，换用 b0_final 老师。",
+        "en": "R1 with the b0_final teacher.",
+        "de": "R1 mit dem Lehrer aus dem B0-Endbild."
+      },
+      "n": 8,
+      "source_batch": "readout_occluded_20261119_172713_ws2",
+      "metrics": {
+        "final_mask_error_diag": 0.028374298096215212,
+        "hybrik_to_fixed_target_deg": 39.61365495008103,
+        "openpose_to_fixed_target_deg": 47.791380530448016,
+        "spatial_drop_pct_median": 3.8960805272294565,
+        "direct_drop_pct_median": null,
+        "wall_minutes": 10.598718213216694
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 0,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "R2b_b0final",
+      "short": "R2b",
+      "desc": {
+        "zh": "同 R2，换用 b0_final 老师。",
+        "en": "R2 with the b0_final teacher.",
+        "de": "R2 mit dem Lehrer aus dem B0-Endbild."
+      },
+      "n": 8,
+      "source_batch": "readout_occluded_20261119_172713_ws2",
+      "metrics": {
+        "final_mask_error_diag": 0.022281597483351585,
+        "hybrik_to_fixed_target_deg": 31.97334837397549,
+        "openpose_to_fixed_target_deg": 41.733233121318584,
+        "spatial_drop_pct_median": 3.8583941975991407,
+        "direct_drop_pct_median": 13.914765496579378,
+        "wall_minutes": 12.640823525929159
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 8,
+        "spatial_drop_pct_median": 8,
+        "direct_drop_pct_median": 8,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "D1b_b0final",
+      "short": "D1b",
+      "desc": {
+        "zh": "同 D1，换用 b0_final 老师。",
+        "en": "D1 with the b0_final teacher.",
+        "de": "D1 mit dem Lehrer aus dem B0-Endbild."
+      },
+      "n": 8,
+      "source_batch": "readout_occluded_20261119_172713_ws2",
+      "metrics": {
+        "final_mask_error_diag": 0.04594174197847815,
+        "hybrik_to_fixed_target_deg": 26.965145696959127,
+        "openpose_to_fixed_target_deg": 20.87476873890086,
+        "spatial_drop_pct_median": null,
+        "direct_drop_pct_median": 16.590441527741728,
+        "wall_minutes": 11.514519400560395
+      },
+      "metric_n": {
+        "final_mask_error_diag": 6,
+        "hybrik_to_fixed_target_deg": 8,
+        "openpose_to_fixed_target_deg": 7,
+        "spatial_drop_pct_median": 0,
+        "direct_drop_pct_median": 8,
+        "wall_minutes": 8
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "终图 OpenPose 与原图骨架的匹配遮挡关节平均距离，除以图像对角线。",
+      "en": "Mean distance between matched occluded joints from final-image OpenPose and the original-image skeleton, divided by the image diagonal.",
+      "de": "Mittlerer Abstand zugeordneter verdeckter Gelenke zwischen OpenPose im Endbild und dem Originalbildskelett, geteilt durch die Bilddiagonale.",
+      "digits": 4,
+      "better": "lower"
+    },
+    "hybrik_to_fixed_target_deg": {
+      "zh": "第 100 步 HybrIK 预览与固定目标的匹配遮挡骨段的二维方向平均夹角。",
+      "en": "Mean 2D angle between matched occluded bone directions in the step-100 HybrIK preview and the fixed target.",
+      "de": "Mittlerer 2D-Winkel zwischen den Richtungen zugeordneter verdeckter Knochen in der HybrIK-Vorschau bei Schritt 100 und im festen Ziel.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "openpose_to_fixed_target_deg": {
+      "zh": "终图 OpenPose 与固定目标的匹配遮挡骨段的二维方向平均夹角。",
+      "en": "Mean 2D angle between matched occluded bone directions in final-image OpenPose and the fixed target.",
+      "de": "Mittlerer 2D-Winkel zwischen den Richtungen zugeordneter verdeckter Knochen in OpenPose im Endbild und im festen Ziel.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "spatial_drop_pct_median": {
+      "zh": "各轨迹先取遮挡项 MSE 每步相对降幅的中位数，再按轨迹取均值。",
+      "en": "Mean across trajectories of their median relative drop in occluded MSE per update.",
+      "de": "Mittelwert über die Trajektorien ihrer medianen relativen MSE-Abnahme pro Update im verdeckten Bereich.",
+      "digits": 1,
+      "better": "higher"
+    },
+    "direct_drop_pct_median": {
+      "zh": "各轨迹先取 Direct 固定目标跟踪损失每步相对降幅的中位数，再按轨迹取均值。",
+      "en": "Mean across trajectories of their median relative drop in the Direct fixed-target tracking loss per update.",
+      "de": "Mittelwert über die Trajektorien ihrer medianen relativen Abnahme des Direct-Tracking-Verlusts pro Update.",
+      "digits": 1,
+      "better": "higher"
+    },
+    "wall_minutes": {
+      "zh": "每条轨迹的平均墙钟时间，单位为分钟。",
+      "en": "Mean wall-clock time per trajectory in minutes.",
+      "de": "Mittlere Laufzeit je Trajektorie in Minuten.",
+      "digits": 1,
+      "better": "lower"
+    }
+  },
+  "references": {
+    "final_mask_error_diag": {
+      "value": 0.02411260256984948,
+      "source": {
+        "zh": "ws1 T4a（跨机参考）",
+        "en": "ws1 T4a (cross-machine reference)",
+        "de": "ws1 T4a (Referenz über Workstations hinweg)"
+      }
+    }
+  }
+}

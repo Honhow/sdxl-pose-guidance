@@ -1,0 +1,9 @@
+{
+  "newTrajectories": 36,
+  "reusedBaselineTrajectories": 6,
+  "reusedT4aTrajectories": 6,
+  "relativePaths": 15153,
+  "groupCsvReconciled": true,
+  "reusedFinalsMatchOriginals": true,
+  "browserStarted": false
+}

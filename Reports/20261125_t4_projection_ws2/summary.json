@@ -1,0 +1,209 @@
+{
+  "id": "20261125_t4_projection_ws2",
+  "experiment": "20261125_t4_projection",
+  "date": "2026-11-25",
+  "status": "final",
+  "title": {
+    "zh": "拼接目标与整身 NRDF 投影",
+    "en": "Stitched targets and whole-body NRDF projection",
+    "de": "Zusammengesetzte Ziele und NRDF-Ganzkörperprojektion"
+  },
+  "question": {
+    "zh": "Spatial 补图的表现主要取决于怎样构建目标，还是何时重算目标？",
+    "en": "Does Spatial outpainting depend more on how the target is built or on when it is recomputed?",
+    "de": "Hängt Spatial-Outpainting stärker von der Zielkonstruktion oder vom Zeitpunkt der Neuberechnung ab?"
+  },
+  "conclusion": {
+    "zh": "在这六张终图中，拼接与整身投影几乎无差别；固定还是重算目标是决定性因素。",
+    "en": "Across these six matched samples, stitching and whole-body projection made little difference. Fixing or recomputing the target was decisive.",
+    "de": "In diesen sechs gepaarten Beispielen machte die Zielkonstruktion kaum einen Unterschied. Entscheidend war, ob das Ziel fest blieb oder neu berechnet wurde."
+  },
+  "result_dir": "1125/t4_projection_20261125_040404_ws2",
+  "batch": "t4_projection_20261125_040404_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "station": "ws1",
+      "desc": {
+        "zh": "原始 SDXL，无引导",
+        "en": "Original SDXL, unguided",
+        "de": "Ursprüngliches SDXL ohne Guidance"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "hybrik_final_to_fixed_target_deg": 46.96011042262069,
+        "final_mask_error_diag_without_tennis": 0.0545823139066564,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 50.31691044486062
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "第 0 步固定，拼接骨架",
+        "en": "Step-0 fixed, stitched skeleton",
+        "de": "Seit Schritt 0 fest, zusammengesetztes Skelett"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "hybrik_final_to_fixed_target_deg": 28.155209843344725,
+        "final_mask_error_diag_without_tennis": 0.026528368831366868,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 10.04730437302561
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4p_fixed_projection",
+      "short": "T4p",
+      "source_batch": "t4_projection_20261125_040404_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "第 0 步固定，整身 NRDF 投影",
+        "en": "Step-0 fixed, whole-body NRDF projection",
+        "de": "Seit Schritt 0 fest, NRDF-Ganzkörperprojektion"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026733091209787646,
+        "hybrik_final_to_fixed_target_deg": 30.84062104273234,
+        "final_mask_error_diag_without_tennis": 0.026733091209787646,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 10.652982610722232
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "H3_t4a_moving_nrdf",
+      "short": "H3",
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "每 5 步重算，拼接骨架",
+        "en": "Recomputed every 5 steps, stitched skeleton",
+        "de": "Alle 5 Schritte neu berechnet, zusammengesetztes Skelett"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.049790505306286204,
+        "hybrik_final_to_fixed_target_deg": 38.16263737946135,
+        "final_mask_error_diag_without_tennis": 0.049790505306286204,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 38.54303132235073
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "H3p_moving_projection",
+      "short": "H3p",
+      "source_batch": "t4_projection_20261125_040404_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "每 5 步重算，整身 NRDF 投影",
+        "en": "Recomputed every 5 steps, whole-body NRDF projection",
+        "de": "Alle 5 Schritte neu berechnet, NRDF-Ganzkörperprojektion"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0493506468346988,
+        "hybrik_final_to_fixed_target_deg": 39.38189421211157,
+        "final_mask_error_diag_without_tennis": 0.0493506468346988,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 39.994680066595805
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 6,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "C4_nrdf2d_each_5to50",
+      "short": "C4",
+      "source_batch": "dose_study_20261116_1340_final",
+      "station": "ws2",
+      "desc": {
+        "zh": "第 5–50 步逐步重算，整身投影（旧批次）",
+        "en": "Whole-body projection recomputed at every step from 5 to 50 (earlier batch)",
+        "de": "Ganzkörperprojektion in jedem Schritt von 5 bis 50 neu berechnet (früherer Durchlauf)"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.051188524366287354,
+        "hybrik_final_to_fixed_target_deg": null,
+        "final_mask_error_diag_without_tennis": 0.051188524366287354,
+        "hybrik_final_to_fixed_target_deg_without_tennis": null
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_final_to_fixed_target_deg": 0,
+        "final_mask_error_diag_without_tennis": 4,
+        "hybrik_final_to_fixed_target_deg_without_tennis": 0
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "遮挡框内匹配的 OpenPose 关节平均像素误差，除以遮挡框对角线",
+      "en": "Mean pixel error of matched OpenPose joints inside the mask, divided by the mask diagonal",
+      "de": "Mittlerer Pixelfehler zugeordneter OpenPose-Gelenke in der Maske, geteilt durch die Maskendiagonale",
+      "digits": 4,
+      "better": "lower"
+    },
+    "final_mask_error_diag_without_tennis": {
+      "digits": 4,
+      "better": "lower",
+      "zh": "遮挡框内匹配的 OpenPose 关节平均像素误差，除以遮挡框对角线（去网球）",
+      "en": "Mean pixel error of matched OpenPose joints inside the mask, divided by the mask diagonal (excluding overhead tennis)",
+      "de": "Mittlerer Pixelfehler zugeordneter OpenPose-Gelenke in der Maske, geteilt durch die Maskendiagonale (ohne Tennis aus der Draufsicht)"
+    },
+    "hybrik_final_to_fixed_target_deg": {
+      "zh": "终图 HybrIK 遮挡骨段与同一固定老师目标之间的平均三维方向角差",
+      "en": "Mean 3D angular difference between occluded bone directions estimated by HybrIK on the final image and the common fixed teacher target",
+      "de": "Mittlere 3D-Winkelabweichung zwischen den mit HybrIK im Endbild geschätzten verdeckten Knochenrichtungen und dem gemeinsamen festen Teacher-Ziel",
+      "digits": 1,
+      "better": "lower"
+    },
+    "hybrik_final_to_fixed_target_deg_without_tennis": {
+      "digits": 1,
+      "better": "lower",
+      "zh": "终图 HybrIK 遮挡骨段与同一固定老师目标之间的平均三维方向角差（去网球）",
+      "en": "Mean 3D angular difference between occluded bone directions estimated by HybrIK on the final image and the common fixed teacher target (excluding overhead tennis)",
+      "de": "Mittlere 3D-Winkelabweichung zwischen den mit HybrIK im Endbild geschätzten verdeckten Knochenrichtungen und dem gemeinsamen festen Teacher-Ziel (ohne Tennis aus der Draufsicht)"
+    }
+  },
+  "references": {}
+}

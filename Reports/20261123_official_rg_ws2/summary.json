@@ -1,0 +1,410 @@
+{
+  "id": "20261123_official_rg_ws2",
+  "experiment": "20261123_official_rg",
+  "date": "2026-11-23",
+  "status": "final",
+  "title": {
+    "zh": "ws2 · 官方 Readout Guidance 更新与自循环",
+    "en": "ws2 · Official Readout Guidance updates and self-recurrence",
+    "de": "ws2 · Offizielle Readout-Guidance-Updates und Selbstrekurrenz"
+  },
+  "question": {
+    "zh": "官方 AdamW 更新或 Universal Guidance 自循环能否让 T4a 与 Z1n 补出的肢体更准确、画面更干净？",
+    "en": "Can the official AdamW update or Universal Guidance self-recurrence improve limb accuracy and reduce artifacts in T4a and Z1n?",
+    "de": "Können das offizielle AdamW-Update oder die Selbstrekurrenz aus Universal Guidance die ergänzten Gliedmaßen von T4a und Z1n präziser machen und Artefakte reduzieren?"
+  },
+  "conclusion": {
+    "zh": "这批补图中，官方 AdamW 更新的画面表现更差。自循环改善了部分方向指标，仍产生伪影。T4a 的终图最干净，Z1n 的最终误差最低，但会多出球拍。",
+    "en": "In this inpainting batch, the official AdamW updates gave worse visual results. Self-recurrence improved some angle metrics and still produced artifacts. T4a gave the cleanest images, while Z1n had the lowest final error and sometimes added a racket.",
+    "de": "In diesem Inpainting-Batch lieferte das offizielle AdamW-Update schlechtere Bilder. Die Selbstrekurrenz verbesserte einige Winkelmetriken und erzeugte weiterhin Artefakte. T4a lieferte die saubersten Bilder. Z1n hatte den niedrigsten Endfehler und fügte gelegentlich einen Schläger hinzu."
+  },
+  "result_dir": "1123/official_rg_20261123_030107_ws2",
+  "batch": "official_rg_20261123_030107_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL 补图 · 无引导 · —",
+        "en": "Native SDXL inpainting · No guidance · —",
+        "de": "Ursprüngliches SDXL-Inpainting · Keine Guidance · —"
+      },
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "hybrik_to_fixed_target_deg": 46.979224129501056,
+        "step100_bone_2d_deg": 48.77388151486715,
+        "step100_bone_3d_deg": 46.36359482646892,
+        "step100_masked_quat_deg": 52.40201053038936,
+        "total_guidance_update_rms": 0,
+        "wall_minutes": 5.162345408044429,
+        "hybrik_to_fixed_target_deg_without_tennis": 50.318970326489634,
+        "step100_bone_2d_deg_without_tennis": 51.46440780162811,
+        "step100_bone_3d_deg_without_tennis": 52.10348710969687,
+        "step100_masked_quat_deg_without_tennis": 56.140052185388924
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "desc": {
+        "zh": "全图姿态固定目标 · 框内 RMS 归一化，步长 1/s · 5, 10, …, 50",
+        "en": "Fixed whole-image pose target · Masked RMS normalization, step size 1/s · 5, 10, …, 50",
+        "de": "Festes Posenziel für das gesamte Bild · RMS-Normierung innerhalb der Maske, Schrittweite 1/s · 5, 10, …, 50"
+      },
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "hybrik_to_fixed_target_deg": 28.207630315534445,
+        "step100_bone_2d_deg": 45.435400578710755,
+        "step100_bone_3d_deg": 40.6388020911784,
+        "step100_masked_quat_deg": 51.936780597102484,
+        "total_guidance_update_rms": 0.5857936652998129,
+        "wall_minutes": 4.807727010483333,
+        "hybrik_to_fixed_target_deg_without_tennis": 10.05691406543928,
+        "step100_bone_2d_deg_without_tennis": 10.055731991926828,
+        "step100_bone_3d_deg_without_tennis": 22.262303128368256,
+        "step100_masked_quat_deg_without_tennis": 36.09950501713662
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "Z1n_pose_depth_norm",
+      "short": "Z1n",
+      "desc": {
+        "zh": "固定姿态和逆深度目标，梯度分别归一化 · 框内 RMS 归一化，步长 1/s · 5, 10, …, 50",
+        "en": "Fixed pose and inverse-depth targets with separately normalized gradients · Masked RMS normalization, step size 1/s · 5, 10, …, 50",
+        "de": "Feste Posen- und inverse Tiefenziele mit getrennt normierten Gradienten · RMS-Normierung innerhalb der Maske, Schrittweite 1/s · 5, 10, …, 50"
+      },
+      "source_batch": "depth_readout_20261122_220054_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.022958805556415728,
+        "hybrik_to_fixed_target_deg": 17.542826438320258,
+        "step100_bone_2d_deg": 18.83291684029003,
+        "step100_bone_3d_deg": 26.430018134480036,
+        "step100_masked_quat_deg": 40.93526301624767,
+        "total_guidance_update_rms": 0.5857936646789312,
+        "wall_minutes": 5.076879784102817,
+        "hybrik_to_fixed_target_deg_without_tennis": 8.535881284386388,
+        "step100_bone_2d_deg_without_tennis": 8.706824438335994,
+        "step100_bone_3d_deg_without_tennis": 20.214197425238027,
+        "step100_masked_quat_deg_without_tennis": 32.64862339098434
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "O1_t4a_official",
+      "short": "O1",
+      "desc": {
+        "zh": "全图姿态固定目标 · 每步新建 AdamW，lr 0.02，更新一次 · 0–49",
+        "en": "Fixed whole-image pose target · Fresh AdamW each step, one update at lr 0.02 · 0–49",
+        "de": "Festes Posenziel für das gesamte Bild · Pro Schritt ein neuer AdamW-Optimierer, ein Update mit Lernrate 0,02 · 0–49"
+      },
+      "source_batch": "official_rg_20261123_030107_ws2",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.051053321468764595,
+        "hybrik_to_fixed_target_deg": 34.77772838061089,
+        "step100_bone_2d_deg": 37.42765017350515,
+        "step100_bone_3d_deg": 34.39106182094107,
+        "step100_masked_quat_deg": 49.32781074791208,
+        "total_guidance_update_rms": 0.8515661315371593,
+        "wall_minutes": 8.697417881733498,
+        "hybrik_to_fixed_target_deg_without_tennis": 28.51441687766792,
+        "step100_bone_2d_deg_without_tennis": 28.91410396496455,
+        "step100_bone_3d_deg_without_tennis": 29.214541443992783,
+        "step100_masked_quat_deg_without_tennis": 43.240944701483485
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "O1s_t4a_official_skip5",
+      "short": "O1s",
+      "desc": {
+        "zh": "全图姿态固定目标 · 每步新建 AdamW，lr 0.02，更新一次 · 5–49",
+        "en": "Fixed whole-image pose target · Fresh AdamW each step, one update at lr 0.02 · 5–49",
+        "de": "Festes Posenziel für das gesamte Bild · Pro Schritt ein neuer AdamW-Optimierer, ein Update mit Lernrate 0,02 · 5–49"
+      },
+      "source_batch": "official_rg_20261123_030107_ws2",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.05086806660024363,
+        "hybrik_to_fixed_target_deg": 35.63391569619929,
+        "step100_bone_2d_deg": 35.67002936452627,
+        "step100_bone_3d_deg": 34.336592276254876,
+        "step100_masked_quat_deg": 46.83292008976414,
+        "total_guidance_update_rms": 0.7758641994247834,
+        "wall_minutes": 8.39393084742769,
+        "hybrik_to_fixed_target_deg_without_tennis": 26.61508087205297,
+        "step100_bone_2d_deg_without_tennis": 26.80509010950724,
+        "step100_bone_3d_deg_without_tennis": 26.449438831995103,
+        "step100_masked_quat_deg_without_tennis": 40.86537003006515
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "O2_z1n_official",
+      "short": "O2",
+      "desc": {
+        "zh": "固定姿态和逆深度目标，梯度分别归一化 · 每步新建 AdamW，lr 0.02，更新一次 · 0–49",
+        "en": "Fixed pose and inverse-depth targets with separately normalized gradients · Fresh AdamW each step, one update at lr 0.02 · 0–49",
+        "de": "Feste Posen- und inverse Tiefenziele mit getrennt normierten Gradienten · Pro Schritt ein neuer AdamW-Optimierer, ein Update mit Lernrate 0,02 · 0–49"
+      },
+      "source_batch": "official_rg_20261123_030107_ws2",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.029684014646419656,
+        "hybrik_to_fixed_target_deg": 20.883622339459645,
+        "step100_bone_2d_deg": 22.319664264718693,
+        "step100_bone_3d_deg": 22.743956096599543,
+        "step100_masked_quat_deg": 36.21301030938016,
+        "total_guidance_update_rms": 1.00000236214449,
+        "wall_minutes": 9.583556464980454,
+        "hybrik_to_fixed_target_deg_without_tennis": 11.162561986212078,
+        "step100_bone_2d_deg_without_tennis": 11.674279717107613,
+        "step100_bone_3d_deg_without_tennis": 17.775036907555073,
+        "step100_masked_quat_deg_without_tennis": 29.54855584974219
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "U1_t4a_recur3",
+      "short": "U1",
+      "desc": {
+        "zh": "全图姿态固定目标 · 框内 RMS 归一化，步长 1/s，自循环 3 次 · 5, 10, …, 50",
+        "en": "Fixed whole-image pose target · Masked RMS normalization, step size 1/s, 3 recurrence passes · 5, 10, …, 50",
+        "de": "Festes Posenziel für das gesamte Bild · RMS-Normierung innerhalb der Maske, Schrittweite 1/s, 3 Wiederholungen · 5, 10, …, 50"
+      },
+      "source_batch": "official_rg_20261123_030107_ws2",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.02689887268572695,
+        "hybrik_to_fixed_target_deg": 11.698148786533347,
+        "step100_bone_2d_deg": 12.854825599326029,
+        "step100_bone_3d_deg": 20.88978991943795,
+        "step100_masked_quat_deg": 35.1192134567145,
+        "total_guidance_update_rms": 1.7573810005560517,
+        "wall_minutes": 7.137109422328163,
+        "hybrik_to_fixed_target_deg_without_tennis": 8.136251791503438,
+        "step100_bone_2d_deg_without_tennis": 8.562205776572227,
+        "step100_bone_3d_deg_without_tennis": 17.864950837069475,
+        "step100_masked_quat_deg_without_tennis": 33.623327371498334
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    },
+    {
+      "id": "U2_z1n_recur3",
+      "short": "U2",
+      "desc": {
+        "zh": "固定姿态和逆深度目标，梯度分别归一化 · 框内 RMS 归一化，步长 1/s，自循环 3 次 · 5, 10, …, 50",
+        "en": "Fixed pose and inverse-depth targets with separately normalized gradients · Masked RMS normalization, step size 1/s, 3 recurrence passes · 5, 10, …, 50",
+        "de": "Feste Posen- und inverse Tiefenziele mit getrennt normierten Gradienten · RMS-Normierung innerhalb der Maske, Schrittweite 1/s, 3 Wiederholungen · 5, 10, …, 50"
+      },
+      "source_batch": "official_rg_20261123_030107_ws2",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.03677586022182023,
+        "hybrik_to_fixed_target_deg": 13.895133543227468,
+        "step100_bone_2d_deg": 22.608339380886818,
+        "step100_bone_3d_deg": 25.430449138720075,
+        "step100_masked_quat_deg": 42.72505507366997,
+        "total_guidance_update_rms": 1.7573809884488583,
+        "wall_minutes": 7.985443418388928,
+        "hybrik_to_fixed_target_deg_without_tennis": 10.476598968199626,
+        "step100_bone_2d_deg_without_tennis": 10.77985829114914,
+        "step100_bone_3d_deg_without_tennis": 20.31902249534795,
+        "step100_masked_quat_deg_without_tennis": 31.57658947763204
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "total_guidance_update_rms": 6,
+        "wall_minutes": 6,
+        "hybrik_to_fixed_target_deg_without_tennis": 4,
+        "step100_bone_2d_deg_without_tennis": 4,
+        "step100_bone_3d_deg_without_tennis": 4,
+        "step100_masked_quat_deg_without_tennis": 4
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "框内匹配的终图 OpenPose 关节到原图骨架的平均像素距离，除以图像对角线。",
+      "en": "Mean pixel distance from matched final-image OpenPose joints in the mask to the original-image skeleton, divided by the image diagonal.",
+      "de": "Mittlerer Pixelabstand zugeordneter OpenPose-Gelenke im Endbild zum Originalbildskelett innerhalb der Maske, geteilt durch die Bilddiagonale.",
+      "digits": 4,
+      "better": "lower"
+    },
+    "hybrik_to_fixed_target_deg": {
+      "zh": "第 100 步 HybrIK 读数到固定二维目标的匹配遮挡骨段平均夹角。",
+      "en": "Mean 2D angle between matched occluded bones in the step-100 HybrIK readout and the fixed target.",
+      "de": "Mittlerer 2D-Winkel zwischen zugeordneten verdeckten Knochen in der HybrIK-Schätzung bei Schritt 100 und im festen Ziel.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "hybrik_to_fixed_target_deg_without_tennis": {
+      "zh": "第 100 步 HybrIK 读数到固定二维目标的匹配遮挡骨段平均夹角。 去掉网球（430225）。",
+      "en": "Mean 2D angle between matched occluded bones in the step-100 HybrIK readout and the fixed target. Excluding tennis (430225).",
+      "de": "Mittlerer 2D-Winkel zwischen zugeordneten verdeckten Knochen in der HybrIK-Schätzung bei Schritt 100 und im festen Ziel. Ohne Tennis (430225).",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_2d_deg": {
+      "zh": "第 100 步 HybrIK 遮挡骨段投影与固定老师投影的平均二维方向夹角。",
+      "en": "Mean 2D direction angle between the projected occluded bones in step-100 HybrIK and in the fixed teacher.",
+      "de": "Mittlerer 2D-Richtungswinkel zwischen den projizierten verdeckten Knochen der HybrIK-Schätzung in Schritt 100 und des festen Lehrers.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_2d_deg_without_tennis": {
+      "zh": "第 100 步 HybrIK 遮挡骨段投影与固定老师投影的平均二维方向夹角。 去掉网球（430225）。",
+      "en": "Mean 2D direction angle between the projected occluded bones in step-100 HybrIK and in the fixed teacher. Excluding tennis (430225).",
+      "de": "Mittlerer 2D-Richtungswinkel zwischen den projizierten verdeckten Knochen der HybrIK-Schätzung in Schritt 100 und des festen Lehrers. Ohne Tennis (430225).",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_3d_deg": {
+      "zh": "第 100 步 HybrIK 遮挡骨段与固定老师的平均三维方向夹角。",
+      "en": "Mean 3D direction angle of occluded bones between step-100 HybrIK and the fixed teacher.",
+      "de": "Mittlerer 3D-Richtungswinkel verdeckter Knochen zwischen HybrIK in Schritt 100 und dem festen Lehrer.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_bone_3d_deg_without_tennis": {
+      "zh": "第 100 步 HybrIK 遮挡骨段与固定老师的平均三维方向夹角。 去掉网球（430225）。",
+      "en": "Mean 3D direction angle of occluded bones between step-100 HybrIK and the fixed teacher. Excluding tennis (430225).",
+      "de": "Mittlerer 3D-Richtungswinkel verdeckter Knochen zwischen HybrIK in Schritt 100 und dem festen Lehrer. Ohne Tennis (430225).",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_masked_quat_deg": {
+      "zh": "第 100 步 HybrIK 遮挡关节旋转到固定老师的平均四元数角距。",
+      "en": "Mean quaternion angular distance from step-100 HybrIK occluded-joint rotations to the fixed teacher.",
+      "de": "Mittlerer Quaternionen-Winkelabstand der verdeckten HybrIK-Gelenkrotationen in Schritt 100 zum festen Lehrer.",
+      "digits": 1,
+      "better": "lower"
+    },
+    "step100_masked_quat_deg_without_tennis": {
+      "zh": "第 100 步 HybrIK 遮挡关节旋转到固定老师的平均四元数角距。 去掉网球（430225）。",
+      "en": "Mean quaternion angular distance from step-100 HybrIK occluded-joint rotations to the fixed teacher. Excluding tennis (430225).",
+      "de": "Mittlerer Quaternionen-Winkelabstand der verdeckten HybrIK-Gelenkrotationen in Schritt 100 zum festen Lehrer. Ohne Tennis (430225).",
+      "digits": 1,
+      "better": "lower"
+    },
+    "total_guidance_update_rms": {
+      "zh": "每条轨迹中，各步、各次引导更新的框内 RMS 之和。",
+      "en": "Sum of masked update RMS values across steps and passes for each trajectory.",
+      "de": "Summe der RMS-Werte der Updates innerhalb der Maske über alle Schritte und Wiederholungen je Trajektorie.",
+      "digits": 2,
+      "better": "none"
+    },
+    "wall_minutes": {
+      "zh": "每条轨迹的实际运行时间（分钟）。",
+      "en": "Elapsed runtime per trajectory in minutes.",
+      "de": "Verstrichene Laufzeit je Trajektorie in Minuten.",
+      "digits": 1,
+      "better": "none"
+    }
+  },
+  "references": {}
+}

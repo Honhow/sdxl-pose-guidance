@@ -1,0 +1,18 @@
+.panel .final-overview { min-width: 1320px; }
+.group-table th:nth-child(2), .group-table td:nth-child(2) {
+  max-width: none;
+  text-align: left;
+  white-space: normal;
+}
+.group-table td:nth-child(2) { min-width: 15rem; }
+.group-table { min-width: 660px; }
+.group-table th:last-child, .group-table td:last-child { text-align: left; white-space: normal; }
+.coco-mapping td, .error-table td, .angle-table td { text-align: right; white-space: nowrap; }
+.angle-table { min-width: 680px; }
+.angle-table th small { display: block; font-weight: normal; }
+.target-check, .coco-figure, #gif-grid figure { margin-inline: 0; }
+.target-check img, .coco-figure img, #gif-grid img { display: block; width: 100%; height: auto; }
+.coco-figure { max-width: 880px; }
+.teacher-updates { gap: .4rem; }
+.teacher-updates button { min-width: 2.5rem; }
+.findings li + li { margin-top: .7rem; }

@@ -1,0 +1,138 @@
+'use strict';
+(() => {
+  const tri = (zh, en, de) => ({zh, en, de});
+  const field = (id, label, definition, digits, better, unit = '') => ({id, label, definition, digits, better, unit});
+
+  window.ROBUST_SPEC = {
+    title: tri('ws1 · 更稳的 HybrIK 读数', 'ws1 · Robust HybrIK readouts', 'ws1 · Robuste HybrIK-Schätzungen'),
+    question: tri('以 T4a 为对照，改变第 0 步的目标准备、筛选 Direct 读数或逐步重算老师，能让遮挡肢体补得更好吗？',
+      'Starting from T4a, can changing step-0 target preparation, screening Direct readouts or recomputing the teacher improve occluded-limb completion?',
+      'Lassen sich verdeckte Gliedmaßen gegenüber T4a besser ergänzen, wenn das Ziel in Schritt 0 anders vorbereitet, Direct anhand der Schätzungen gefiltert oder der Lehrer neu berechnet wird?'),
+    groups: {
+      B0: tri('原始 SDXL 补图，复用。', 'Native SDXL inpainting, reused.', 'Unverändertes SDXL-Inpainting aus dem früheren Batch.'),
+      T4a: tri('全图 Spatial，使用第 0 步由遮挡输入准备的固定目标，复用。', 'Whole-image Spatial with the fixed step-0 target from the masked input, reused.', 'Spatial auf dem gesamten Bild mit festem Ziel aus der maskierten Eingabe in Schritt 0, aus dem früheren Batch.'),
+      F3: tri('选可见关节最接近共识的读数作 NRDF 起点（q24、体形、相机）。可见锚点取该次读数，沿用 T4a 的初始误差加容差。', 'Start NRDF from the readout closest to the consensus on visible joints (q24, shape and camera). Use its own 2D points as anchors and retain T4a’s initial-error-plus-slack rule.', 'NRDF startet mit der Schätzung, deren sichtbare Gelenke dem Konsens am nächsten liegen (q24, Körperform und Kamera). Ihre 2D-Punkte dienen als Anker. Die Toleranz folgt T4a und enthält den Anfangsfehler plus Spielraum.'),
+      F4: tri('保留原单次读数作 NRDF 起点，可见锚点换为共识二维关节，容差固定为 VISIBLE_SLACK_PX。', 'Keep the original readout as the NRDF start, anchor visible joints to the 2D consensus and fix the tolerance at VISIBLE_SLACK_PX.', 'NRDF behält die ursprüngliche Schätzung als Startpunkt, nutzt den 2D-Konsens als sichtbare Anker und verwendet die feste Toleranz VISIBLE_SLACK_PX.'),
+      F34: tri('同时使用 F3 的起点和 F4 的锚点与固定容差。', 'Combine F3’s starting pose with F4’s anchors and fixed tolerance.', 'Kombiniert den Startpunkt aus F3 mit den Ankern und der festen Toleranz aus F4.'),
+      D0: tri('加 Direct，跟踪 T4a 原固定老师的 qtarget。', 'Add Direct to track qtarget from T4a’s original fixed teacher.', 'Ergänzt Direct, das qtarget des ursprünglichen festen T4a-Lehrers verfolgt.'),
+      D2: tri('在 D0 上加读数筛选。可见关节相对原单次读数的中位偏差超过 30 px 时跳过当步 Direct，Spatial 照做。', 'Add screening to D0. Skip Direct for a step when the median visible-joint deviation from the original single readout exceeds 30 px. Spatial still runs.', 'Ergänzt D0 um einen Filter. Überschreitet die mediane Abweichung der sichtbaren Gelenke von der ursprünglichen Einzelschätzung 30 px, entfällt Direct in diesem Schritt. Spatial läuft weiter.'),
+      H3: tri('每个引导步用当前预览的单次 HybrIK 读数重算 NRDF 老师，沿用 T4a 的锚点、容差和骨架拼接规则重画目标。', 'At each guidance step, run NRDF from one HybrIK readout of the current preview and redraw the target with T4a’s anchor, tolerance and skeleton stitching rules.', 'Berechnet den NRDF-Lehrer bei jedem Guidance-Schritt aus einer HybrIK-Schätzung der aktuellen Vorschau neu und zeichnet das Ziel nach den Anker-, Toleranz- und Skelettregeln von T4a.'),
+    },
+    fields: [
+      field('final_mask_error_diag', tri('终图误差', 'Final mask error', 'Endfehler in der Maske'),
+        tri('框内匹配的终图 OpenPose 关节到原图骨架的平均像素距离，除以图像对角线。', 'Mean pixel distance from matched final-image OpenPose joints inside the mask to the original-image skeleton, divided by image diagonal.', 'Mittlerer Pixelabstand zugeordneter OpenPose-Gelenke im Maskenbereich zum Originalbildskelett, geteilt durch die Bilddiagonale.'), 4, 'lower'),
+      field('hybrik_to_fixed_target_deg', tri('HybrIK → 固定目标', 'HybrIK → fixed target', 'HybrIK → festes Ziel'),
+        tri('第 100 步单次 HybrIK 读数与各组固定参照目标的匹配遮挡骨段平均二维夹角。', 'Mean 2D angle between matched occluded bones in the single step-100 HybrIK readout and the group’s fixed reference target.', 'Mittlerer 2D-Winkel zugeordneter verdeckter Knochen zwischen der HybrIK-Einzelschätzung bei Schritt 100 und dem festen Referenzziel der Gruppe.'), 1, 'lower', '°'),
+      field('hybrik_consensus_final_to_fixed_target_deg', tri('终图 HybrIK 共识 → 固定目标', 'Final HybrIK consensus → fixed target', 'HybrIK-Konsens im Endbild → festes Ziel'),
+        tri('在终图上用八种变换取共识，再求匹配遮挡骨段到固定参照目标的平均二维夹角。', 'Mean 2D angle to the fixed reference target on matched occluded bones, using the eight-transform HybrIK consensus on the final image.', 'Mittlerer 2D-Winkel der zugeordneten verdeckten Knochen zum festen Referenzziel, gemessen am HybrIK-Konsens aus acht Transformationen des Endbildes.'), 1, 'lower', '°'),
+      field('trusted_fraction', tri('可信比例', 'Trusted fraction', 'Anteil bestandener Prüfungen'),
+        tri('记录步中相对原单次读数的可见关节中位偏差 ≤ 30 px 的比例。', 'Fraction of recorded steps with a median visible-joint deviation of at most 30 px from the original single readout.', 'Anteil der aufgezeichneten Schritte mit einer medianen Abweichung der sichtbaren Gelenke von höchstens 30 px zur ursprünglichen Einzelschätzung.'), 3, 'none'),
+      field('direct_skipped_n', tri('跳过 Direct 次数', 'Direct skips', 'Übersprungene Direct-Schritte'),
+        tri('每条轨迹因筛选而跳过的 Direct 更新次数，再按组平均。', 'Mean count per trajectory of Direct updates skipped by screening.', 'Mittlere Anzahl der durch den Filter übersprungenen Direct-Updates pro Trajektorie.'), 0, 'none'),
+      field('wall_minutes', tri('耗时', 'Wall time', 'Laufzeit'),
+        tri('每条轨迹的实际运行时间（分钟）。', 'Elapsed runtime in minutes per trajectory.', 'Vergangene Laufzeit pro Trajektorie in Minuten.'), 1, 'none', ' min')
+    ]
+  };
+
+  window.ROBUST_TEXT = {
+    models: tri('模型介绍', 'Models and setup', 'Modelle und Versuchsaufbau'),
+    finalOverview: tri('最终图总览', 'Final image overview', 'Übersicht der Endbilder'),
+    conclusion: tri('结论', 'Conclusions', 'Ergebnisse'),
+    metrics: tri('关键指标', 'Key metrics', 'Kennzahlen'),
+    figures: tri('图', 'Figures', 'Abbildungen'),
+    notes: tri('注意事项', 'Notes', 'Hinweise'),
+    input: tri('带黑框的输入', 'Black-masked input', 'Schwarz maskierte Eingabe'),
+    preview: tri('RGB 预览', 'RGB preview', 'RGB-Vorschau'),
+    teacher: tri('NRDF 老师', 'NRDF teacher', 'NRDF-Lehrer'),
+    raster: tri('二维骨架目标', '2D skeleton target', '2D-Skelettziel'),
+    spatialFlow: tri('Spatial · 骨架图 MSE', 'Spatial · pose-raster MSE', 'Spatial · MSE der Skelett-Raster'),
+    directFlow: tri('Direct · 关节旋转角距', 'Direct · joint rotation angles', 'Direct · Winkel der Gelenkrotationen'),
+    latentFlow: tri('更新 latent', 'Update latent', 'Latent aktualisieren'),
+    setup: tri('第 0 步 · 准备目标', 'Step 0 · Target preparation', 'Schritt 0 · Zielvorbereitung'),
+    prepare: tri('对带黑框的输入做 0°、90°、180°、270° 逆时针旋转，每种各做一次原向和左右翻转，共读八次 HybrIK。二维关节映回原图，翻转时交换左右关节。逐关节、逐坐标取中位数得到共识，再按可见关节的中位像素偏差选出最近的读数。',
+      'Run HybrIK on eight versions of the black-masked input, using 0°, 90°, 180° and 270° counterclockwise rotations, each with and without a horizontal flip. Map the 2D joints back to the original image and swap left and right joints for flipped readings. Take the coordinate-wise median for each joint and choose the readout with the smallest median pixel deviation on visible joints.',
+      'HybrIK liest acht Varianten der schwarz maskierten Eingabe mit Drehungen um 0°, 90°, 180° und 270° gegen den Uhrzeigersinn, jeweils mit und ohne horizontale Spiegelung. Die 2D-Gelenke werden zurückprojiziert und bei Spiegelung links und rechts vertauscht. Der koordinatenweise Median pro Gelenk ergibt den Konsens. Gewählt wird die Schätzung mit der kleinsten medianen Pixelabweichung an sichtbaren Gelenken.'),
+    anchor: tri('NRDF 用可见二维关节约束姿态。把老师补出的遮挡肢体接到可见父关节，按可见骨长缩放并画成 Spatial 目标。F3、F4、F34 的目标在生成前固定，核对图用于检查准备过程。原图骨架只用于评估。',
+      'NRDF constrains pose using visible 2D joints. The teacher’s occluded limbs are attached to visible parent joints, scaled to the visible bone lengths and rasterized as the Spatial target. F3, F4 and F34 fix these targets before generation. The overlays verify preparation. Original-image skeletons serve as evaluation references.',
+      'NRDF beschränkt die Pose anhand der sichtbaren 2D-Gelenke. Die verdeckten Gliedmaßen des Lehrers werden an sichtbare Elterngelenke angesetzt, an die sichtbaren Knochenlängen angepasst und als Spatial-Ziel gerastert. F3, F4 und F34 legen diese Ziele vor der Generierung fest. Die Überlagerungen dienen der Kontrolle. Originalbildskelette dienen der Auswertung.'),
+    overlays: tri('第 0 步核对图', 'Step-0 target overlays', 'Zielüberlagerungen für Schritt 0'),
+    deviation: tri('八种变换的可见关节中位偏差（px）', 'Median visible-joint deviations by transform (px)', 'Mediane Abweichung sichtbarer Gelenke je Transformation (px)'),
+    transform: tri('逆时针旋转', 'Counterclockwise rotation', 'Drehung gegen den Uhrzeigersinn'),
+    flip: tri('左右翻转', 'Horizontal flip', 'Horizontale Spiegelung'),
+    selected: tri('加粗为 F3 / F34 选中的读数。', 'Bold values mark the readouts selected for F3 and F34.', 'Fett markiert sind die für F3 und F34 gewählten Schätzungen.'),
+    batch: tri('第 1 步 · 生成', 'Step 1 · Generation', 'Schritt 1 · Generierung'),
+    conditions: tri('仅 ws1。三张图 × seed 100、101 × 六个新组，共 36 条新轨迹。Euler 100 步，CFG 7.5，strength 1，逐步估计骨长，Spatial 的更新 RMS 为 1/步号。对照组为 B0 和 T4a。',
+      'The six new groups ran on ws1 only, with three images and seeds 100 and 101, for 36 new trajectories. Runs used 100 Euler steps, CFG 7.5, strength 1, per-step bone-length estimates and a Spatial update RMS of 1/step number. B0 and T4a serve as controls.',
+      'Die sechs neuen Gruppen liefen ausschließlich auf ws1 mit drei Bildern und den Seeds 100 und 101, insgesamt 36 neue Trajektorien. Die Läufe nutzten 100 Euler-Schritte, CFG 7.5, Strength 1, pro Schritt geschätzte Knochenlängen und einen Spatial-Update-RMS von 1/Schrittnummer. B0 und T4a dienen als Vergleich.'),
+    design: tri('各新组以 T4a 为基础。F34 组合 F3 和 F4，D2 在 D0 上单独加入筛选。六个新组在每步都记录相对原单次读数和相对共识的两种可见关节偏差。只有 D2 根据原单次读数的偏差决定是否跳过 Direct。',
+      'Each new group builds on T4a. F34 combines F3 and F4, and D2 adds screening to D0. All six new groups log per-step visible-joint deviations from both the original single readout and the consensus. D2 alone uses the deviation from the original single readout to decide whether to skip Direct.',
+      'Jede neue Gruppe baut auf T4a auf. F34 kombiniert F3 und F4, D2 ergänzt D0 um den Filter. Alle sechs neuen Gruppen protokollieren pro Schritt die Abweichungen sichtbarer Gelenke von der ursprünglichen Einzelschätzung und vom Konsens. Nur D2 entscheidet anhand der Abweichung von der Einzelschätzung, ob Direct übersprungen wird.'),
+    method: tri('相对 T4a 的改动', 'Change from T4a', 'Änderung gegenüber T4a'),
+    steps: tri('引导步', 'Guidance steps', 'Guidance-Schritte'),
+    finalOverviewNote: tri('表中按遮挡框裁切，点击任一单元格可看未裁切的最终图。', 'Thumbnails are cropped to the mask box. Select one to view the full final image.', 'Die Vorschaubilder zeigen das Maskenrechteck. Ein Klick öffnet das vollständige Endbild.'),
+    fFinding: tri('F3、F4、F34 的终图与 T4a 大体相似。女子网球的 F 组手臂弯曲，T4a seed 101 的多余球拍也消失了。第 0 步的新目标与 T4a 原目标很接近。相对原图骨架的遮挡骨段角度，棒球为 {baseball}，女子网球为 {women}（T4a → F3 / F4 / F34）。棒球 F3 选中的就是原读数，等效于重跑 T4a。',
+      'The F3, F4 and F34 final images look much like T4a. In women’s tennis the F groups render a bent arm, and the extra racket in T4a seed 101 disappears. The new step-0 targets are close to the original T4a target. The masked-bone angles to the original-image skeleton are {baseball} for baseball and {women} for women’s tennis (T4a → F3 / F4 / F34). Baseball F3 selected the original readout, making it equivalent in configuration to a T4a rerun.',
+      'Die Endbilder von F3, F4 und F34 ähneln T4a. Im Damentennis zeigen die F-Gruppen einen angewinkelten Arm, und der zusätzliche Schläger aus T4a bei Seed 101 verschwindet. Die neuen Ziele aus Schritt 0 liegen nahe am ursprünglichen T4a-Ziel. Die Winkel verdeckter Knochen zum Originalbildskelett betragen {baseball} im Baseball und {women} im Damentennis (T4a → F3 / F4 / F34). F3 wählte im Baseball die ursprüngliche Schätzung und entspricht dort einem erneuten Lauf mit der T4a-Konfiguration.'),
+    artifacts: tri('D0、D2 多数终图仍接近 T4a。棒球 seed 101 的 D0 多出球棒、手臂模糊，D2 只剩一个浮着的球。网球 seed 100 的 D2 补区一团模糊。H3 的视觉结果最差，棒球 seed 100 的手臂消失，补区只剩碎屑。',
+      'Most D0 and D2 final images still look close to T4a. In baseball seed 101, D0 adds a bat and blurs the arm, while D2 leaves a floating ball. The D2 fill is blurred in tennis seed 100. H3 had the worst visual results. In baseball seed 100, the arm disappears and the fill shows scattered fragments.',
+      'Die meisten Endbilder von D0 und D2 ähneln weiterhin T4a. Im Baseball bei Seed 101 erscheinen in D0 ein zusätzlicher Schläger und ein verschwommener Arm. In D2 bleibt ein schwebender Ball. Im Tennis bei Seed 100 ist der ergänzte Bereich von D2 verschwommen. H3 schnitt bei der Sichtprüfung am schlechtesten ab. Im Baseball bei Seed 100 verschwindet der Arm, und im ergänzten Bereich bleiben verstreute Fragmente.'),
+    gateFinding: tri('D2 的筛选一次也没触发。可信比例为 100%，60 次计划中的 Direct 更新跳过 0 次，D2 实际等效于重跑 D0。HybrIK 的错读出现在手臂或遮挡肢体上，可见关节的中位偏差仍在 30 px 以内。两组终图仍明显不同，尤其是棒球 seed 101。这表明带 Direct 的采样可能把 GPU 上微小的数值差放大为明显的图像差异。',
+      'D2’s filter never triggered. The trusted fraction was 100%, with zero skips across 60 scheduled Direct updates, so D2 effectively reran D0. HybrIK misread arms or occluded limbs while the median visible-joint deviation stayed within 30 px. The final images still differed markedly, especially in baseball seed 101. This suggests sampling with Direct can amplify small GPU numerical differences into visible changes.',
+      'Der Filter von D2 löste kein einziges Mal aus. Alle Schätzungen bestanden die Prüfung, und keines der 60 geplanten Direct-Updates wurde übersprungen. D2 entsprach damit einem erneuten Lauf von D0. HybrIK schätzte Arme oder verdeckte Gliedmaßen fehlerhaft, während die mediane Abweichung sichtbarer Gelenke innerhalb von 30 px blieb. Die Endbilder unterschieden sich trotzdem deutlich, besonders im Baseball bei Seed 101. Das deutet darauf hin, dass Direct kleine numerische Unterschiede auf der GPU zu sichtbaren Bildunterschieden verstärken kann.'),
+    errorFinding: tri('最终误差（每组 n=4）为 {errors}。', 'Final mask errors (n=4 per group) were {errors}.', 'Die Endfehler (n=4 je Gruppe) betrugen {errors}.'),
+    takeaway: tri('三项改动都没有带来明确的整体收益，T4a 的终图误差仍最低。F 组与 T4a 的终图接近。加入 Direct 或每步重算老师后，终图误差都上升，也出现了更多伪影。',
+      'None of the three changes yielded a clear overall improvement. T4a still had the lowest final mask error. The F groups produced similar final images. Adding Direct or recomputing the teacher at every guidance step raised final error and introduced more artifacts.',
+      'Keine der drei Änderungen brachte eine klare Gesamtverbesserung. T4a hatte weiterhin den niedrigsten Endfehler. Die F-Gruppen lieferten ähnliche Endbilder. Sowohl Direct als auch die Neuberechnung des Lehrers bei jedem Guidance-Schritt erhöhten den Endfehler und führten zu mehr Artefakten.'),
+    metricNote: tri('各组均值按轨迹等权。括号为有效轨迹数。HybrIK 角度使用第 100 步，全部 / 去掉网球分别为 n=6 / n=4。可信比例以百分数显示。',
+      'Group means weight trajectories equally. Parentheses give the valid trajectory count. HybrIK angles are from step 100, with n=6 for all images and n=4 excluding tennis. Trusted fractions are shown as percentages.',
+      'Die Gruppenmittel gewichten alle Trajektorien gleich. In Klammern steht die Anzahl gültiger Trajektorien. Die HybrIK-Winkel stammen aus Schritt 100, mit n=6 für alle Bilder und n=4 ohne Tennis. Die Anteile bestandener Prüfungen werden in Prozent angezeigt.'),
+    populations: tri('全部 / 去掉网球', 'All / excluding tennis', 'Alle / ohne Tennis'),
+    raw: tri('原始 CSV', 'Source CSVs', 'Quell-CSV-Dateien'),
+    gifs: tri('GIF 并排对比', 'Side-by-side GIFs', 'GIFs im Direktvergleich'),
+    viewer: tri('逐步查看', 'Step viewer', 'Schritte ansehen'),
+    viewerNote: tri('可信标记使用原单次读数作为参照。标记对应当前步，可见关节通过筛选时，遮挡肢体仍可能读错。HybrIK 与红色 NRDF 骨架来自引导前的记录，OpenPose 使用保存的预览。绿色图层显示第 0 步二维参照目标。',
+      'The badge compares the current step with the original single readout. Occluded limbs can still be misread when visible joints pass the check. HybrIK and the red NRDF skeleton use pre-guidance records. OpenPose uses the saved previews. The green layer shows the step-0 2D reference target.',
+      'Die Markierung vergleicht den aktuellen Schritt mit der ursprünglichen Einzelschätzung. Auch wenn sichtbare Gelenke die Prüfung bestehen, können verdeckte Gliedmaßen falsch geschätzt sein. HybrIK und das rote NRDF-Skelett stammen aus Aufzeichnungen vor der Guidance. OpenPose nutzt die gespeicherten Vorschauen. Die grüne Ebene zeigt das 2D-Referenzziel aus Schritt 0.'),
+    targetLayer: tri('第 0 步二维参照目标', 'Step-0 2D reference target', '2D-Referenzziel aus Schritt 0'),
+    teacherLayer: tri('逐步记录的 NRDF 老师', 'Recorded per-step NRDF teacher', 'Aufgezeichneter NRDF-Lehrer je Schritt'),
+    trusted: tri('读数可信 · {px} px', 'Readout trusted · {px} px', 'Schätzung besteht Prüfung · {px} px'),
+    untrusted: tri('读数未通过筛选 · {px} px', 'Readout failed the check · {px} px', 'Schätzung besteht Prüfung nicht · {px} px'),
+    noTrustRecord: tri('读数可信度 · 无记录', 'Readout check · unavailable', 'Prüfung der Schätzung · keine Daten'),
+    sample: tri('样本很少，每组只有 6 条轨迹。网球 430225 缺原图骨架，因此终图误差每组只有 4 条（棒球和女子网球各两个 seed）。',
+      'The sample is small, with six trajectories per group. Tennis 430225 lacks an original-image skeleton, so final mask error uses four trajectories per group, two seeds each for baseball and women’s tennis.',
+      'Die Stichprobe ist klein und umfasst sechs Trajektorien je Gruppe. Für Tennis 430225 fehlt das Originalbildskelett, daher beruht der Endfehler auf vier Trajektorien je Gruppe, je zwei Seeds für Baseball und Damentennis.'),
+    tennis: tri('网球 430225 是从头前上方俯拍，人物趴着，躯干被低下的头挡住并被透视压短。输入图的 HybrIK 读数基本正确。生成预览中的手臂读数随组别和步数变化，因此去掉这张图的 HybrIK 角度更可靠。',
+      'Tennis 430225 shows a person lying prone, photographed from above and in front of their head. The lowered head hides the torso, which is foreshortened by perspective. The input-image HybrIK readout is broadly correct. Arm readings on generation previews vary across groups and steps, so the HybrIK angles excluding this image are more reliable.',
+      'Tennis 430225 zeigt eine bäuchlings liegende Person, von schräg oben vor dem Kopf fotografiert. Der gesenkte Kopf verdeckt den perspektivisch verkürzten Rumpf. HybrIK erfasst die Pose im Eingabebild weitgehend korrekt. Die Armschätzungen in den Generierungsvorschauen schwanken zwischen Gruppen und Schritten. Daher sind die HybrIK-Winkel ohne dieses Bild verlässlicher.'),
+    reuse: tri('B0 来自 {baseline}，T4a 来自 {t4a}。终图与分析使用本批次的复用副本，GIF 和完整逐步预览引用原批次。T4a 的第 0 步目标来自 {target}。',
+      'B0 comes from {baseline} and T4a from {t4a}. Final images and analysis use the reference copies in this batch. GIFs and complete step previews link to the original batches. T4a’s step-0 target comes from {target}.',
+      'B0 stammt aus {baseline}, T4a aus {t4a}. Endbilder und Auswertung verwenden die Referenzkopien dieses Batches. GIFs und vollständige Schrittvorschauen verweisen auf die ursprünglichen Batches. Das Ziel von T4a aus Schritt 0 stammt aus {target}.')
+  };
+
+  window.ROBUST_MODELS = [
+    {name: 'SDXL inpainting', url: 'https://arxiv.org/abs/2307.01952', text: tri(
+      '文本、黑框输入和 mask 为 U-Net 提供条件，逐步去噪。VAE 将 latent 解码为 RGB 预览和最终图，B0 使用 SDXL 原始采样流程。',
+      'The U-Net denoises the latent using text, the black-masked input and the mask as conditions. The VAE decodes latents into RGB previews and the final image. B0 uses native SDXL sampling.',
+      'Das U-Net entrauscht das Latent schrittweise, konditioniert auf Text, schwarz maskierte Eingabe und Maske. Der VAE dekodiert das Latent zu RGB-Vorschauen und zum Endbild. B0 nutzt das ursprüngliche SDXL-Sampling.')},
+    {name: 'Readout Guidance', url: 'https://arxiv.org/abs/2312.02150', text: tri(
+      '轻量 readout 头从冻结 U-Net 的当前步特征预测二维骨架图。OpenPose 另从保存的 RGB 图像读取关节。',
+      'A lightweight readout head predicts a 2D skeleton raster from the frozen U-Net’s current features. OpenPose estimates joints from the saved RGB images.',
+      'Ein leichter Readout-Kopf sagt aus den aktuellen Merkmalen des eingefrorenen U-Nets ein 2D-Skelettraster voraus. OpenPose schätzt Gelenke in den gespeicherten RGB-Bildern.')},
+    {name: 'HybrIK', url: 'https://arxiv.org/abs/2011.14672', text: tri(
+      '结合神经预测和解析逆运动学，从单张 RGB 图像估计 SMPL 关节旋转、人体形状、三维关节和二维投影。本实验用它读取遮挡输入与生成预览。',
+      'HybrIK combines neural prediction with analytical inverse kinematics to estimate SMPL joint rotations, body shape, 3D joints and 2D projections from a single RGB image. It reads the masked input and generation previews.',
+      'HybrIK kombiniert neuronale Vorhersage mit analytischer inverser Kinematik und schätzt SMPL-Gelenkrotationen, Körperform, 3D-Gelenke und 2D-Projektionen aus einem RGB-Bild. Es verarbeitet die maskierte Eingabe und die Generierungsvorschauen.')},
+    {name: 'NRDF', url: 'https://arxiv.org/abs/2403.03122', text: tri(
+      '学习合理关节旋转的黎曼距离场。从 HybrIK 姿态出发，在约束可见关节的同时优化旋转，得到老师姿态。',
+      'NRDF learns a Riemannian distance field for plausible joint rotations. It optimizes rotations from a HybrIK pose under visible-joint constraints to obtain a teacher pose.',
+      'NRDF lernt ein riemannsches Distanzfeld für plausible Gelenkrotationen. Ausgehend von einer HybrIK-Pose optimiert es die Rotationen unter Vorgaben für sichtbare Gelenke und liefert die Lehrerpose.')},
+    {name: 'Spatial', text: tri(
+      '计算二维 readout 骨架图与目标图的全图 MSE，用梯度更新 latent。',
+      'Spatial computes whole-image MSE between the 2D readout and the target raster and updates the latent using the gradient.',
+      'Spatial berechnet die MSE zwischen 2D-Readout und Zielraster über das gesamte Bild und aktualisiert das Latent mit dem Gradienten.')},
+    {name: 'Direct', text: tri(
+      '以 HybrIK 关节旋转到老师旋转的角距为损失，经 HybrIK 和 VAE 将梯度传回 latent。D0 和 D2 均跟踪 T4a 的固定老师。',
+      'Direct uses the angle between HybrIK’s joint rotations and the teacher’s rotations as its loss and passes the gradient back to the latent through HybrIK and the VAE. D0 and D2 track T4a’s fixed teacher.',
+      'Direct verwendet den Winkel zwischen den Gelenkrotationen von HybrIK und denen des Lehrers als Verlust. Der Gradient läuft über HybrIK und den VAE zurück zum Latent. D0 und D2 folgen dem festen Lehrer von T4a.')}
+  ];
+})();

@@ -1,0 +1,271 @@
+{
+  "id": "20261126_t4m_nrdf_ws2",
+  "experiment": "20261126_t4m_nrdf",
+  "date": "2026-11-26",
+  "status": "final",
+  "title": {
+    "zh": "老师的 NRDF 顺序与组合",
+    "en": "NRDF order and teacher combinations",
+    "de": "NRDF-Reihenfolge und Teacher-Kombinationen"
+  },
+  "question": {
+    "zh": "NRDF 在哪一步有帮助、在哪一步有害？用 B0 终图当老师可靠吗？",
+    "en": "When does NRDF help or hurt? How reliable are B0 final images as teachers?",
+    "de": "Wann hilft oder schadet NRDF? Wie zuverlässig sind B0-Endbilder als Teacher?"
+  },
+  "conclusion": {
+    "zh": "T4r 的目标在三张图上都准。NRDF 拉平俯拍网球的手臂，B0 老师会继承 B0 的姿态错误。T4min2 最终误差最低，H3m5 与 H3 同样高。",
+    "en": "T4r is consistently accurate across all three images. NRDF flattens the overhead-tennis arm, and B0 teachers inherit B0 pose errors. T4min2 has the lowest final error. H3m5 and H3 have similarly high errors.",
+    "de": "T4r bleibt bei allen drei Bildern nah an der Referenz. NRDF flacht den Arm beim Tennis aus der Draufsicht ab. B0-Teacher übernehmen B0-Posefehler. T4min2 hat den kleinsten Endfehler. H3m5 und H3 haben ähnlich hohe Fehler."
+  },
+  "result_dir": "1126/t4m_nrdf_20261126_020205_ws2",
+  "batch": "t4m_nrdf_20261126_020205_ws2",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "station": "ws1",
+      "desc": {
+        "zh": "SDXL",
+        "en": "SDXL",
+        "de": "SDXL"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "final_mask_error_diag_without_tennis": 0.0545823139066564
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "source_batch": "t4_teacher_oracle_20261119_141448_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "黑框输入图 · 两 seed 共用 · HybrIK → NRDF",
+        "en": "Black-masked input · Shared across seeds · HybrIK → NRDF",
+        "de": "Schwarz maskierte Eingabe · Für beide Seeds gemeinsam · HybrIK → NRDF"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "final_mask_error_diag_without_tennis": 0.026528368831366868
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4r",
+      "short": "T4r",
+      "source_batch": "teacher_targets_20261125_201015_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "黑框输入图 · 两 seed 共用 · 原始 HybrIK，不用 NRDF",
+        "en": "Black-masked input · Shared across seeds · Raw HybrIK without NRDF",
+        "de": "Schwarz maskierte Eingabe · Für beide Seeds gemeinsam · HybrIK-Rohschätzung ohne NRDF"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.021450477437627524,
+        "final_mask_error_diag_without_tennis": 0.021450477437627524
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4m",
+      "short": "T4m",
+      "source_batch": "teacher_targets_20261125_201015_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "两 seed 的 B0 终图 · 两 seed 共用 · 二维圆中位，不用 NRDF",
+        "en": "B0 final images from both seeds · Shared across seeds · 2D circular median without NRDF",
+        "de": "B0-Endbilder beider Seeds · Für beide Seeds gemeinsam · Zirkulärer 2D-Median ohne NRDF"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.022831308732440186,
+        "final_mask_error_diag_without_tennis": 0.022831308732440186
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4mn1",
+      "short": "T4mn1",
+      "source_batch": "t4m_nrdf_20261126_020205_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "两 seed 的 B0 终图 · 两 seed 共用 · 各自 NRDF → 二维圆中位",
+        "en": "B0 final images from both seeds · Shared across seeds · NRDF for each estimate → 2D circular median",
+        "de": "B0-Endbilder beider Seeds · Für beide Seeds gemeinsam · NRDF je Schätzung → zirkulärer 2D-Median"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.02162938649648907,
+        "final_mask_error_diag_without_tennis": 0.02162938649648907
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4mn2",
+      "short": "T4mn2",
+      "source_batch": "t4m_nrdf_20261126_020205_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "两 seed 的 B0 终图 · 两 seed 共用 · 三维测地中点 → NRDF",
+        "en": "B0 final images from both seeds · Shared across seeds · 3D geodesic midpoint → NRDF",
+        "de": "B0-Endbilder beider Seeds · Für beide Seeds gemeinsam · Geodätischer 3D-Mittelpunkt → NRDF"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0282810739763255,
+        "final_mask_error_diag_without_tennis": 0.0282810739763255
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4mi",
+      "short": "T4mi",
+      "source_batch": "t4m_nrdf_20261126_020205_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "本 seed 的 B0 终图 + 黑框输入图 · 各 seed 独立 · 二维圆中位，不用 NRDF",
+        "en": "Same-seed B0 final image + black-masked input · Separate for each seed · 2D circular median without NRDF",
+        "de": "B0-Endbild desselben Seeds + schwarz maskierte Eingabe · Für jeden Seed separat · Zirkulärer 2D-Median ohne NRDF"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.023145254961712564,
+        "final_mask_error_diag_without_tennis": 0.023145254961712564
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4min1",
+      "short": "T4min1",
+      "source_batch": "t4m_nrdf_20261126_020205_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "本 seed 的 B0 终图 + 黑框输入图 · 各 seed 独立 · 各自 NRDF → 二维圆中位",
+        "en": "Same-seed B0 final image + black-masked input · Separate for each seed · NRDF for each estimate → 2D circular median",
+        "de": "B0-Endbild desselben Seeds + schwarz maskierte Eingabe · Für jeden Seed separat · NRDF je Schätzung → zirkulärer 2D-Median"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.021262803737338708,
+        "final_mask_error_diag_without_tennis": 0.021262803737338708
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "T4min2",
+      "short": "T4min2",
+      "source_batch": "t4m_nrdf_20261126_020205_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "本 seed 的 B0 终图 + 黑框输入图 · 各 seed 独立 · 三维测地中点 → NRDF",
+        "en": "Same-seed B0 final image + black-masked input · Separate for each seed · 3D geodesic midpoint → NRDF",
+        "de": "B0-Endbild desselben Seeds + schwarz maskierte Eingabe · Für jeden Seed separat · Geodätischer 3D-Mittelpunkt → NRDF"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.017609834709136653,
+        "final_mask_error_diag_without_tennis": 0.017609834709136653
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "H3_t4a_moving_nrdf",
+      "short": "H3",
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "station": "ws1",
+      "desc": {
+        "zh": "引导步的当前预览 · 各 seed 独立 · HybrIK → NRDF",
+        "en": "Current preview at each guidance step · Separate for each seed · HybrIK → NRDF",
+        "de": "Aktuelle Vorschau im jeweiligen Guidance-Schritt · Für jeden Seed separat · HybrIK → NRDF"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.049790505306286204,
+        "final_mask_error_diag_without_tennis": 0.049790505306286204
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    },
+    {
+      "id": "H3m5",
+      "short": "H3m5",
+      "source_batch": "t4m_nrdf_20261126_020205_ws2",
+      "station": "ws2",
+      "desc": {
+        "zh": "每步读取当前预览，组合最近 5 次 · 各 seed 独立 · 逐关节 SO(3) medoid → NRDF → 更新老师",
+        "en": "Read each preview and combine the latest five estimates · Separate for each seed · Per-joint SO(3) medoid → NRDF → teacher update",
+        "de": "Vorschau in jedem Schritt lesen und die letzten fünf Schätzungen kombinieren · Für jeden Seed separat · SO(3)-Medoid je Gelenk → NRDF → Teacher aktualisieren"
+      },
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.050597982329182827,
+        "final_mask_error_diag_without_tennis": 0.050597982329182827
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "final_mask_error_diag_without_tennis": 4
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "原图遮挡区域内可匹配的 OpenPose 关节到终图对应关节的平均像素距离，按整张图的对角线归一化",
+      "en": "Mean pixel distance from matched source OpenPose joints inside the mask to their final-image counterparts, normalized by the full image diagonal",
+      "de": "Mittlere Pixeldistanz zwischen zugeordneten OpenPose-Gelenken des Originals innerhalb der Maske und den entsprechenden Gelenken des Endbilds, normiert durch die gesamte Bilddiagonale",
+      "digits": 4,
+      "better": "lower"
+    },
+    "final_mask_error_diag_without_tennis": {
+      "digits": 4,
+      "better": "lower",
+      "zh": "原图遮挡区域内可匹配的 OpenPose 关节到终图对应关节的平均像素距离，按整张图的对角线归一化（去俯拍网球）",
+      "en": "Mean pixel distance from matched source OpenPose joints inside the mask to their final-image counterparts, normalized by the full image diagonal (excluding overhead tennis)",
+      "de": "Mittlere Pixeldistanz zwischen zugeordneten OpenPose-Gelenken des Originals innerhalb der Maske und den entsprechenden Gelenken des Endbilds, normiert durch die gesamte Bilddiagonale (ohne Tennis aus der Draufsicht)"
+    }
+  },
+  "references": {}
+}

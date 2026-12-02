@@ -1,0 +1,6 @@
+{
+  "cases": ["ann_430225/lower_right_region", "ann_477320/arm"],
+  "reference_batch": "depth_direct_20261124_043002_ws2",
+  "baseline_provenance": "ws1_frozen_rerun_20261118_152243",
+  "t4a_provenance": "t4_teacher_oracle_20261119_141448_ws1"
+}

@@ -1,0 +1,9 @@
+{
+  "newTrajectories": 30,
+  "reusedTrajectories": 18,
+  "guidancePasses": 1350,
+  "relativePaths": 14719,
+  "groupCsvReconciled": true,
+  "reusedFinalsMatchOriginals": true,
+  "browserStarted": false
+}

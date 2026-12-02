@@ -1,0 +1,372 @@
+{
+  "case": "ann_430225/lower_right_region",
+  "seeds": [
+    100,
+    101
+  ],
+  "methods": [
+    [
+      "R1_readout_occluded",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "R1b_b0final",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "R2_readout_occluded_direct",
+      "direct_nrdf",
+      "reciprocal"
+    ],
+    [
+      "R2b_b0final",
+      "direct_nrdf",
+      "reciprocal"
+    ],
+    [
+      "D1_direct_only",
+      "nrdf_only",
+      null
+    ],
+    [
+      "D1b_b0final",
+      "nrdf_only",
+      null
+    ]
+  ],
+  "trajectories": 12,
+  "strength": 1.0,
+  "missing_rgb": [
+    0,
+    0,
+    0
+  ],
+  "steps": 100,
+  "cfg": 7.5,
+  "prompt": "frozen empty text",
+  "model": {
+    "repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+        "bytes": 246144867
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+        "bytes": 1389382884
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+        "bytes": 5135178560
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+        "bytes": 167335338
+      }
+    },
+    "snapshot": "<ws2-batches>/hf_cache_web_colour/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e"
+  },
+  "readout_target": "Fixed T4 teacher per group inside the occlusion",
+  "visible_spatial_support_pixels": null,
+  "pose_anchor_input": "Cached HybrIK crop on black-masked RGB",
+  "spatial_only_optimizer": "Masked RMS 1/s",
+  "fixed_visible_shape": false,
+  "fixed_visible_shape_methods": [],
+  "direct_schedules": [],
+  "active_steps": null,
+  "dose_study": null,
+  "active_steps_by_method": {
+    "R1_readout_occluded": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ],
+    "R1b_b0final": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ],
+    "R2_readout_occluded_direct": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ],
+    "R2b_b0final": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ],
+    "D1_direct_only": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ],
+    "D1b_b0final": [
+      1,
+      2,
+      4,
+      7,
+      11,
+      16,
+      22,
+      29,
+      37,
+      46
+    ]
+  },
+  "guidance_window_study": false,
+  "source_skeleton_used": false,
+  "reused_archived_noise_and_conditioning": false,
+  "direct_initial_eta": 0.02,
+  "direct_line_search_trials": 12,
+  "teacher": "RDFGrad",
+  "teacher_initial_eta": 0.05,
+  "teacher_steps": 20,
+  "only_nrdf_means": "No Spatial correction; HybrIK to RDFGrad teacher to quaternion tracking VJP into latent",
+  "shared_VAE_conditioning_per_image": true,
+  "latent_noise_FP16_rounded": true,
+  "computation": "FP32 IEEE",
+  "hidden_RGB_used": false,
+  "RGB_content_repair_enabled": false,
+  "RGB_harmonization_display_only": true,
+  "recording": "All 100 raw RGB, composite RGB and readout frames; 40-60 each step for RGB OpenPose",
+  "conditioning_sha256": {
+    "context": "cdb7637775d78275a11125607ae807c95c6a162ccd592a4b38ac0a1167302db4",
+    "text_embeds": "9249aa4928dde23f8b6ec2fb2cab13b5728ec3e4f98ea9d3b190d7ec40f2b3ec",
+    "time_ids": "911558d600fc9d20a5a6b0559f78ae89b8e5c3fcf83fc58eb0c60445366871d3",
+    "mask": "04bd6264a5237fccbacaa9a420c98e4d6748a16d94e25e71d748c8ae2b542b88",
+    "masked_image_latent": "cd1c7f2a2463f544824a588ff60fcba07ccc5f408d7fd0a1153cd71fea0d32ea"
+  },
+  "input_sha256": "f912488010bed62f92888a4ddfce3080679a2ac2a09af8a07c782749c4d38455",
+  "reference_inputs": {
+    "conditioning": {
+      "source": "<ws2-batches>/readout_occluded_20261119_172713_ws2/cases/ann_430225/lower_right_region/frozen_conditioning.npz",
+      "source_sha256": "e1e31208d12706bef297b2d970459534dd059d48cd7da644045cbc2cbd7277d1",
+      "policy": "use_saved_tensors",
+      "max_abs_diff": {
+        "context": 0.0,
+        "text_embeds": 0.0,
+        "time_ids": 0.0,
+        "mask": 0.0,
+        "masked_image_latent": 0.0
+      }
+    }
+  },
+  "host_alias": "ws2",
+  "baseline_prefix_policy": {
+    "baseline_host": "ws1",
+    "cross_host": true,
+    "png_comparison": "record RGB difference",
+    "tensor_state": "pre-Euler latent and CFG epsilon"
+  },
+  "readout_occluded_study": {
+    "groups": {
+      "R1_readout_occluded": {
+        "method": "spatial",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ],
+        "visible_weight": 0.0,
+        "hidden_weight": 1.0,
+        "direct": false,
+        "teacher_source": "input",
+        "fixed_target_sha256": {
+          "100": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf",
+          "101": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf"
+        },
+        "teacher_npz_sha256": {
+          "100": "68d32e2d7c7ce4d5ee840a1671f76e277a2cd0ccd89d5a8a763d57099c003a01",
+          "101": "68d32e2d7c7ce4d5ee840a1671f76e277a2cd0ccd89d5a8a763d57099c003a01"
+        }
+      },
+      "R1b_b0final": {
+        "method": "spatial",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ],
+        "visible_weight": 0.0,
+        "hidden_weight": 1.0,
+        "direct": false,
+        "teacher_source": "b0_final",
+        "fixed_target_sha256": {
+          "100": "234a3a324ed4a0e07dd3018f66d20982e9418cc51ee495ee68c7c33b7e99a14f",
+          "101": "17084ec84130536c738c848b676312b99a05aedc7eaabe9dcdc851583a1f0bde"
+        },
+        "teacher_npz_sha256": {
+          "100": "0253fe89e47059088c14ce31ffa0e21e4f969458fc7a85abfdda7de9044f1520",
+          "101": "f6035ec0e63b8a662fd764d78a138ffa8bc992568aa19c54879f98640cd345bc"
+        }
+      },
+      "R2_readout_occluded_direct": {
+        "method": "direct_nrdf",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ],
+        "visible_weight": 0.0,
+        "hidden_weight": 1.0,
+        "direct": true,
+        "teacher_source": "input",
+        "fixed_target_sha256": {
+          "100": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf",
+          "101": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf"
+        },
+        "teacher_npz_sha256": {
+          "100": "68d32e2d7c7ce4d5ee840a1671f76e277a2cd0ccd89d5a8a763d57099c003a01",
+          "101": "68d32e2d7c7ce4d5ee840a1671f76e277a2cd0ccd89d5a8a763d57099c003a01"
+        }
+      },
+      "R2b_b0final": {
+        "method": "direct_nrdf",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ],
+        "visible_weight": 0.0,
+        "hidden_weight": 1.0,
+        "direct": true,
+        "teacher_source": "b0_final",
+        "fixed_target_sha256": {
+          "100": "234a3a324ed4a0e07dd3018f66d20982e9418cc51ee495ee68c7c33b7e99a14f",
+          "101": "17084ec84130536c738c848b676312b99a05aedc7eaabe9dcdc851583a1f0bde"
+        },
+        "teacher_npz_sha256": {
+          "100": "0253fe89e47059088c14ce31ffa0e21e4f969458fc7a85abfdda7de9044f1520",
+          "101": "f6035ec0e63b8a662fd764d78a138ffa8bc992568aa19c54879f98640cd345bc"
+        }
+      },
+      "D1_direct_only": {
+        "method": "nrdf_only",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ],
+        "visible_weight": 0.0,
+        "hidden_weight": 0.0,
+        "direct": true,
+        "teacher_source": "input",
+        "fixed_target_sha256": {
+          "100": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf",
+          "101": "33c84debb8481837073b0e5cecc0792851cfe373c494601cd59504b5a09606cf"
+        },
+        "teacher_npz_sha256": {
+          "100": "68d32e2d7c7ce4d5ee840a1671f76e277a2cd0ccd89d5a8a763d57099c003a01",
+          "101": "68d32e2d7c7ce4d5ee840a1671f76e277a2cd0ccd89d5a8a763d57099c003a01"
+        }
+      },
+      "D1b_b0final": {
+        "method": "nrdf_only",
+        "guided_steps": [
+          1,
+          2,
+          4,
+          7,
+          11,
+          16,
+          22,
+          29,
+          37,
+          46
+        ],
+        "visible_weight": 0.0,
+        "hidden_weight": 0.0,
+        "direct": true,
+        "teacher_source": "b0_final",
+        "fixed_target_sha256": {
+          "100": "234a3a324ed4a0e07dd3018f66d20982e9418cc51ee495ee68c7c33b7e99a14f",
+          "101": "17084ec84130536c738c848b676312b99a05aedc7eaabe9dcdc851583a1f0bde"
+        },
+        "teacher_npz_sha256": {
+          "100": "0253fe89e47059088c14ce31ffa0e21e4f969458fc7a85abfdda7de9044f1520",
+          "101": "f6035ec0e63b8a662fd764d78a138ffa8bc992568aa19c54879f98640cd345bc"
+        }
+      }
+    },
+    "teacher_source": "input",
+    "baseline_case": "<ws2-batches>/readout_occluded_20261119_172713_ws2/reference_b0/ann_430225_lower_right_region",
+    "visible_pose_sha256": "26a57c8fe5dfdc74f9a62dca6a0162f88d9844f498ce72ae2a3cb54197cd24f4",
+    "observation": "HybrIK pre-guidance estimate each step; fixed quaternions at all Direct updates",
+    "normalization": "RGB mean over occluded cells per CFG branch, summed over branches",
+    "direct_rotation_reference": "T4 input uv0 for both teacher sources"
+  }
+}

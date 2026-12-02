@@ -1,0 +1,38 @@
+{
+  "case": "ann_477320/arm",
+  "tag": "C0_visible_spatial_seed100",
+  "label": "C0_visible_spatial",
+  "method": "spatial",
+  "seed": 100,
+  "schedule": "reciprocal",
+  "steps": 100,
+  "initial_sha256": "e7d187c667adbda78d6da9332a949b34ef29bca7dc426fc6137b42dc20ed1fa6",
+  "noise_sha256": "8f1c1155624c4fc0f320c3e268d96e2bc1bcf81da4049deed5b16dcfc62ed913",
+  "wall_seconds": 220.63398367585614,
+  "observed": {
+    "steps": 100,
+    "spatial_updates": 10,
+    "direct_updates": 0,
+    "hybrik_target_calls": 10,
+    "nrdf_teacher_calls": 0,
+    "readout_3d_updates": 0,
+    "accepted_quaternion_teacher_steps": 0,
+    "student_loaded": false,
+    "actual_torch_execution": true
+  },
+  "recorded_frames": 100,
+  "active_guidance_steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50
+  ],
+  "step50_latent_sha256": "e41b0ff19ec8b7ce8fb70d3b0518f174ed8f97ac4cbebd07c07e62c977b4cf86",
+  "final_sha256": "030879b8974414709a5df7dfb8822cfd2003ec7f2cb014f08311847deefc5d49"
+}

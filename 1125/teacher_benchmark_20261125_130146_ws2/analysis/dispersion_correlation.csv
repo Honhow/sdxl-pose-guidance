@@ -1,0 +1,19 @@
+occlusion,cohort_instances,cohort_label,limb,method,pose,metric,n,spearman_rho,status
+full,40,仅全挡、40 个实例,all,dposer,projected,mode_error_deg,80,0.5812236286919832,complete
+full,40,仅全挡、40 个实例,all,dposer,projected,best_error_deg,80,0.42437880918893583,complete
+full,40,仅全挡、40 个实例,all,dposer,projected,median_sample_error_deg,80,0.6701359587435537,complete
+full,40,仅全挡、40 个实例,all,humr,projected,mode_error_deg,80,0.5814814814814815,complete
+full,40,仅全挡、40 个实例,all,humr,projected,best_error_deg,80,0.3422175339896859,complete
+full,40,仅全挡、40 个实例,all,humr,projected,median_sample_error_deg,80,0.6919127988748243,complete
+full,40,仅全挡、40 个实例,arm,dposer,projected,mode_error_deg,40,0.5150093808630395,complete
+full,40,仅全挡、40 个实例,arm,dposer,projected,best_error_deg,40,0.3604127579737337,complete
+full,40,仅全挡、40 个实例,arm,dposer,projected,median_sample_error_deg,40,0.6005628517823641,complete
+full,40,仅全挡、40 个实例,arm,humr,projected,mode_error_deg,40,0.5864915572232645,complete
+full,40,仅全挡、40 个实例,arm,humr,projected,best_error_deg,40,0.5300187617260789,complete
+full,40,仅全挡、40 个实例,arm,humr,projected,median_sample_error_deg,40,0.776360225140713,complete
+full,40,仅全挡、40 个实例,leg,dposer,projected,mode_error_deg,40,0.5180112570356473,complete
+full,40,仅全挡、40 个实例,leg,dposer,projected,best_error_deg,40,0.33996247654784245,complete
+full,40,仅全挡、40 个实例,leg,dposer,projected,median_sample_error_deg,40,0.6611632270168856,complete
+full,40,仅全挡、40 个实例,leg,humr,projected,mode_error_deg,40,0.5502814258911821,complete
+full,40,仅全挡、40 个实例,leg,humr,projected,best_error_deg,40,0.13377110694183866,complete
+full,40,仅全挡、40 个实例,leg,humr,projected,median_sample_error_deg,40,0.6129455909943715,complete

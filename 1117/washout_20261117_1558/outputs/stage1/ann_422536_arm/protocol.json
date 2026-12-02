@@ -1,0 +1,313 @@
+{
+  "case": "ann_422536/arm",
+  "seeds": [
+    100,
+    101
+  ],
+  "methods": [
+    [
+      "B0_sdxl_baseline",
+      "baseline",
+      null
+    ],
+    [
+      "W1_direct_every5",
+      "direct_nrdf",
+      "reciprocal"
+    ],
+    [
+      "W3_direct_every5_inner4",
+      "direct_nrdf",
+      "reciprocal"
+    ]
+  ],
+  "trajectories": 6,
+  "strength": 1.0,
+  "missing_rgb": [
+    0,
+    0,
+    0
+  ],
+  "steps": 100,
+  "cfg": 7.5,
+  "prompt": "frozen empty text",
+  "model": {
+    "repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+        "bytes": 246144867
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+        "bytes": 1389382884
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+        "bytes": 5135178560
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+        "bytes": 167335338
+      }
+    },
+    "snapshot": "<ws2-batches>/hf_cache_web_colour/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e"
+  },
+  "readout_target": "visible OpenPose strokes on black-masked RGB",
+  "visible_spatial_support_pixels": 327,
+  "pose_anchor_input": "OpenPose on black-masked RGB",
+  "spatial_only_optimizer": "Original fresh AdamW lr .02, betas (.9,.999), eps 1e-8, weight_decay 0",
+  "fixed_visible_shape": false,
+  "fixed_visible_shape_methods": [],
+  "direct_schedules": [],
+  "active_steps": null,
+  "dose_study": null,
+  "active_steps_by_method": {
+    "B0_sdxl_baseline": [],
+    "W1_direct_every5": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "W3_direct_every5_inner4": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ]
+  },
+  "guidance_window_study": false,
+  "source_skeleton_used": false,
+  "reused_archived_noise_and_conditioning": false,
+  "direct_initial_eta": 0.02,
+  "direct_line_search_trials": 12,
+  "teacher": "RDFGrad",
+  "teacher_initial_eta": 0.05,
+  "teacher_steps": 20,
+  "only_nrdf_means": "No Spatial correction; HybrIK to RDFGrad teacher to quaternion tracking VJP into latent",
+  "shared_VAE_conditioning_per_image": true,
+  "latent_noise_FP16_rounded": true,
+  "computation": "FP32 IEEE",
+  "hidden_RGB_used": false,
+  "RGB_content_repair_enabled": false,
+  "RGB_harmonization_display_only": true,
+  "recording": "All 100 RGB/readout/OpenPose frames and pre-update HybrIK + NRDF",
+  "conditioning_sha256": {
+    "context": "cdb7637775d78275a11125607ae807c95c6a162ccd592a4b38ac0a1167302db4",
+    "text_embeds": "9249aa4928dde23f8b6ec2fb2cab13b5728ec3e4f98ea9d3b190d7ec40f2b3ec",
+    "time_ids": "911558d600fc9d20a5a6b0559f78ae89b8e5c3fcf83fc58eb0c60445366871d3",
+    "mask": "264d232c34a4a2f1d59f86c97b78ddf8ba72c09543a7f8c4c5cf004db673d017",
+    "masked_image_latent": "cbb412f88d0c2ca7805c64987563747ee7de58b7914eb6167ad592b7325b216d"
+  },
+  "input_sha256": "c4c7d9ff94598b0e32d5f84d7ef6882c0b8228b83abee2dc2eadaaa592354fe2",
+  "washout_study": {
+    "groups": {
+      "B0_sdxl_baseline": {
+        "method": "baseline",
+        "spatial_schedule": null,
+        "guided_steps": [],
+        "direct_inner_steps": 1,
+        "visible_only_spatial_support": false
+      },
+      "W1_direct_every5": {
+        "method": "direct_nrdf",
+        "spatial_schedule": "reciprocal",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "direct_inner_steps": 1,
+        "visible_only_spatial_support": true
+      },
+      "W3_direct_every5_inner4": {
+        "method": "direct_nrdf",
+        "spatial_schedule": "reciprocal",
+        "guided_steps": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50
+        ],
+        "direct_inner_steps": 4,
+        "visible_only_spatial_support": true
+      }
+    },
+    "probe_steps": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+    ],
+    "hybrik_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "horizon": 5,
+    "k": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "retained": "(L_cf(k) - L_g(k)) / (L_pre - L_post); k=0 is 1; denominator <= 0 gives null",
+    "preview": "x - sigma * epsilon at the current pre-guidance timestep; pre/post Direct are after Spatial",
+    "scheduler": "EulerDiscreteScheduler, epsilon prediction, s_churn=0; independent scheduler state",
+    "direct_check": {
+      "relative_tolerance": 0.01,
+      "on_failure": "record and warn; continue generation",
+      "denominator": "L_pre - L_post measured by the probe itself"
+    },
+    "baseline": {
+      "latent_update": "moved=origin at every step; no readout guidance",
+      "native_check_steps": [
+        1,
+        50,
+        100
+      ],
+      "relative_tolerance": 0.0001,
+      "relative_definition": "max(abs(eps-native)) / max(max(abs(eps)), max(abs(native)), 1e-12)",
+      "on_failure": "record and warn; continue generation"
+    },
+    "joints3d_coordinates": {
+      "units": "metres",
+      "axes": "camera: +x right, +y down, +z forward",
+      "root_included": true,
+      "origin": "SMPL pelvis centered, then add saved HybrIK cam_root",
+      "projection": "uv = joints3d[:,:2] / joints3d[:,2:] * focal + principal; 1024x1024 pixels",
+      "quaternions": "wxyz; teacher replaces joints 1:22, retaining root orientation and joints 22:24"
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "id": "20261116_dose_study_final",
+  "experiment": "20261116_dose_study",
+  "date": "2026-11-17",
+  "status": "final",
+  "title": {
+    "zh": "Direct NRDF 剂量实验 · 最终报告",
+    "en": "Direct NRDF dose study · Final report",
+    "de": "Direct NRDF: Dosisstudie · Abschlussbericht"
+  },
+  "question": {
+    "zh": "加大 Direct 剂量，姿态是否更接近老师？",
+    "en": "Does a higher Direct dose bring poses closer to the teacher?",
+    "de": "Führt eine höhere Direct-Dosis zu Posen näher am teacher?"
+  },
+  "conclusion": {
+    "zh": "C1→C2a 的 closer 上升，但 gap 与 finalErr 增大；C2b 的 closer 回落。C3 的 Direct 降幅更大，但 gap 与 finalErr 均高于 C1。C4 没有在三项指标上全面优于 Direct。",
+    "en": "C1→C2a raises closer but also gap and finalErr; closer falls in C2b. C3 increases Direct loss reduction, while gap and finalErr exceed C1. C4 does not outperform Direct across all three metrics.",
+    "de": "C1→C2a erhöht closer, aber auch gap und finalErr; bei C2b fällt closer. C3 steigert die Direct-Verlustsenkung, während gap und finalErr über C1 liegen. C4 übertrifft Direct nicht in allen drei Kennzahlen."
+  },
+  "result_dir": "1117/dose_study_20261116_1340_final",
+  "batch": "dose_study_20261116_1340",
+  "images": [
+    "ann_430225",
+    "ann_477320",
+    "ann_422536",
+    "ann_450790"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "references": {
+    "closer_fraction": {
+      "value": [
+        0.14,
+        0.16
+      ],
+      "source": {
+        "zh": "固定骨长批次",
+        "en": "fixed bone-length batch",
+        "de": "Batch mit festen Knochenlängen"
+      }
+    },
+    "openpose_turn_10_100": {
+      "value": 50,
+      "source": {
+        "zh": "固定骨长批次",
+        "en": "fixed bone-length batch",
+        "de": "Batch mit festen Knochenlängen"
+      }
+    }
+  },
+  "metric_defs": {
+    "closer_fraction": {
+      "zh": "s=10、15、…、50 的 9 次比较中，当前 HybrIK 比上次 HybrIK 更接近上次老师的比例；仅遮挡肢体旋转关节。",
+      "en": "Fraction of 9 comparisons at s=10, 15, …, 50 in which the current HybrIK pose is closer to the previous teacher than the previous HybrIK pose; occluded-limb rotational joints only.",
+      "de": "Anteil von 9 Vergleichen bei s=10, 15, …, 50, in denen die aktuelle HybrIK-Pose näher am vorherigen teacher liegt als die vorherige HybrIK-Pose; nur Rotationsgelenke der verdeckten Extremität.",
+      "better": "higher",
+      "digits": 3
+    },
+    "gap_to_previous_teacher_deg": {
+      "zh": "当前 HybrIK 到上次老师的平均旋转角差（°），使用同样的 9 次比较。",
+      "en": "Mean rotational angular distance (°) from the current HybrIK pose to the previous teacher, over the same 9 comparisons.",
+      "de": "Mittlerer Rotationswinkelabstand (°) der aktuellen HybrIK-Pose zum vorherigen teacher über dieselben 9 Vergleiche.",
+      "better": "lower",
+      "digits": 1
+    },
+    "teacher_correction_deg": {
+      "zh": "同一步 HybrIK 到新老师的旋转角差均值；C0/C1/C3 记录 10 步，C2a/C4 46 步，C2b 50 步。",
+      "en": "Mean rotational distance from HybrIK to the new teacher at the same step: 10 recorded steps for C0/C1/C3, 46 for C2a/C4, and 50 for C2b.",
+      "de": "Mittlerer Rotationsabstand von HybrIK zum neuen teacher im selben Schritt: 10 protokollierte Schritte bei C0/C1/C3, 46 bei C2a/C4 und 50 bei C2b.",
+      "better": "none",
+      "digits": 1
+    },
+    "openpose_turn_10_100": {
+      "zh": "所选骨段在第 10 与第 100 步的 OpenPose 2D 方向夹角，范围 0–180°；描述后期转动，不等价于准确度。",
+      "en": "OpenPose 2D angle between selected bone directions at steps 10 and 100, in [0,180°]. It describes late motion, not accuracy.",
+      "de": "OpenPose-2D-Winkel zwischen ausgewählten Knochensegmenten bei Schritt 10 und 100, in [0,180°]. Beschreibt späte Bewegung, nicht Genauigkeit.",
+      "better": "none",
+      "digits": 1
+    },
+    "direct_drop_pct_median": {
+      "zh": "轨迹内 Direct 更新降幅 100×(1−loss_after/loss_before) 的中位数，再跨轨迹取均值；固定老师的四元数跟踪损失。",
+      "en": "Within-trajectory median of 100×(1−loss_after/loss_before) over Direct updates, then averaged across trajectories; quaternion tracking loss against a fixed teacher.",
+      "de": "Median von 100×(1−loss_after/loss_before) über Direct-Updates je Trajektorie, anschließend Mittelwert über Trajektorien; Quaternionen-Trackingverlust bei festem teacher.",
+      "better": "higher",
+      "digits": 1
+    },
+    "final_mask_error_diag": {
+      "zh": "最终遮挡区匹配关节到原图 OpenPose 参考的平均距离 / 图像对角线；0.03 即 3%。网球无参考。",
+      "en": "Mean distance of matched occluded joints in the final image to the original-image OpenPose reference, divided by image diagonal; 0.03 means 3%. No tennis reference is available.",
+      "de": "Mittlerer Abstand zugeordneter verdeckter Gelenke im Endbild zur OpenPose-Referenz des Originalbilds, geteilt durch die Bilddiagonale; 0.03 entspricht 3%. Für Tennis fehlt die Referenz.",
+      "better": "lower",
+      "digits": 4
+    },
+    "wall_minutes": {
+      "zh": "成功轨迹生成分钟数；不含失败重试、排队和评估。",
+      "en": "Generation time in minutes for the successful trajectory; excludes failed retries, queueing and evaluation.",
+      "de": "Generierungsdauer der erfolgreichen Trajektorie in Minuten; ohne fehlgeschlagene Wiederholungen, Wartezeit und Bewertung.",
+      "better": "lower",
+      "digits": 1
+    }
+  },
+  "groups": [
+    {
+      "id": "C0_visible_spatial",
+      "short": "C0",
+      "stage": "stage1",
+      "desc": {
+        "zh": "仅可见 Spatial；老师只记录 · 5, 10, …, 50 · Direct —",
+        "en": "Visible Spatial only; teacher logged only · 5, 10, …, 50 · Direct —",
+        "de": "Nur sichtbares Spatial; teacher wird nur protokolliert · 5, 10, …, 50 · Direct —"
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.08333333333333333,
+        "gap_to_previous_teacher_deg": 14.684345987108019,
+        "teacher_correction_deg": 7.97169885635376,
+        "openpose_turn_10_100": 95.67771841493038,
+        "direct_drop_pct_median": null,
+        "final_mask_error_diag": 0.029553632198555144,
+        "wall_minutes": 4.641677739106429
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "openpose_turn_10_100": 6,
+        "direct_drop_pct_median": 0,
+        "final_mask_error_diag": 6,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "C1_direct_every5",
+      "short": "C1",
+      "stage": "stage1",
+      "desc": {
+        "zh": "可见 Spatial + Direct NRDF · 5, 10, …, 50 · Direct 1",
+        "en": "Visible Spatial + Direct NRDF · 5, 10, …, 50 · Direct 1",
+        "de": "Sichtbares Spatial + Direct NRDF · 5, 10, …, 50 · Direct 1"
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.20833333333333334,
+        "gap_to_previous_teacher_deg": 12.489732017119724,
+        "teacher_correction_deg": 7.814809954166412,
+        "openpose_turn_10_100": 88.62452969186322,
+        "direct_drop_pct_median": 3.388735290215087,
+        "final_mask_error_diag": 0.02845430357770123,
+        "wall_minutes": 5.85666245923591
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "openpose_turn_10_100": 5,
+        "direct_drop_pct_median": 8,
+        "final_mask_error_diag": 6,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "C2a_direct_each_5to50",
+      "short": "C2a",
+      "stage": "stage1",
+      "desc": {
+        "zh": "可见 Spatial + Direct NRDF · 5–50 每一步 · Direct 1",
+        "en": "Visible Spatial + Direct NRDF · Every step, 5–50 · Direct 1",
+        "de": "Sichtbares Spatial + Direct NRDF · Jeder Schritt, 5–50 · Direct 1"
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.2638888888888889,
+        "gap_to_previous_teacher_deg": 13.234121945169237,
+        "teacher_correction_deg": 6.7714660741064865,
+        "openpose_turn_10_100": 103.29501073511211,
+        "direct_drop_pct_median": 3.0187288085829174,
+        "final_mask_error_diag": 0.048552713318523066,
+        "wall_minutes": 14.648758143594993
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "openpose_turn_10_100": 6,
+        "direct_drop_pct_median": 8,
+        "final_mask_error_diag": 6,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "C2b_direct_each_1to50",
+      "short": "C2b",
+      "stage": "stage2",
+      "desc": {
+        "zh": "可见 Spatial + Direct NRDF · 1–50 每一步 · Direct 1",
+        "en": "Visible Spatial + Direct NRDF · Every step, 1–50 · Direct 1",
+        "de": "Sichtbares Spatial + Direct NRDF · Jeder Schritt, 1–50 · Direct 1"
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.08333333333333333,
+        "gap_to_previous_teacher_deg": 15.833969324827194,
+        "teacher_correction_deg": 7.278545716404915,
+        "openpose_turn_10_100": 46.84289579497424,
+        "direct_drop_pct_median": 3.3314256375595788,
+        "final_mask_error_diag": 0.0412164530234457,
+        "wall_minutes": 13.771138310315049
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "openpose_turn_10_100": 5,
+        "direct_drop_pct_median": 8,
+        "final_mask_error_diag": 6,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "C3_direct_every5_inner4",
+      "short": "C3",
+      "stage": "stage2",
+      "desc": {
+        "zh": "可见 Spatial + Direct NRDF · 5, 10, …, 50 · Direct 4",
+        "en": "Visible Spatial + Direct NRDF · 5, 10, …, 50 · Direct 4",
+        "de": "Sichtbares Spatial + Direct NRDF · 5, 10, …, 50 · Direct 4"
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.1527777777777778,
+        "gap_to_previous_teacher_deg": 12.700636989540524,
+        "teacher_correction_deg": 7.67645092010498,
+        "openpose_turn_10_100": 93.54011329589441,
+        "direct_drop_pct_median": 10.306757096457146,
+        "final_mask_error_diag": 0.02977281951341834,
+        "wall_minutes": 9.468318069541903
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "openpose_turn_10_100": 5,
+        "direct_drop_pct_median": 8,
+        "final_mask_error_diag": 6,
+        "wall_minutes": 8
+      }
+    },
+    {
+      "id": "C4_nrdf2d_each_5to50",
+      "short": "C4",
+      "stage": "stage2",
+      "desc": {
+        "zh": "NRDF 老师投影到 2D，全身 Spatial 跟踪 · 5–50 每一步 · Direct —",
+        "en": "NRDF teacher projected to 2D; full-body Spatial tracking · Every step, 5–50 · Direct —",
+        "de": "NRDF-teacher nach 2D projiziert; Ganzkörper-Spatial-Tracking · Jeder Schritt, 5–50 · Direct —"
+      },
+      "n": 8,
+      "metrics": {
+        "closer_fraction": 0.1388888888888889,
+        "gap_to_previous_teacher_deg": 17.38723736339145,
+        "teacher_correction_deg": 7.724118178953294,
+        "openpose_turn_10_100": 77.00617671165011,
+        "direct_drop_pct_median": null,
+        "final_mask_error_diag": 0.04000619960545588,
+        "wall_minutes": 6.440546454968474
+      },
+      "metric_n": {
+        "closer_fraction": 8,
+        "gap_to_previous_teacher_deg": 8,
+        "teacher_correction_deg": 8,
+        "openpose_turn_10_100": 5,
+        "direct_drop_pct_median": 0,
+        "final_mask_error_diag": 6,
+        "wall_minutes": 8
+      }
+    }
+  ]
+}

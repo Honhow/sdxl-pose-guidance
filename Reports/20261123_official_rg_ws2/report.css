@@ -1,0 +1,22 @@
+.panel .gif-strip { grid-template-columns: repeat(8, minmax(260px, 1fr)); }
+.panel .final-overview { min-width: 1060px; }
+.metrics th[scope="row"] { min-width: 13rem; }
+.metrics td { text-align: right; }
+.metrics td .subset { display: block; }
+.metrics td small { display: inline; }
+.update-values .metrics td small { display: block; }
+.update-values .metrics th[scope="row"] { min-width: 4rem; }
+.report-lead { font-size: 1.1rem; }
+
+.update-scroll { overflow-x: auto; }
+.update-chart { display: block; width: 100%; min-width: 560px; max-width: 950px; }
+.update-chart text { fill: #405965; font: 13px 'Segoe UI', 'Microsoft YaHei', sans-serif; }
+.update-chart .grid-line { stroke: #dce6e6; stroke-width: 1; }
+.update-chart .baseline { stroke-dasharray: 5 4; }
+.update-chart .update-line { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.update-chart .update-point { stroke-width: 1.4; }
+.update-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0; }
+.update-key span { font-weight: 600; }
+.update-values { margin-top: 12px; }
+.update-values summary { cursor: pointer; }
+.update-values table { margin-top: 8px; }

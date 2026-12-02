@@ -1,0 +1,324 @@
+{
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原始 SDXL 补图，复用。",
+        "en": "Native SDXL inpainting, reused.",
+        "de": "Unverändertes SDXL-Inpainting aus dem früheren Batch."
+      },
+      "source_batch": "ws1_frozen_rerun_20261118_152243",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.0545823139066564,
+        "hybrik_to_fixed_target_deg": 46.979224129501056,
+        "openpose_to_fixed_target_deg": 51.051321184510186,
+        "step100_masked_quat_deg": 52.40201053038936,
+        "step100_bone_3d_deg": 46.36359482646892,
+        "step100_bone_2d_deg": 48.77388151486715,
+        "pose_drop_pct_median": null,
+        "depth_drop_pct_median": null,
+        "depth_pose_gradient_cosine": null,
+        "depth_alignment_rmse_median": null,
+        "wall_minutes": 5.162345408044429
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 5,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 0,
+        "depth_drop_pct_median": 0,
+        "depth_pose_gradient_cosine": 0,
+        "depth_alignment_rmse_median": 0,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "hybrik_to_fixed_target_deg": {
+          "mean": 50.318970326489634,
+          "n": 4
+        },
+        "openpose_to_fixed_target_deg": {
+          "mean": 56.18048369708377,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 56.140052185388924,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 52.10348710969687,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 51.46440780162811,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "T4a_fixed_every5",
+      "short": "T4a",
+      "desc": {
+        "zh": "全图姿态 Spatial，使用第 0 步准备的固定目标，复用。",
+        "en": "Whole-image pose Spatial with a fixed target prepared at step 0, reused.",
+        "de": "Pose-Spatial auf dem gesamten Bild mit festem Ziel aus Schritt 0, aus dem früheren Batch."
+      },
+      "source_batch": "robust_hybrik_20261120_024726_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.026528368831366868,
+        "hybrik_to_fixed_target_deg": 28.207630315534445,
+        "openpose_to_fixed_target_deg": 39.537489448343834,
+        "step100_masked_quat_deg": 51.936780597102484,
+        "step100_bone_3d_deg": 40.6388020911784,
+        "step100_bone_2d_deg": 45.435400578710755,
+        "pose_drop_pct_median": 0.6765581957266592,
+        "depth_drop_pct_median": null,
+        "depth_pose_gradient_cosine": null,
+        "depth_alignment_rmse_median": null,
+        "wall_minutes": 4.807727010483333
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 5,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 6,
+        "depth_drop_pct_median": 0,
+        "depth_pose_gradient_cosine": 0,
+        "depth_alignment_rmse_median": 0,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "hybrik_to_fixed_target_deg": {
+          "mean": 10.05691406543928,
+          "n": 4
+        },
+        "openpose_to_fixed_target_deg": {
+          "mean": 17.24990151559832,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 36.09950501713662,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 22.262303128368256,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 10.055731991926828,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "Z0_depth_only",
+      "short": "Z0",
+      "desc": {
+        "zh": "只用深度项，权重 1，复用第一轮。",
+        "en": "Depth only, weight 1, reused from round 1.",
+        "de": "Nur der Tiefenterm mit Gewicht 1, übernommen aus Runde 1."
+      },
+      "source_batch": "depth_readout_20261122_175658_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.01995533833714531,
+        "hybrik_to_fixed_target_deg": 24.40989643262199,
+        "openpose_to_fixed_target_deg": 24.50253971430918,
+        "step100_masked_quat_deg": 38.368027913049524,
+        "step100_bone_3d_deg": 28.916108229743866,
+        "step100_bone_2d_deg": 32.67474285761515,
+        "pose_drop_pct_median": null,
+        "depth_drop_pct_median": 18.103381007158124,
+        "depth_pose_gradient_cosine": null,
+        "depth_alignment_rmse_median": 0.27753698943392585,
+        "wall_minutes": 4.947598701333562
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 0,
+        "depth_drop_pct_median": 6,
+        "depth_pose_gradient_cosine": 0,
+        "depth_alignment_rmse_median": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "hybrik_to_fixed_target_deg": {
+          "mean": 17.11145284587314,
+          "n": 4
+        },
+        "openpose_to_fixed_target_deg": {
+          "mean": 22.29621411981453,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 27.40091619948886,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 19.370942585520087,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 17.850481112798057,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "Z1n_pose_depth_norm",
+      "short": "Z1n",
+      "desc": {
+        "zh": "姿态和深度梯度分别归一化，按 1 : 1 合并。",
+        "en": "Normalize the pose and depth gradients separately and combine them at 1 : 1.",
+        "de": "Pose- und Tiefengradienten getrennt normieren und im Verhältnis 1 : 1 kombinieren."
+      },
+      "source_batch": "depth_readout_20261122_220054_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.022958805556415728,
+        "hybrik_to_fixed_target_deg": 17.542826438320258,
+        "openpose_to_fixed_target_deg": 24.935380966590518,
+        "step100_masked_quat_deg": 40.93526301624767,
+        "step100_bone_3d_deg": 26.430018134480036,
+        "step100_bone_2d_deg": 18.83291684029003,
+        "pose_drop_pct_median": 0.6316469368240273,
+        "depth_drop_pct_median": 12.047630831157896,
+        "depth_pose_gradient_cosine": 0.09962520927842661,
+        "depth_alignment_rmse_median": 0.27863916762548524,
+        "wall_minutes": 5.076879784102817
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 6,
+        "depth_drop_pct_median": 6,
+        "depth_pose_gradient_cosine": 60,
+        "depth_alignment_rmse_median": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "hybrik_to_fixed_target_deg": {
+          "mean": 8.535881284386388,
+          "n": 4
+        },
+        "openpose_to_fixed_target_deg": {
+          "mean": 15.617999157346912,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 32.64862339098434,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 20.214197425238027,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 8.706824438335994,
+          "n": 4
+        }
+      }
+    },
+    {
+      "id": "Z4n_pose_depth_norm_x4",
+      "short": "Z4n",
+      "desc": {
+        "zh": "姿态和深度梯度分别归一化，按 1 : 4 合并。",
+        "en": "Normalize the pose and depth gradients separately and combine them at 1 : 4.",
+        "de": "Pose- und Tiefengradienten getrennt normieren und im Verhältnis 1 : 4 kombinieren."
+      },
+      "source_batch": "depth_readout_20261122_220054_ws1",
+      "n": 6,
+      "metrics": {
+        "final_mask_error_diag": 0.020640608966089328,
+        "hybrik_to_fixed_target_deg": 22.485794243265673,
+        "openpose_to_fixed_target_deg": 19.480140356882533,
+        "step100_masked_quat_deg": 37.81025503092966,
+        "step100_bone_3d_deg": 26.719792071370374,
+        "step100_bone_2d_deg": 28.802345818529528,
+        "pose_drop_pct_median": 0.5406756616282663,
+        "depth_drop_pct_median": 15.92788491948827,
+        "depth_pose_gradient_cosine": 0.2929615272591757,
+        "depth_alignment_rmse_median": 0.27790458619187053,
+        "wall_minutes": 4.97770388429425
+      },
+      "metric_n": {
+        "final_mask_error_diag": 4,
+        "hybrik_to_fixed_target_deg": 6,
+        "openpose_to_fixed_target_deg": 6,
+        "step100_masked_quat_deg": 6,
+        "step100_bone_3d_deg": 6,
+        "step100_bone_2d_deg": 6,
+        "pose_drop_pct_median": 6,
+        "depth_drop_pct_median": 6,
+        "depth_pose_gradient_cosine": 60,
+        "depth_alignment_rmse_median": 6,
+        "wall_minutes": 6
+      },
+      "withoutTennis": {
+        "hybrik_to_fixed_target_deg": {
+          "mean": 15.564590804380037,
+          "n": 4
+        },
+        "openpose_to_fixed_target_deg": {
+          "mean": 20.58726390485004,
+          "n": 4
+        },
+        "step100_masked_quat_deg": {
+          "mean": 29.150035166370316,
+          "n": 4
+        },
+        "step100_bone_3d_deg": {
+          "mean": 19.586415469506505,
+          "n": 4
+        },
+        "step100_bone_2d_deg": {
+          "mean": 16.034222622712452,
+          "n": 4
+        }
+      }
+    }
+  ],
+  "medians": {
+    "depth_before": 1.127716839313507,
+    "pose_before": 0.009742853231728077,
+    "depth_alignment_rmse": 0.265422570465005
+  },
+  "findings": {
+    "checked": {
+      "depth": "1.13",
+      "pose": "0.0097",
+      "rmse": "0.265"
+    },
+    "numbers": {
+      "b0": "0.0546",
+      "final": "0.0265 / 0.0200 / 0.0230 / 0.0206",
+      "quat": "36.1° / 27.4° / 32.7° / 29.2°",
+      "quatExact": "32.6486",
+      "bone3d": "22.3° / 19.4° / 20.2° / 19.6°",
+      "bone2d": "10.1° / 17.9° / 8.7° / 16.0°",
+      "pose": "0.5% / 0.5%",
+      "depth": "7.5% / 10.9%",
+      "cosine": "0.10 / 0.29",
+      "cosineMin": "−0.7",
+      "cosineMax": "0.9"
+    }
+  }
+}

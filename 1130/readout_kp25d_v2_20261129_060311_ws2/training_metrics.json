@@ -1,0 +1,235 @@
+{
+  "best": {
+    "step": 20000,
+    "rectangular_all": 37.837774751045124,
+    "rectangular_hidden": 39.06935738610561,
+    "all_black_all": 49.21464721806054,
+    "all_black_hidden": 49.21464721806054,
+    "rectangular_all_fixed": 51.71092569929345,
+    "rectangular_hidden_fixed": 51.169244908533514,
+    "all_black_all_fixed": 53.071935428595694,
+    "all_black_hidden_fixed": 53.071935428595694
+  },
+  "history": [
+    {
+      "step": 1000,
+      "rectangular_all": 61.433581909826195,
+      "rectangular_hidden": 60.47533901483829,
+      "all_black_all": 64.91685843728627,
+      "all_black_hidden": 64.91685843728627,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 2000,
+      "rectangular_all": 54.958515962689276,
+      "rectangular_hidden": 54.57184463756683,
+      "all_black_all": 58.92040017327413,
+      "all_black_hidden": 58.92040017327413,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 3000,
+      "rectangular_all": 55.0946489323065,
+      "rectangular_hidden": 54.84655129091224,
+      "all_black_all": 59.78826687668104,
+      "all_black_hidden": 59.78826687668104,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 4000,
+      "rectangular_all": 50.043729967929444,
+      "rectangular_hidden": 49.89320726483782,
+      "all_black_all": 56.684549155090025,
+      "all_black_hidden": 56.684549155090025,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 5000,
+      "rectangular_all": 46.78352827308712,
+      "rectangular_hidden": 47.05293340618442,
+      "all_black_all": 54.57048583009546,
+      "all_black_hidden": 54.57048583009546,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 6000,
+      "rectangular_all": 46.7048063291119,
+      "rectangular_hidden": 47.26379325902351,
+      "all_black_all": 54.705197731160226,
+      "all_black_hidden": 54.705197731160226,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 7000,
+      "rectangular_all": 44.64791602679611,
+      "rectangular_hidden": 45.06167811345485,
+      "all_black_all": 54.43533921375743,
+      "all_black_hidden": 54.43533921375743,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 8000,
+      "rectangular_all": 43.466181270534996,
+      "rectangular_hidden": 44.18388235096466,
+      "all_black_all": 53.566487688878624,
+      "all_black_hidden": 53.566487688878624,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 9000,
+      "rectangular_all": 42.899071862683215,
+      "rectangular_hidden": 43.91762701957179,
+      "all_black_all": 52.39664898578742,
+      "all_black_hidden": 52.39664898578742,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 10000,
+      "rectangular_all": 43.080273754741484,
+      "rectangular_hidden": 43.95762498802114,
+      "all_black_all": 51.919975896799784,
+      "all_black_hidden": 51.919975896799784,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 11000,
+      "rectangular_all": 41.857779688811064,
+      "rectangular_hidden": 42.81915523296704,
+      "all_black_all": 51.889431736519334,
+      "all_black_hidden": 51.889431736519334,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 12000,
+      "rectangular_all": 41.852368246379896,
+      "rectangular_hidden": 42.91322651364286,
+      "all_black_all": 51.62843638670864,
+      "all_black_hidden": 51.62843638670864,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 13000,
+      "rectangular_all": 41.42315204355837,
+      "rectangular_hidden": 42.29010560302783,
+      "all_black_all": 53.081103234910216,
+      "all_black_hidden": 53.081103234910216,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 14000,
+      "rectangular_all": 40.459989227997816,
+      "rectangular_hidden": 41.28764092226855,
+      "all_black_all": 52.22541486846734,
+      "all_black_hidden": 52.22541486846734,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 15000,
+      "rectangular_all": 38.593017837481185,
+      "rectangular_hidden": 39.68548849494927,
+      "all_black_all": 49.77464570183967,
+      "all_black_hidden": 49.77464570183967,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 16000,
+      "rectangular_all": 38.36119680995497,
+      "rectangular_hidden": 39.47281181109248,
+      "all_black_all": 49.68421163618194,
+      "all_black_hidden": 49.68421163618194,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 17000,
+      "rectangular_all": 38.09458905109735,
+      "rectangular_hidden": 39.24623257400065,
+      "all_black_all": 49.50248456953263,
+      "all_black_hidden": 49.50248456953263,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 18000,
+      "rectangular_all": 38.333245685350455,
+      "rectangular_hidden": 39.51702775534145,
+      "all_black_all": 49.47993142941195,
+      "all_black_hidden": 49.47993142941195,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 19000,
+      "rectangular_all": 37.93523134000637,
+      "rectangular_hidden": 39.143110716915345,
+      "all_black_all": 49.3096470870904,
+      "all_black_hidden": 49.3096470870904,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    },
+    {
+      "step": 20000,
+      "rectangular_all": 37.837774751045124,
+      "rectangular_hidden": 39.06935738610561,
+      "all_black_all": 49.21464721806054,
+      "all_black_hidden": 49.21464721806054,
+      "rectangular_all_fixed": 51.71092569929345,
+      "rectangular_hidden_fixed": 51.169244908533514,
+      "all_black_all_fixed": 53.071935428595694,
+      "all_black_hidden_fixed": 53.071935428595694
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+.wrap { width: min(100% - 2rem, 1100px); margin-inline: auto; }
+.hero { background: #182532; color: #fff; padding: 1.2rem 0 1.6rem; }
+.hero .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.hero a { color: #b6e8df; }
+.hero h1 { margin: 1rem 0 .3rem; }
+.hero p { color: #dce8f1; margin: 0; }
+.language { display: flex; gap: .35rem; }
+.language button { background: transparent; color: white; border: 1px solid #8294a4; padding: .3rem .6rem; }
+.language button[aria-pressed="true"] { background: #b6e8df; color: #102c2a; border-color: #b6e8df; }
+main.wrap { padding-block: .5rem 2rem; }
+.benchmark-section { margin-top: 1rem; padding: clamp(.9rem, 3vw, 1.5rem); background: white; border: 1px solid #dce3e8; border-radius: .6rem; }
+.benchmark-section h2 { margin-top: 0; }
+.benchmark-section h3 { margin-bottom: .45rem; }
+.benchmark-section > :last-child { margin-bottom: 0; }
+.benchmark-section li + li { margin-top: .55rem; }
+.benchmark-section figure { margin: 1rem 0; }
+.benchmark-section figure img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+.benchmark-section figcaption { margin-top: .45rem; color: #465560; }
+.benchmark-section .chart { max-width: 850px; }
+.table-scroll { overflow-x: auto; margin-block: .5rem 1rem; }
+.table-scroll table { width: 100%; min-width: 38rem; font-variant-numeric: tabular-nums; }
+.table-scroll th { text-align: left; white-space: normal; }
+.table-scroll th, .table-scroll td { padding: .5rem .6rem; }
+.table-scroll thead { background: #eef5f5; }
+.table-scroll tbody tr:nth-child(even) { background: #f7fafb; }
+.table-scroll .numeric { text-align: right; white-space: nowrap; }
+.note { color: #465560; }
+.benchmark-section a:focus-visible, .hero :focus-visible { outline: 2px solid #137d70; outline-offset: 3px; }
