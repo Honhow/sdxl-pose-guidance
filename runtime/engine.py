@@ -146,6 +146,7 @@ class Controller:
         if rotation_reference is not None:
             with np.load(rotation_reference,allow_pickle=False) as archive:
                 uv=archive['uv0']
+        if getattr(self,'parallel_direct_target',None) is not None:rotation_indices=None
         rotations=(frozen_rotation_joints(uv,mask,fallback=False)
             if rotation_indices is None else rotation_indices)
         for value in geometry.values():value.setflags(write=False)
@@ -435,10 +436,12 @@ class Controller:
                         displacement_cosine=float(torch.dot(a,b)/norm_product) if bool(norm_product>0) else None))
         return moved,target,info,arrays
 
-    def direct_gradient(self,origin,t,sigma,target_path,check=False,keep=False):
-        with torch.enable_grad(),torch.autograd.graph.save_on_cpu(pin_memory=True):
+    def direct_gradient(self,origin,t,sigma,target_path,check=False,keep=False,*,select_target=None):
+        with torch.enable_grad(),torch.autograd.graph.save_on_cpu(pin_memory=True if select_target is None else origin.is_cuda):
             value=origin.detach().clone().requires_grad_(True);_,_,rgb=self.evaluate(value,t,sigma,True)
-            arrays,gradient_info,_=self.client.call('track',rgb,target=str(target_path),backward=True,adapter=True,fd=check,keep=keep,**self.direct_tracking_options())
+            if select_target is None:options=self.direct_tracking_options()
+            else:target_path,options=select_target(rgb.detach())
+            arrays,gradient_info,_=self.client.call('track',rgb,target=str(target_path),backward=True,adapter=True,fd=check,keep=keep,**options)
             if check:write_json(self.folder/'rgb_finite_difference_checks.json',gradient_info)
             if check and not gradient_info.get('rgb_fd_passed',False):raise RuntimeError('Actual HybrIK RGB finite-difference gate failed: '+str(gradient_info.get('rgb_finite_differences')))
             rgb_gradient=torch.from_numpy(arrays['rgb_gradient']).to(rgb)[None]
@@ -521,6 +524,7 @@ class Controller:
         moving=getattr(self,'moving_spatial_target_hashes',None)
         window=getattr(self,'moving_spatial_window',None)
         depth_direct=getattr(self,'depth_direct_mode',None)
+        parallel=getattr(self,'parallel_direct_target',None)
         active = int(round(float(t))) in self.guidance_timesteps
         if ((robust and moving is None and not getattr(self,'fixed_raster_only',False)) or
                 (occluded and self.method in ('direct_nrdf','nrdf_only'))):
@@ -545,7 +549,7 @@ class Controller:
                 options['rotation_window']=preview_request(i+1,self.hybrik_steps,window['smpl_joint_indices'])
             with self.observation():
                 _,step_arrays,step_teacher,step_path=self.target_for(
-                    origin,t,sigma,not occluded if window is None else active,**options)
+                    origin,t,sigma,(not occluded and parallel is None) if window is None else active,**options)
             self.hybrik_steps.append(dict(index=i,**{key:step_arrays[key] for key in (
                 'q24','q0','qtarget','uv0','uvtarget','root','focal','principal','beta','hybrik_maxvals',
                 'joints3d_hybrik','joints3d_teacher')}))
@@ -565,7 +569,11 @@ class Controller:
             if preview is not None:self.hybrik_steps[-1]['openpose0']=preview
         skip_direct=robust and info['hybrik_consistency']['direct_skipped']
         frozen_spatial=active and getattr(self,'frozen_teacher_mode',None)=='spatial' and i+1>=20
-        if active and hasattr(self,'hidden_teacher'):
+        if active and parallel is not None:
+            from parallel_guidance import advance
+            moved,info['parallel_guidance'],arrays=advance(self,origin,t,sigma,i+1,parallel,step_arrays)
+            target=self.target
+        elif active and hasattr(self,'hidden_teacher'):
             moved,target,info,arrays=self.hidden_teacher_step(origin,t,sigma,i+1)
         elif frozen_spatial:
             target,info['frozen_spatial']=self.frozen_spatial_target(origin,t,sigma,step_arrays,i+1)
@@ -636,7 +644,7 @@ class Controller:
         # Count uses by guidance separately from log-only probes and teacher inference.
         nrdf_guidance_used = arrays is not None and (moving is not None or self.method in (
             'projection_nrdf','direct_nrdf','nrdf_only','readout_nrdf_3d'))
-        if arrays is None and (int(i)+1) in getattr(self,'probe_steps',()):
+        if parallel is None and arrays is None and (int(i)+1) in getattr(self,'probe_steps',()):
             # Log-only probe: same HybrIK/NRDF target construction on the pre-update state; the latent is not changed.
             if step_arrays is not None:arrays,probe_teacher=step_arrays,step_teacher
             else:_,arrays,probe_teacher,_=self.target_for(origin,t,sigma,True)
@@ -645,7 +653,7 @@ class Controller:
         if occluded and arrays is not None:
             fixed=self.input_teacher[0]
             arrays=dict(step_arrays,qtarget=fixed['qtarget'],uvtarget=fixed['uvtarget'])
-        if robust and self.method=='direct_nrdf' and arrays is not None:
+        if robust and self.method=='direct_nrdf' and arrays is not None and parallel is None:
             fixed=self.input_teacher[0]
             arrays=dict(step_arrays,qtarget=fixed['qtarget'],uvtarget=fixed['uvtarget'])
         if i+1 in getattr(self,'keypoint_steps',()):
@@ -705,7 +713,11 @@ class Controller:
         if 'readout_3d' in info:
             row.update({f'readout_3d_{key}':value for key,value in info['readout_3d'].items() if key!='trials'})
         support=getattr(self,'spatial_support',None)
-        if active and (support is not None or getattr(self,'t4_study',False)):
+        if 'parallel_guidance' in info:
+            diagnostics=info['parallel_guidance']
+            row.update({key:value for key,value in diagnostics.items() if key not in ('teacher','rotation_indices')})
+            row['teacher_steps']=diagnostics.get('teacher',{}).get('accepted_teacher_steps',0)
+        elif active and (support is not None or getattr(self,'t4_study',False)):
             row.update({key:info[key] for key in ('spatial_before','spatial_after','gradient_mask_rms','spatial_actual_update_rms','spatial_step_size')})
         if 'recurrence_passes' in info:
             row.update(spatial_passes=len(info['recurrence_passes']),
@@ -779,10 +791,14 @@ class Controller:
             keys=[k for k in self.targets[0] if k!='index']
             np.savez_compressed(self.folder/'hybrik_targets.npz',indices=np.array([r['index'] for r in self.targets]),
                 **{k:np.stack([r[k] for r in self.targets]) for k in keys})
+        parallel=getattr(self,'parallel_direct_target',None)
+        parallel_counts={} if parallel is None else dict(joint_updates=sum('direct_target' in row for row in self.rows))
+        teacher_calls=(0 if input_hashes else len(self.nrdf_guidance_steps)) if parallel is None else sum(
+            row.get('direct_target') in ('current_preview','hidden_r2') for row in self.rows)
         write_json(self.folder/'complete.json',dict(steps=len(self.rows),spatial_updates=sum(r['spatial_updates'] for r in self.rows),
             direct_updates=sum(r['direct_updates'] for r in self.rows),hybrik_target_calls=len(self.targets),
-            nrdf_teacher_calls=0 if input_hashes else len(self.nrdf_guidance_steps),nrdf_guidance_steps=self.nrdf_guidance_steps,
+            nrdf_teacher_calls=teacher_calls,nrdf_guidance_steps=self.nrdf_guidance_steps,
             log_only_target_records=self.log_only_target_records,
             readout_3d_updates=sum(r['readout_3d_updates'] for r in self.rows),
             accepted_quaternion_teacher_steps=sum(r['teacher_steps'] for r in self.rows),
-            student_loaded=self.method=='readout_nrdf_3d',actual_torch_execution=True))
+            student_loaded=self.method=='readout_nrdf_3d',actual_torch_execution=True,**parallel_counts))

@@ -571,7 +571,7 @@ def arguments():
     return parser.parse_args()
 
 
-def main():
+def main(*, configure_controller=None, allow_hidden_subset=False):
     global ROOT
     args = arguments()
     study_reference = args.guidance_window_study_from
@@ -667,7 +667,8 @@ def main():
         if len(set(selected))!=len(selected) or any(label not in ROBUST_HYBRIK_GROUPS for label in selected):
             raise SystemExit('Invalid --robust-hybrik-groups')
         hidden_nrdf=bool(set(selected) & HIDDEN_NRDF_GROUPS.keys())
-        if hidden_nrdf and set(selected)!=HIDDEN_NRDF_GROUPS.keys():
+        if hidden_nrdf and (not set(selected)<=HIDDEN_NRDF_GROUPS.keys() or
+                (not allow_hidden_subset and set(selected)!=HIDDEN_NRDF_GROUPS.keys())):
             raise SystemExit('Hidden NRDF requires P0/P1/P2/S0/S1/S2 in a separate study')
         methods=[(label,ROBUST_HYBRIK_GROUPS[label]['method'],ROBUST_HYBRIK_GROUPS[label]['schedule']) for label in selected]
         guidance_steps={label:ROBUST_HYBRIK_GROUPS[label]['guided_steps'] for label in selected}
@@ -1277,6 +1278,7 @@ def main():
                         continue
                 dest=ROOT/'runs'/tag;dest.mkdir(parents=True,exist_ok=True)
                 observer=ROOT/'observations'/tag;ctrl=Controller(pipe,head,hooks,spec,common,available,pixelmask,target,client,method,observer)
+                if configure_controller is not None:configure_controller(ctrl)
                 if args.fixed_shape_study:
                     ctrl.use_fixed_shape=label=='visible_direct_fixed_shape'
                 ctrl.spatial_support=spatial_support

@@ -114,6 +114,7 @@ def install(controller_class):
         assert int(round(float(t)))==1001-10*sampling_step
         schedule=self.spatial_schedule
         step=.02 if official else step_size_at(schedule,sampling_step)
+        if hasattr(self,'spatial_step_scale'):step*=self.spatial_step_scale
         assert 0<=step<=1.
         details={}
         with torch.enable_grad(),torch.autograd.graph.save_on_cpu(pin_memory=True):
