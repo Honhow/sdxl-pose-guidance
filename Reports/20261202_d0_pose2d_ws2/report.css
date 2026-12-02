@@ -1,0 +1,33 @@
+.hero h1{max-width:1220px}
+.top,.language{display:flex;align-items:center;gap:8px}
+.top{justify-content:space-between}
+.top a{color:#d9f0e9}
+.language button{padding:4px 11px;background:#1f414c;color:#e8f4f3;border-color:#56747e}
+.language button[aria-pressed="true"]{background:#d8f0e8;color:#143c3a;border-color:#d8f0e8}
+.formula{background:#edf6f2;border:1px solid #d4e5e0;border-radius:9px;padding:17px 20px;margin:17px 0}
+.formula p:last-child{margin-bottom:0}
+.equations{display:flex;flex-wrap:wrap;gap:4px 25px;margin:12px 0;color:#155749}
+.equations code{font-size:clamp(.85rem,2vw,1.08rem);white-space:nowrap}
+.boards{display:grid;gap:14px}
+.board{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#f7faf9}
+.board img{min-width:1020px}
+.board.reference img{min-width:0}
+.board.schedule img{min-width:580px}
+.board a{display:block;cursor:zoom-in}
+.board a:focus-visible{outline-offset:-4px}
+.boards figcaption{font-weight:650;margin-bottom:6px}
+.reference-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:12px 0}
+.gif-grid{margin-bottom:22px}
+.gif-grid img{background:#edf3f3;border:1px solid var(--line);border-radius:8px}
+.gif-grid figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:5px 12px;flex-wrap:wrap}
+.gif-grid a{font-size:.82rem}
+.table-scroll.prose th,.table-scroll.prose td{text-align:left;white-space:normal}
+.visual td{width:45%;min-width:250px;vertical-align:top}
+.group-sources td:last-child{overflow-wrap:anywhere;min-width:195px}
+.group-sources td:nth-child(6){min-width:140px}
+.metrics th[scope="col"]{min-width:112px;white-space:normal}
+.metric-name{font-family:inherit;font-size:.73rem;font-weight:400}
+.findings{padding-left:1.55rem;margin:0}
+.findings li+li{margin-top:11px}
+.evidence a{white-space:nowrap}
+@media(max-width:700px){.reference-pair{grid-template-columns:1fr}.formula{padding:12px}.boards{gap:9px}}

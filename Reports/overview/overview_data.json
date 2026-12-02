@@ -14425,6 +14425,2101 @@
       "directionExclusions": [
         "ann_430225/lower_right_region"
       ]
+    },
+    {
+      "id": "d0-pose2d",
+      "date": "2026-12-02",
+      "reports": [
+        "20261202_d0_pose2d_ws2"
+      ],
+      "title": {
+        "zh": "自训 2D 头用于 D0 · SMPLify-X 式并联退火与总推动量 1.0",
+        "en": "In-house 2D heads in D0 · SMPLify-X-style parallel annealing and a step-size sum of 1.0",
+        "de": "Selbst trainierte 2D-Köpfe in D0 · Paralleles Annealing nach SMPLify-X und eine Schrittweitensumme von 1,0"
+      },
+      "short": {
+        "zh": "自训 2D 头用在 D0",
+        "en": "In-house 2D heads in D0",
+        "de": "Selbst trainierte 2D-Köpfe in D0"
+      },
+      "scope": {
+        "zh": "ws2 · FP32 · 网球 430225、棒球 477320 × seed 100/101 · D0 新跑 12 条，add1 新跑 88 条",
+        "en": "ws2 · FP32 · Tennis 430225 and baseball 477320 × seeds 100/101 · 12 new D0 runs and 88 new add1 runs",
+        "de": "ws2 · FP32 · Tennis 430225 und Baseball 477320 × Seeds 100/101 · 12 neue D0-Läufe und 88 neue add1-Läufe"
+      },
+      "why": {
+        "zh": "P2f 在 T4a 上与官方头表现相当，加入固定老师 Direct 后，三个头会怎样影响棒球伸臂？",
+        "en": "P2f performed comparably to the official head in T4a. How do the three heads affect baseball arm extension with fixed-teacher Direct?",
+        "de": "P2f war in T4a mit dem offiziellen Kopf vergleichbar. Wie beeinflussen die drei Köpfe die Armstreckung mit Direct und fester Zielpose?"
+      },
+      "change": {
+        "zh": "SX 前 50 步按每 5 步、每 2 步、每步引导，比较总量 0.586、1.0 与密集引导的完整 1/s。另测强 3D 权重、固定老师、T4a/D0 的 1.0，以及 Idea 2 的替换头和并联更新。",
+        "en": "Run SX every 5 steps, every 2 steps or every step through step 50 at sums of 0.586, 1.0 or full 1/s for dense guidance. Also test higher 3D weights, a fixed teacher, 1.0 in T4a/D0 and the head swap and parallel update in Idea 2.",
+        "de": "SX bis Schritt 50 alle fünf, alle zwei oder jeden Schritt testen: mit 0,586, 1,0 und bei dichter Guidance mit vollem 1/s. Außerdem höheres 3D-Gewicht, feste Zielpose, 1,0 in T4a/D0 sowie Kopftausch und parallele Aktualisierung in Idea 2 prüfen."
+      },
+      "look": {
+        "zh": "B0 保留原有棕色左手套。部分引导图在生成区多出深色手套。SXt1 和 SXe1full 的棒球 seed 101 都出现红橙色棒状物，网球的密集 1/s 组也出现大块伪影。",
+        "en": "B0 retains the original brown left glove. Some guided runs add a dark glove in the generated area. SXt1 and SXe1full both show an orange-red rod in baseball seed 101. Dense full-1/s guidance also produces large artifacts in tennis.",
+        "de": "B0 behält den ursprünglichen braunen linken Handschuh. Einige geführte Läufe ergänzen einen dunklen Handschuh im generierten Bereich. SXt1 und SXe1full zeigen im Baseball-Seed 101 einen orangeroten Stab. Dichte Guidance mit vollem 1/s erzeugt auch im Tennis große Artefakte."
+      },
+      "numbers": {
+        "zh": "1.0 让 T4a/D0 的三个头两个 seed 都伸臂。SX 在 0.586 下弱于 D0_P2f，在 1.0 下每 5 步的低误差样本最多。SXe1full 两条清楚伸臂，seed 101 有额外棒状物。Idea 2 换 P2f 后误差上升，1.0 只明显改善 S2 的误差。",
+        "en": "At 1.0, all heads extended both arms in T4a/D0. At 0.586, SX was weaker than D0_P2f. At 1.0, every fifth step gave the most low-error SX runs. SXe1full extended both arms clearly, with an extra rod in seed 101. In Idea 2, P2f increased error and 1.0 materially improved the error only for S2 among the original recipes.",
+        "de": "Bei 1,0 streckten in T4a/D0 alle Köpfe beide Arme. Bei 0,586 war SX schwächer als D0_P2f. Bei 1,0 ergab Guidance alle fünf Schritte die meisten SX-Läufe mit niedrigem Fehler. SXe1full streckte beide Arme klar aus, mit zusätzlichem Stab in Seed 101. In Idea 2 erhöhte P2f den Fehler. Bei 1,0 sank er unter den ursprünglichen Varianten nur für S2 deutlich."
+      },
+      "next": {
+        "zh": "每组只有两个案例 × 两个 seed，结论仅反映本次样本中的方向。",
+        "en": "Each group covers just two cases × two seeds, so the findings are directional.",
+        "de": "Jede Gruppe umfasst nur zwei Fälle × zwei Seeds. Die Ergebnisse geben daher eine Tendenz für diese Stichprobe an."
+      },
+      "batches": [
+        "d0_pose2d_20261202_041724_ws2",
+        "sx_pose2d_20261202_053142_ws2",
+        "readout_pose2d_20261129_063949_ws2",
+        "hidden_nrdf_20261126_183648_ws2"
+      ],
+      "sources": [
+        {
+          "path": "../20261202_d0_pose2d_ws2/index.html",
+          "title": {
+            "zh": "自训 2D 头用于 D0 · SMPLify-X 式并联退火与总推动量 1.0",
+            "en": "In-house 2D heads in D0 · SMPLify-X-style parallel annealing and a step-size sum of 1.0",
+            "de": "Selbst trainierte 2D-Köpfe in D0 · Paralleles Annealing nach SMPLify-X und eine Schrittweitensumme von 1,0"
+          }
+        }
+      ],
+      "evidence": [
+        "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+        "../../1202/sx_pose2d_20261202_053142_ws2/analysis/d0/trajectories.csv",
+        "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+        "../../1202/sx_pose2d_20261202_053142_ws2/analysis/idea2/trajectories.csv"
+      ],
+      "groups": [
+        {
+          "id": "T4at1_off",
+          "code": "T4at1_off",
+          "family": 4,
+          "tweaks": {
+            "zh": "官方（off） · Σ 1.0",
+            "en": "Official (off) · Σ 1.0",
+            "de": "Offiziell (off) · Σ 1,0"
+          },
+          "change": {
+            "zh": "官方（off） · Σ 1.0",
+            "en": "Official (off) · Σ 1.0",
+            "de": "Offiziell (off) · Σ 1,0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，多手套和灰色拖影 / 右臂伸出，伴橙红棒状物与暗色重影。",
+            "en": "Extended arm with an extra glove and grey smear / extended arm with an orange-red rod and dark ghosting.",
+            "de": "Arm ausgestreckt, zusätzlicher Handschuh und graue Schlieren / Arm ausgestreckt mit orangerotem Stab und dunklem Geisterbild."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.038455926354567474,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/T4at1_off",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 25.79674982093033,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 31.625688461542627,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.04099244922179798,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.010837991409848785,
+                  "angle2d": 4.732958214511438,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.035919403487336965,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.082267891697044,
+                  "angle2d": 10.338144452483874,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "T4at1_P2b",
+          "code": "T4at1_P2b",
+          "family": 4,
+          "tweaks": {
+            "zh": "P2b · Σ 1.0",
+            "en": "P2b · Σ 1.0",
+            "de": "P2b · Σ 1,0"
+          },
+          "change": {
+            "zh": "P2b · Σ 1.0",
+            "en": "P2b · Σ 1.0",
+            "de": "P2b · Σ 1,0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，未见额外手套或球棒 / 右臂伸出，手里多出红球棒。",
+            "en": "Extended arm with no obvious extra glove or bat / extended arm holding an extra red bat.",
+            "de": "Arm ausgestreckt ohne auffälligen Zusatzhandschuh oder Schläger / Arm ausgestreckt mit zusätzlichem rotem Schläger."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "head-p2b"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.04026610336974898,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/T4at1_P2b",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 48.67714914538675,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 46.42812544728383,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.03471035186272688,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.017120088768919885,
+                  "angle2d": 4.332061669004105,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.045821854876771075,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07236544030760989,
+                  "angle2d": 5.634357006266213,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "T4at1_P2f",
+          "code": "T4at1_P2f",
+          "family": 4,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0",
+            "en": "P2f · Σ 1.0",
+            "de": "P2f · Σ 1,0"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0",
+            "en": "P2f · Σ 1.0",
+            "de": "P2f · Σ 1,0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，手旁多出深色手套状物和红蓝拖影 / 右臂伸出，手里多出橙红球棒。",
+            "en": "Extended arm with a dark glove-like object by the hand and red-blue smearing / extended arm holding an extra orange-red bat.",
+            "de": "Arm ausgestreckt, dunkles handschuhartiges Objekt an der Hand und rot-blaue Schlieren / Arm ausgestreckt mit zusätzlichem orangerotem Schläger."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.037992935165074626,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/T4at1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 138.4370014070355,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 55.775367675233404,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.0363499031619344,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.015480537469712369,
+                  "angle2d": 5.146868287101218,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.03963596716821486,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.0785513280161661,
+                  "angle2d": 3.176240560694097,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "D0_off",
+          "code": "D0_off",
+          "family": 6,
+          "tweaks": {
+            "zh": "官方（off） · Σ 0.586 · 第 0 步固定老师",
+            "en": "Official (off) · Σ 0.586 · Fixed step-0 teacher",
+            "de": "Offiziell (off) · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "change": {
+            "zh": "官方（off） · Σ 0.586 · 第 0 步固定老师",
+            "en": "Official (off) · Σ 0.586 · Fixed step-0 teacher",
+            "de": "Offiziell (off) · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，多一个深色手套 / 未见完整伸臂，只有模糊斜向残影。",
+            "en": "Extended right arm with an extra dark glove / no full extension, only a blurry diagonal remnant.",
+            "de": "Rechter Arm ausgestreckt mit zusätzlichem dunklem Handschuh / keine volle Streckung, nur unscharfer diagonaler Rest."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-fixed"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "d0_pose2d_20261202_041724_ws2",
+              "error": 0.07626527505328509,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/d0/trajectories.csv",
+              "media": "d0_pose2d_20261202_041724_ws2/D0_off",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 39.66645431075083,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 31.04851508768084,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.035312591501172344,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.016517849130474424,
+                  "angle2d": 5.160470006323986,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.11721795860539783,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.0009693365789831404,
+                  "angle2d": 51.78409454557095,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "D0_P2b",
+          "code": "D0_P2b",
+          "family": 6,
+          "tweaks": {
+            "zh": "P2b · Σ 0.586 · 第 0 步固定老师",
+            "en": "P2b · Σ 0.586 · Fixed step-0 teacher",
+            "de": "P2b · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "change": {
+            "zh": "P2b · Σ 0.586 · 第 0 步固定老师",
+            "en": "P2b · Σ 0.586 · Fixed step-0 teacher",
+            "de": "P2b · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "assessment": {
+            "zh": "缺伸臂，有漂浮粉点 / 缺伸臂，围栏边缘变形，未见手持球棒。",
+            "en": "No extension, floating pink speck / no extension, distorted rail edge, no handheld bat visible.",
+            "de": "Keine Streckung, schwebender rosa Fleck / keine Streckung, verzerrte Zaunkante, kein sichtbarer Schläger in der Hand."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-fixed",
+            "head-p2b"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "d0_pose2d_20261202_041724_ws2",
+              "error": 0.12058721123671362,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/d0/trajectories.csv",
+              "media": "d0_pose2d_20261202_041724_ws2/D0_P2b",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 48.15269245123932,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 28.153172612081978,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12446697578585911,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07263653515421234,
+                  "angle2d": 114.56456048718285,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.11670744668756815,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.001479848496812819,
+                  "angle2d": 60.285283875936294,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "D0_P2f",
+          "code": "D0_P2f",
+          "family": 6,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 第 0 步固定老师",
+            "en": "P2f · Σ 0.586 · Fixed step-0 teacher",
+            "de": "P2f · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 第 0 步固定老师",
+            "en": "P2f · Σ 0.586 · Fixed step-0 teacher",
+            "de": "P2f · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，未见额外手套或球棒 / 右臂伸出，手端有短橙色物件。",
+            "en": "Extended right arm with no obvious extra glove or bat / extended right arm with a short orange object at the hand.",
+            "de": "Rechter Arm ausgestreckt ohne auffälligen Zusatzhandschuh oder Schläger / rechter Arm ausgestreckt mit kurzem orangefarbenem Objekt an der Hand."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-fixed",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "d0_pose2d_20261202_041724_ws2",
+              "error": 0.041550981417994765,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/d0/trajectories.csv",
+              "media": "d0_pose2d_20261202_041724_ws2/D0_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 137.5410150222659,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 27.81017017160873,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.04069755809372607,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.011132882537920698,
+                  "angle2d": 5.385540970687143,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.04240440474226346,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.0757828904421175,
+                  "angle2d": 5.707632432399791,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "D0t1_off",
+          "code": "D0t1_off",
+          "family": 6,
+          "tweaks": {
+            "zh": "官方（off） · Σ 1.0 · 第 0 步固定老师",
+            "en": "Official (off) · Σ 1.0 · Fixed step-0 teacher",
+            "de": "Offiziell (off) · Σ 1,0 · Feste Zielpose aus Schritt 0"
+          },
+          "change": {
+            "zh": "官方（off） · Σ 1.0 · 第 0 步固定老师",
+            "en": "Official (off) · Σ 1.0 · Fixed step-0 teacher",
+            "de": "Offiziell (off) · Σ 1,0 · Feste Zielpose aus Schritt 0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，多手套和灰色拖影 / 右臂伸出，手里多红球棒，下方有浅色斜影。",
+            "en": "Extended arm with an extra glove and grey smear / extended arm with an extra red bat and a pale diagonal shadow below it.",
+            "de": "Arm ausgestreckt mit zusätzlichem Handschuh und grauen Schlieren / Arm ausgestreckt mit zusätzlichem rotem Schläger und hellem diagonalen Schatten darunter."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-fixed"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.042006362855902396,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/d0/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/D0t1_off",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 30.4587936684045,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 2.4617910513725376,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.04032115216128411,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.011509288470362658,
+                  "angle2d": 4.852384232656965,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.043691573550520675,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07449572163386028,
+                  "angle2d": 9.903188420323996,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "D0t1_P2b",
+          "code": "D0t1_P2b",
+          "family": 6,
+          "tweaks": {
+            "zh": "P2b · Σ 1.0 · 第 0 步固定老师",
+            "en": "P2b · Σ 1.0 · Fixed step-0 teacher",
+            "de": "P2b · Σ 1,0 · Feste Zielpose aus Schritt 0"
+          },
+          "change": {
+            "zh": "P2b · Σ 1.0 · 第 0 步固定老师",
+            "en": "P2b · Σ 1.0 · Fixed step-0 teacher",
+            "de": "P2b · Σ 1,0 · Feste Zielpose aus Schritt 0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，手部有蓝色护具状变形 / 右臂伸出，手里多红球棒。",
+            "en": "Extended arm with a blue cuff-like distortion at the hand / extended arm holding an extra red bat.",
+            "de": "Arm ausgestreckt mit blauer manschettenartiger Verzerrung an der Hand / Arm ausgestreckt mit zusätzlichem rotem Schläger."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-fixed",
+            "head-p2b"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.03949853402138652,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/d0/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/D0t1_P2b",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 46.609764468790296,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 34.41012017599862,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.03659963090234821,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.015230809729298557,
+                  "angle2d": 6.901101118447495,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.042397437140424835,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07578985804395613,
+                  "angle2d": 9.255183368028908,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "D0t1_P2f",
+          "code": "D0t1_P2f",
+          "family": 6,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0 · 第 0 步固定老师",
+            "en": "P2f · Σ 1.0 · Fixed step-0 teacher",
+            "de": "P2f · Σ 1,0 · Feste Zielpose aus Schritt 0"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0 · 第 0 步固定老师",
+            "en": "P2f · Σ 1.0 · Fixed step-0 teacher",
+            "de": "P2f · Σ 1,0 · Feste Zielpose aus Schritt 0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，袖上有红蓝变形和手边暗影 / 右臂伸出，手里多橙红球棒。",
+            "en": "Extended arm with red-blue sleeve distortion and a shadow at the hand / extended arm holding an extra orange-red bat.",
+            "de": "Arm ausgestreckt mit rot-blau verzerrtem Ärmel und Schatten an der Hand / Arm ausgestreckt mit zusätzlichem orangerotem Schläger."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-fixed",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.03885634402477203,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/d0/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/D0t1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 137.23959594965754,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 53.18592527359997,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.03796502423135495,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.013865416400291819,
+                  "angle2d": 3.6752777038249937,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.03974766381818911,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07843963136619186,
+                  "angle2d": 3.151448364488451,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SX_P2f",
+          "code": "SX",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "右臂缺失，有悬空深色手套和圆斑 / 肩后只有手状残影和贴着围栏的橙条，未见连续伸臂。",
+            "en": "Missing arm with a floating dark glove and round spots / a hand-like remnant behind the shoulder and an orange streak along the rail, with no continuous extended arm visible.",
+            "de": "Arm fehlt, schwebender dunkler Handschuh und runde Flecken / handartiger Rest hinter der Schulter und orangefarbene Spur am Zaun, kein durchgehender ausgestreckter Arm sichtbar."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.083749824477972,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SX_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 32.68864156326758,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 15.500732501685258,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12326071431914998,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07143027368750321,
+                  "angle2d": 12.201819994141305,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.04423893463679403,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07394836054758694,
+                  "angle2d": 71.35657952878245,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXt1_P2f",
+          "code": "SXt1",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.0 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.0 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "右上臂侧伸，前臂向下弯且有重影，左侧有悬空手套残片 / 右臂伸出，手中有橙红球棒状物与浅色球状物。",
+            "en": "Upper arm projects sideways, forearm bends down with ghosting and a floating glove fragment at image left / extended right arm with an orange-red bat-like object and a pale ball-like object by the hand.",
+            "de": "Oberarm ragt seitlich heraus, Unterarm hängt mit Geisterbild herab, schwebendes Handschuhfragment links im Bild / rechter Arm ausgestreckt mit orangerotem schlägerartigem Objekt und heller ballartiger Form an der Hand."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.036042283778173874,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXt1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 30.05367941633629,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 47.83220869285216,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.028870472215412325,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.022959968416234443,
+                  "angle2d": 8.097520449397626,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.04321409534093543,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07497319984344554,
+                  "angle2d": 5.800092582957578,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SX10_P2f",
+          "code": "SX10",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0 · 强档 3D",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0 · higher 3D weight",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0 · höheres 3D-Gewicht"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0 · 强档 3D",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0 · higher 3D weight",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0 · höheres 3D-Gewicht"
+          },
+          "assessment": {
+            "zh": "两条均缺伸臂。100 有悬空深色手套残片 / 101 肩边有小块手状残影。",
+            "en": "Neither arm extends. Floating dark glove fragment in 100 / small hand-like remnant by the shoulder in 101.",
+            "de": "Keine Armstreckung. Schwebendes dunkles Handschuhfragment in 100 / kleiner handartiger Rest an der Schulter in 101."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.12078179583904115,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SX10_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 32.959180147396054,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 5.781764592364702,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12215408489106136,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07032364425941459,
+                  "angle2d": 59.189932390597484,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.11940950678702095,
+                  "baseline": 0.11818729518438097,
+                  "delta": 0.0012222116026399804,
+                  "angle2d": 70.36975552220729,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXf_P2f",
+          "code": "SXf",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 第 0 步固定老师",
+            "en": "P2f · Σ 0.586 · Fixed step-0 teacher",
+            "de": "P2f · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 第 0 步固定老师",
+            "en": "P2f · Σ 0.586 · Fixed step-0 teacher",
+            "de": "P2f · Σ 0,586 · Feste Zielpose aus Schritt 0"
+          },
+          "assessment": {
+            "zh": "两条均缺伸臂。100 有悬空手套和零碎斑点 / 101 围栏大致连续。",
+            "en": "Neither arm extends. Floating glove and scattered spots in 100 / mostly continuous railing in 101.",
+            "de": "Keine Armstreckung. Schwebender Handschuh und vereinzelte Flecken in 100 / weitgehend durchgehender Zaun in 101."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "every-five",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.12199969763188076,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXf_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 47.65994322181177,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 26.321163285382763,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12317750274238841,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07134706211074164,
+                  "angle2d": 6.581755196195014,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.1208218925213731,
+                  "baseline": 0.11818729518438097,
+                  "delta": 0.002634597336992131,
+                  "angle2d": 96.40326644100968,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXe2_P2f",
+          "code": "SXe2",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "两条均缺伸臂。100 有悬空深色手套 / 101 有灰影，未见清楚手持物。",
+            "en": "Neither arm extends. Floating dark glove in 100 / grey ghosting with no clear handheld object in 101.",
+            "de": "Keine Armstreckung. Schwebender dunkler Handschuh in 100 / graues Geisterbild ohne klar erkennbaren Gegenstand in 101."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "two-to-fifty",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.1219379302781574,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXe2_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 32.43912431687746,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 49.81949078225781,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12289695613345396,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07106651550180719,
+                  "angle2d": 6.064894057725425,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.12097890442286084,
+                  "baseline": 0.11818729518438097,
+                  "delta": 0.002791609238479875,
+                  "angle2d": 80.04230008638402,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXe2t1_P2f",
+          "code": "SXe2t1",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.0 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.0 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "疑似蓝色伸臂与围栏混在一起，末端像深色手套，手臂轮廓不清 / 未伸臂，有悬空浅色球状点。",
+            "en": "Possible blue arm blends into the rail and ends in a dark glove-like shape, with an unclear arm outline / no extension, floating pale ball-like speck.",
+            "de": "Möglicher blauer Arm geht in den Zaun über und endet in einer dunklen handschuhartigen Form, Armkontur unklar / keine Streckung, heller schwebender ballartiger Punkt."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "two-to-fifty",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.08091406450054892,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXe2t1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 29.17673218717174,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 53.52397970460339,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.040453016309221816,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.011377424322424952,
+                  "angle2d": 6.037918567390328,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.12137511269187602,
+                  "baseline": 0.11818729518438097,
+                  "delta": 0.0031878175074950554,
+                  "angle2d": 59.00560561536522,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXe2full_P2f",
+          "code": "SXe2full",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 1.908 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.908 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,908 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.908 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.908 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,908 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "肩部、悬空手套和球状物之间是残影，未见连续伸臂 / 右臂清楚伸出，手端附短红色物。",
+            "en": "Ghosting between the shoulder, floating glove and ball-like object, with no continuous extended arm / clearly extended arm with a short red object at the hand.",
+            "de": "Geisterbild zwischen Schulter, schwebendem Handschuh und ballartigem Objekt, kein durchgehender ausgestreckter Arm / klar ausgestreckter Arm mit kurzem rotem Objekt an der Hand."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "two-to-fifty",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.0378954010936257,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXe2full_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 42.176592169566526,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 25.282247029231666,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.03186240929470642,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.019968031336940348,
+                  "angle2d": 11.284489644201892,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.04392839289254497,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07425890229183599,
+                  "angle2d": 5.440148876331072,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXe1_P2f",
+          "code": "SXe1",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 0.586 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "两条均缺伸臂。100 有悬空深色手套 / 101 未见明显额外物体。",
+            "en": "Neither arm extends. Floating dark glove in 100 / no obvious extra object in 101.",
+            "de": "Keine Armstreckung. Schwebender dunkler Handschuh in 100 / kein auffälliges zusätzliches Objekt in 101."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "one-to-fifty",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.12198885677534328,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXe1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 31.353045437155927,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 29.333135265895994,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12328019459785558,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07144975396620881,
+                  "angle2d": 7.989398884939857,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.12069751895283098,
+                  "baseline": 0.11818729518438097,
+                  "delta": 0.002510223768450018,
+                  "angle2d": 62.15725263539875,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXe1t1_P2f",
+          "code": "SXe1t1",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.0 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 1.0 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "两条均未见完整伸臂。100 有深色手套和灰残影 / 101 有贴围栏的橙条。",
+            "en": "No full extension in either seed. Dark glove and grey remnant in 100 / orange streak along the rail in 101.",
+            "de": "Keine vollständige Streckung. Dunkler Handschuh und grauer Rest in 100 / orangefarbene Spur am Zaun in 101."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "one-to-fifty",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.12075646473497201,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXe1t1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 33.64806988355301,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 16.168212938125098,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12040569162378163,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.06857525099213486,
+                  "angle2d": 6.712108159590703,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.12110723784616237,
+                  "baseline": 0.11818729518438097,
+                  "delta": 0.0029199426617814023,
+                  "angle2d": 63.9295491064388,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "SXe1full_P2f",
+          "code": "SXe1full",
+          "family": 10,
+          "tweaks": {
+            "zh": "P2f · Σ 4.499 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 4.499 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 4,499 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "change": {
+            "zh": "P2f · Σ 4.499 · 当前预览 · HybrIK + NRDF r0",
+            "en": "P2f · Σ 4.499 · Current preview · HybrIK + NRDF r0",
+            "de": "P2f · Σ 4,499 · Aktuelle Vorschau · HybrIK + NRDF r0"
+          },
+          "assessment": {
+            "zh": "右臂伸出，手边多深色手套 / 右臂伸出，红色袖状伪影，手里多红橙色球棒状物。",
+            "en": "Extended right arm, extra dark glove by the hand / extended right arm with a red sleeve artifact and extra orange-red bat-like object.",
+            "de": "Rechter Arm ausgestreckt, zusätzlicher dunkler Handschuh an der Hand / rechter Arm ausgestreckt mit rotem Ärmelartefakt und zusätzlichem orangerotem schlägerartigem Objekt."
+          },
+          "modules": [
+            "whole",
+            "input",
+            "rms",
+            "one-to-fifty",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.03592390957766656,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/sx/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/SXe1full_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 32.24472703066318,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 33.652631789390846,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.03356773780757599,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.018262702824070776,
+                  "angle2d": 1.684950370739226,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.03828008134775712,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.07990721383662384,
+                  "angle2d": 1.7513510545069322,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "P2_P2f",
+          "code": "P2_P2f",
+          "family": 9,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 0.586 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 0.586 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "assessment": {
+            "zh": "右臂缺失，有悬空深色手套 / 手贴后脑，未见连续伸臂或明显球棒。",
+            "en": "Missing arm with a floating dark glove / hand tucked behind the head, no continuous extension or obvious bat.",
+            "de": "Arm fehlt, schwebender dunkler Handschuh / Hand hinter dem Kopf, keine durchgehende Streckung und kein auffälliger Schläger."
+          },
+          "modules": [
+            "reproject",
+            "preview-stitch-occluded-nrdf",
+            "rms",
+            "every-five",
+            "direct-preview-parallel",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.09152663499313834,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/idea2/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/P2_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 47.96009852199612,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 31.98659686464397,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12396945057675626,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.0721390099451095,
+                  "angle2d": 67.48229082187979,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.05908381940952043,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.05910347577486054,
+                  "angle2d": 60.257515398890575,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S2_P2f",
+          "code": "S2_P2f",
+          "family": 9,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 0.586 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 0.586 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "assessment": {
+            "zh": "右臂缺失，框内较干净 / 右手贴后脑，未伸向画面左侧，未见球棒。",
+            "en": "Arm missing, fairly clean mask / right hand tucked behind the head without extending left in the image, no bat visible.",
+            "de": "Arm fehlt, recht saubere Maske / rechte Hand hinter dem Kopf, keine Streckung nach links im Bild und kein sichtbarer Schläger."
+          },
+          "modules": [
+            "reproject",
+            "preview-stitch-occluded-nrdf",
+            "rms",
+            "every-five",
+            "direct-preview-sequential",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.1184914244298357,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/idea2/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/S2_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 48.010055203770115,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 31.23844523047464,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12352472496109428,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07169428432944751,
+                  "angle2d": 114.56340297929466,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.11345812389857714,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.004729171285803829,
+                  "angle2d": 52.23098315427455,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "P2t1_P2f",
+          "code": "P2t1_P2f",
+          "family": 9,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 1.0 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 1.0 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "assessment": {
+            "zh": "未伸臂，有悬空蓝黑碎片 / 未伸臂，有沿围栏的橙色球棒状轮廓。",
+            "en": "No extension, floating blue-black fragments / no extension, orange bat-like outline along the rail.",
+            "de": "Keine Streckung, schwebende blau-schwarze Fragmente / keine Streckung, orangefarbene schlägerartige Kontur am Zaun."
+          },
+          "modules": [
+            "reproject",
+            "preview-stitch-occluded-nrdf",
+            "rms",
+            "every-five",
+            "direct-preview-parallel",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.11621771537454792,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/idea2/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/P2t1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 47.481304708200035,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 33.46986959066581,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.1201805375024105,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.06835009687076374,
+                  "angle2d": 82.60677269820293,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.11225489324668535,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.005932401937695619,
+                  "angle2d": 57.075577177644504,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S2t1_P2f",
+          "code": "S2t1_P2f",
+          "family": 9,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 1.0 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 1.0 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "assessment": {
+            "zh": "有蓝色袖状残片与悬空物，未见连续伸臂 / 手贴后脑，沿围栏有橙色球棒状轮廓。",
+            "en": "Blue sleeve-like fragment and floating objects, with no continuous extended arm / hand tucked behind the head and an orange bat-like outline along the rail.",
+            "de": "Blaues ärmelartiges Fragment und schwebende Objekte, kein durchgehender ausgestreckter Arm / Hand hinter dem Kopf, orangefarbene schlägerartige Kontur am Zaun."
+          },
+          "modules": [
+            "reproject",
+            "preview-stitch-occluded-nrdf",
+            "rms",
+            "every-five",
+            "direct-preview-sequential",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.05295668932193426,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/idea2/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/S2t1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 138.07430056149056,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 47.21920387312169,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.046070193894141305,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.005760246737505463,
+                  "angle2d": 52.94122451729668,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.05984318474972721,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.058344110434653755,
+                  "angle2d": 58.32165059034179,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "P2sx_P2f",
+          "code": "P2sx_P2f",
+          "family": 9,
+          "tweaks": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 0.586 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "change": {
+            "zh": "P2f · Σ 0.586 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 0.586 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 0,586 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "assessment": {
+            "zh": "右臂缺失，悬空深色手套 / 手贴后脑，未见清楚伸臂或额外手持物。",
+            "en": "Arm missing, floating dark glove / hand tucked behind the head, no clear extension or additional handheld object.",
+            "de": "Arm fehlt, schwebender dunkler Handschuh / Hand hinter dem Kopf, keine klare Streckung oder zusätzlicher Gegenstand in der Hand."
+          },
+          "modules": [
+            "reproject",
+            "preview-stitch-occluded-nrdf",
+            "rms",
+            "every-five",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.11981152674222453,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/idea2/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/P2sx_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 32.65780253891655,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 26.02503263297699,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12331502178451437,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.0714845811528676,
+                  "angle2d": 11.992188166907171,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.11630803169993469,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.0018792634844462808,
+                  "angle2d": 47.33005218904494,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "P2sxt1_P2f",
+          "code": "P2sxt1_P2f",
+          "family": 9,
+          "tweaks": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 1.0 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "change": {
+            "zh": "P2f · Σ 1.0 · 当前预览 · r2 缝合老师",
+            "en": "P2f · Σ 1.0 · Current preview · r2 stitched teacher",
+            "de": "P2f · Σ 1,0 · Aktuelle Vorschau · r2 mit sichtbaren Rotationen"
+          },
+          "assessment": {
+            "zh": "未伸臂，有悬空手套残片 / 只有肩后手状残影及围栏上的橙条，未见连续伸臂。",
+            "en": "No extension, floating glove fragment / hand-like remnant behind the shoulder and orange streak on the rail, no continuous extension.",
+            "de": "Keine Streckung, schwebendes Handschuhfragment / handartiger Rest hinter der Schulter und orangefarbene Spur am Zaun, keine durchgehende Streckung."
+          },
+          "modules": [
+            "reproject",
+            "preview-stitch-occluded-nrdf",
+            "rms",
+            "every-five",
+            "direct-sx",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261202_d0_pose2d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "sx_pose2d_20261202_053142_ws2",
+              "error": 0.09119871742417367,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/idea2/trajectories.csv",
+              "media": "sx_pose2d_20261202_053142_ws2/P2sxt1_P2f",
+              "baselineMedia": "readout_pose2d_20261129_063949_ws2/B0_sdxl_baseline",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1202/sx_pose2d_20261202_053142_ws2/analysis/t4a/trajectories.csv",
+              "samples": {
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 33.53658464643387,
+                  "angle3d": null
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": 17.238891437974104,
+                  "angle3d": null
+                },
+                "ann_477320/arm|100": {
+                  "error": 0.12397005779317673,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.07213961716152996,
+                  "angle2d": 113.04341328555468,
+                  "angle3d": null
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.05842737705517061,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.05975991812921036,
+                  "angle2d": 41.626785234882426,
+                  "angle3d": null
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "figures": {
+        "finalOverview": true,
+        "final": [
+          {
+            "ann": "477320",
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1202/readout_pose2d_20261129_063949_ws2/reference_b0/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4at1_P2b",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage24/ann_477320_arm/runs/T4at1_P2b_seed100/final_composited.jpg"
+              },
+              {
+                "label": "D0_P2f",
+                "path": "../../1202/d0_pose2d_20261202_041724_ws2/outputs/stage6/ann_477320_arm/runs/D0_P2f_seed100/final_composited.jpg"
+              },
+              {
+                "label": "SXt1",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage36/ann_477320_arm/runs/SXt1_P2f_seed100/final_composited.jpg"
+              },
+              {
+                "label": "SXe1full",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage35/ann_477320_arm/runs/SXe1full_P2f_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": "477320",
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1202/readout_pose2d_20261129_063949_ws2/reference_b0/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4at1_P2b",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage24/ann_477320_arm/runs/T4at1_P2b_seed101/final_composited.jpg"
+              },
+              {
+                "label": "D0_P2f",
+                "path": "../../1202/d0_pose2d_20261202_041724_ws2/outputs/stage6/ann_477320_arm/runs/D0_P2f_seed101/final_composited.jpg"
+              },
+              {
+                "label": "SXt1",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage36/ann_477320_arm/runs/SXt1_P2f_seed101/final_composited.jpg"
+              },
+              {
+                "label": "SXe1full",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage35/ann_477320_arm/runs/SXe1full_P2f_seed101/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": "430225",
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1202/readout_pose2d_20261129_063949_ws2/reference_b0/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4at1_P2b",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage2/ann_430225_lower_right_region/runs/T4at1_P2b_seed100/final_composited.jpg"
+              },
+              {
+                "label": "D0_P2f",
+                "path": "../../1202/d0_pose2d_20261202_041724_ws2/outputs/stage3/ann_430225_lower_right_region/runs/D0_P2f_seed100/final_composited.jpg"
+              },
+              {
+                "label": "SXt1",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage14/ann_430225_lower_right_region/runs/SXt1_P2f_seed100/final_composited.jpg"
+              },
+              {
+                "label": "SXe1full",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage13/ann_430225_lower_right_region/runs/SXe1full_P2f_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": "430225",
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1202/readout_pose2d_20261129_063949_ws2/reference_b0/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4at1_P2b",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage2/ann_430225_lower_right_region/runs/T4at1_P2b_seed101/final_composited.jpg"
+              },
+              {
+                "label": "D0_P2f",
+                "path": "../../1202/d0_pose2d_20261202_041724_ws2/outputs/stage3/ann_430225_lower_right_region/runs/D0_P2f_seed101/final_composited.jpg"
+              },
+              {
+                "label": "SXt1",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage14/ann_430225_lower_right_region/runs/SXt1_P2f_seed101/final_composited.jpg"
+              },
+              {
+                "label": "SXe1full",
+                "path": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage13/ann_430225_lower_right_region/runs/SXe1full_P2f_seed101/final_composited.jpg"
+              }
+            ]
+          }
+        ]
+      },
+      "directionExclusions": [
+        "ann_430225/lower_right_region"
+      ]
     }
   ],
   "hubLink": "../index.html",
@@ -15040,6 +17135,19 @@
             "en": "Spatial uses the previous teacher. The updated preview supplies the teacher for Direct and the next Spatial update.",
             "de": "Spatial nutzt den vorherigen Teacher. Die aktualisierte Vorschau liefert den Teacher für Direct und das nächste Spatial-Update."
           }
+        },
+        {
+          "id": "direct-sx",
+          "label": {
+            "zh": "并联退火",
+            "en": "Parallel annealing",
+            "de": "Paralleles Annealing"
+          },
+          "description": {
+            "zh": "同一 latent 上分别归一化 Spatial 与 Direct 梯度，按五段 3D 权重合成，无线搜索。",
+            "en": "Normalize the Spatial and Direct gradients at the same latent and combine with a five-stage 3D weighting and no line search.",
+            "de": "Spatial- und Direct-Gradienten am selben Latent normieren und mit fünfstufigem 3D-Gewicht ohne Liniensuche kombinieren."
+          }
         }
       ]
     },
@@ -15286,6 +17394,19 @@
             "zh": "跳过前五个采样步，在官方索引 5 至 49 上引导。",
             "en": "Skip the first five sampling steps and guide at official indices 5 to 49.",
             "de": "Die ersten fünf Sampling-Schritte werden übersprungen, Guidance folgt bei den offiziellen Indizes 5 bis 49."
+          }
+        },
+        {
+          "id": "two-to-fifty",
+          "label": {
+            "zh": "每 2 步至 50",
+            "en": "Every 2 steps through 50",
+            "de": "Alle 2 Schritte bis 50"
+          },
+          "description": {
+            "zh": "第 2、4、…、50 步引导。",
+            "en": "Guidance at steps 2, 4, …, 50.",
+            "de": "Guidance in Schritt 2, 4, …, 50."
           }
         }
       ]
@@ -15631,6 +17752,24 @@
         "en": "The throwing arm is still missing in baseball seed 100 after locking visible rotations.",
         "de": "Bei Baseball mit Seed 100 fehlt der Wurfarm auch bei fixierten sichtbaren Rotationen."
       }
+    },
+    {
+      "id": 10,
+      "name": {
+        "zh": "SMPLify-X 式退火与 NRDF 3D 先验",
+        "en": "SMPLify-X-style annealing with an NRDF 3D prior",
+        "de": "Annealing nach SMPLify-X mit NRDF-3D-Prior"
+      },
+      "approach": {
+        "zh": "固定 T4a 2D 目标，用 P2f 在同一 latent 上与 Direct 做并联退火，比较频率、总推动量、3D 权重和老师来源。",
+        "en": "Use a fixed T4a 2D target and combine P2f Spatial and Direct at the same latent with annealing. Vary frequency, step-size sum, 3D weight and teacher source.",
+        "de": "Mit festem T4a-2D-Ziel P2f-Spatial und Direct am selben Latent mit Annealing kombinieren. Frequenz, Schrittweitensumme, 3D-Gewicht und Zielpose variieren."
+      },
+      "conclusion": {
+        "zh": "总量 1.0 下每 5 步的棒球低误差样本最多。SXe1full 两条都清楚伸臂，seed 101 带棒状物。",
+        "en": "At 1.0, guidance every five steps gave the most low-error baseball runs. SXe1full extended both arms clearly, with a rod-like object in seed 101.",
+        "de": "Bei 1,0 ergab Guidance alle fünf Schritte die meisten Baseball-Läufe mit niedrigem Fehler. SXe1full streckte beide Arme klar aus, in Seed 101 erschien ein stabartiges Objekt."
+      }
     }
   ],
   "familyFlow": {
@@ -15662,6 +17801,10 @@
       [
         3,
         9
+      ],
+      [
+        6,
+        10
       ]
     ],
     "narrative": {
@@ -16290,6 +18433,66 @@
         },
         "links": [
           "readout-pose2d"
+        ]
+      },
+      {
+        "stage": {
+          "zh": "自训 2D 头用在 D0",
+          "en": "In-house 2D heads in D0",
+          "de": "Selbst trainierte 2D-Köpfe in D0"
+        },
+        "problem": {
+          "zh": "P2f 在 T4a 上与官方头表现相当，加入固定老师 Direct 后，三个头会怎样影响棒球伸臂？",
+          "en": "P2f performed comparably to the official head in T4a. How do the three heads affect baseball arm extension with fixed-teacher Direct?",
+          "de": "P2f war in T4a mit dem offiziellen Kopf vergleichbar. Wie beeinflussen die drei Köpfe die Armstreckung mit Direct und fester Zielpose?"
+        },
+        "idea": {
+          "zh": "用自训头替换 D0 的 Spatial 读出头。",
+          "en": "Swap the Spatial readout head in D0.",
+          "de": "Den Spatial-Readout-Kopf in D0 austauschen."
+        },
+        "plan": {
+          "zh": "同批次比较官方头、P2b、P2f，保持第 0 步固定老师、先 Spatial 后 Direct、21 个旋转和线搜索。再只提高 Spatial 的总推动量到 1.0。",
+          "en": "Compare the official head, P2b and P2f in one batch with the fixed step-0 teacher, Spatial followed by Direct, 21 rotations and line search. Then raise only the Spatial step-size sum to 1.0.",
+          "de": "Offiziellen Kopf, P2b und P2f im selben Batch vergleichen. Zielpose aus Schritt 0, Spatial vor Direct, 21 Rotationen und Liniensuche beibehalten. Dann nur die Spatial-Schrittweitensumme auf 1,0 erhöhen."
+        },
+        "outcome": {
+          "zh": "0.586 下 P2f 两条都伸臂，官方头一条，P2b 零条。提高到 1.0 后三个头的两个棒球 seed 都伸臂，头间差别基本消失。",
+          "en": "At 0.586, P2f extended the arm in both baseball seeds, the official head in one, and P2b in neither. At 1.0, all three extended both arms.",
+          "de": "Bei 0,586 streckte P2f den Arm in beiden Baseball-Seeds, der offizielle Kopf in einem und P2b in keinem. Bei 1,0 erzielten alle drei Köpfe in beiden Seeds eine Streckung."
+        },
+        "links": [
+          "d0-pose2d"
+        ]
+      },
+      {
+        "stage": {
+          "zh": "SMPLify-X 式并联退火 + 总推动量 1.0",
+          "en": "SMPLify-X-style parallel annealing + a step-size sum of 1.0",
+          "de": "Paralleles Annealing nach SMPLify-X + Schrittweitensumme 1,0"
+        },
+        "problem": {
+          "zh": "同总量下，并联退火能否改善补图？提高总量或改变引导频率有何影响？",
+          "en": "Can parallel annealing improve inpainting at the same step-size sum? What changes with a larger sum or a different guidance frequency?",
+          "de": "Verbessert paralleles Annealing das Inpainting bei gleicher Schrittweitensumme? Was ändert sich bei größerer Summe oder anderer Guidance-Frequenz?"
+        },
+        "idea": {
+          "zh": "在同一 latent 上归一化并合成 2D/3D 梯度，3D 权重分五段降低。用相同总量比较三种引导频率。",
+          "en": "Normalize and combine 2D and 3D gradients at the same latent, lowering the 3D weight across five stages. Match the step-size sum across three frequencies.",
+          "de": "2D- und 3D-Gradienten am selben Latent normieren und kombinieren, das 3D-Gewicht über fünf Phasen absenken. Drei Frequenzen bei gleicher Schrittweitensumme vergleichen."
+        },
+        "plan": {
+          "zh": "SX 前 50 步按每 5 步、每 2 步、每步引导，比较总量 0.586、1.0 与密集引导的完整 1/s。另测强 3D 权重、固定老师、T4a/D0 的 1.0，以及 Idea 2 的替换头和并联更新。",
+          "en": "Run SX every 5 steps, every 2 steps or every step through step 50 at sums of 0.586, 1.0 or full 1/s for dense guidance. Also test higher 3D weights, a fixed teacher, 1.0 in T4a/D0 and the head swap and parallel update in Idea 2.",
+          "de": "SX bis Schritt 50 alle fünf, alle zwei oder jeden Schritt testen: mit 0,586, 1,0 und bei dichter Guidance mit vollem 1/s. Außerdem höheres 3D-Gewicht, feste Zielpose, 1,0 in T4a/D0 sowie Kopftausch und parallele Aktualisierung in Idea 2 prüfen."
+        },
+        "outcome": {
+          "zh": "1.0 让 T4a/D0 的三个头两个 seed 都伸臂。SX 在 0.586 下弱于 D0_P2f，在 1.0 下每 5 步的低误差样本最多。SXe1full 两条清楚伸臂，seed 101 有额外棒状物。Idea 2 换 P2f 后误差上升，1.0 只明显改善 S2 的误差。",
+          "en": "At 1.0, all heads extended both arms in T4a/D0. At 0.586, SX was weaker than D0_P2f. At 1.0, every fifth step gave the most low-error SX runs. SXe1full extended both arms clearly, with an extra rod in seed 101. In Idea 2, P2f increased error and 1.0 materially improved the error only for S2 among the original recipes.",
+          "de": "Bei 1,0 streckten in T4a/D0 alle Köpfe beide Arme. Bei 0,586 war SX schwächer als D0_P2f. Bei 1,0 ergab Guidance alle fünf Schritte die meisten SX-Läufe mit niedrigem Fehler. SXe1full streckte beide Arme klar aus, mit zusätzlichem Stab in Seed 101. In Idea 2 erhöhte P2f den Fehler. Bei 1,0 sank er unter den ursprünglichen Varianten nur für S2 deutlich."
+        },
+        "links": [
+          "d0-pose2d"
         ]
       }
     ],

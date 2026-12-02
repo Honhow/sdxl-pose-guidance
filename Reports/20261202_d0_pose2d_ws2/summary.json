@@ -1,0 +1,846 @@
+{
+  "id": "20261202_d0_pose2d_ws2",
+  "experiment": "20261202_d0_pose2d",
+  "date": "2026-12-02",
+  "status": "final",
+  "title": {
+    "zh": "自训 2D 头用于 D0 · SMPLify-X 式并联退火与总推动量 1.0",
+    "en": "In-house 2D heads in D0 · SMPLify-X-style parallel annealing and a step-size sum of 1.0",
+    "de": "Selbst trainierte 2D-Köpfe in D0 · Paralleles Annealing nach SMPLify-X und eine Schrittweitensumme von 1,0"
+  },
+  "question": {
+    "zh": "头、更新方式、引导频率和总推动量，哪一项改变了最终补图？",
+    "en": "How do the head, update rule, guidance frequency and step-size sum affect the inpainted result?",
+    "de": "Wie wirken sich Kopf, Aktualisierungsregel, Guidance-Frequenz und Schrittweitensumme auf das Inpainting aus?"
+  },
+  "conclusion": {
+    "zh": "总推动量 1.0 的效果最明确。T4a 和 D0 的三个头在棒球两个 seed 都伸臂。P2b 在 0.586 下两套配方的两个 seed 都缺伸臂。到 1.0 时，T4a 的 P2b 误差降至 0.035 / 0.046，D0 的 P2b 降至 0.037 / 0.042。推够后，三种头在伸臂上的差别基本消失。",
+    "en": "A step-size sum of 1.0 had the clearest effect. In T4a and D0, all three heads extended the baseball arm in both seeds. P2b lacked extension in both seeds for both recipes at 0.586. At 1.0 its errors fell to 0.035 / 0.046 in T4a and 0.037 / 0.042 in D0. At this dose, the three heads behaved similarly on arm extension.",
+    "de": "Die Schrittweitensumme 1,0 zeigte den deutlichsten Effekt. In T4a und D0 streckten alle drei Köpfe bei beiden Baseball-Seeds den Arm. P2b zeigte bei 0,586 in beiden Varianten und beiden Seeds keine Streckung. Bei 1,0 sank der Fehler auf 0,035 / 0,046 für T4a und 0,037 / 0,042 für D0. Bei dieser Schrittweitensumme erzielten die drei Köpfe eine ähnliche Armstreckung."
+  },
+  "result_dir": "1202/sx_pose2d_20261202_053142_ws2",
+  "batch": "sx_pose2d_20261202_053142_ws2",
+  "images": [
+    {
+      "id": "ann_430225/lower_right_region",
+      "label": {
+        "zh": "网球",
+        "en": "Tennis",
+        "de": "Tennis"
+      }
+    },
+    {
+      "id": "ann_477320/arm",
+      "label": {
+        "zh": "棒球",
+        "en": "Baseball",
+        "de": "Baseball"
+      }
+    }
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "B0 · 原始 SDXL · 无引导 · Σ 0.000",
+        "en": "B0 · unguided SDXL · No guidance · Σ 0.000",
+        "de": "B0 · SDXL ohne Guidance · Ohne Guidance · Σ 0.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.08500886790801387,
+        "hybrik_final_to_fixed_target_deg": null,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0,
+        "wall_minutes": 5.201701123874955
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 0,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4a_off",
+      "short": "T4a_off",
+      "desc": {
+        "zh": "T4a · 固定 2D 目标 · 官方（off） · Σ 0.586",
+        "en": "T4a · fixed 2D target · Official (off) · Σ 0.586",
+        "de": "T4a · festes 2D-Ziel · Offiziell (off) · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03389202288112125,
+        "hybrik_final_to_fixed_target_deg": 36.48693703013572,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 4.835712745916672
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4a_P2b",
+      "short": "T4a_P2b",
+      "desc": {
+        "zh": "T4a · 固定 2D 目标 · P2b · Σ 0.586",
+        "en": "T4a · fixed 2D target · P2b · Σ 0.586",
+        "de": "T4a · festes 2D-Ziel · P2b · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.12035852866364032,
+        "hybrik_final_to_fixed_target_deg": 65.89282333225498,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 5.941757133970775
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4a_P2f",
+      "short": "T4a_P2f",
+      "desc": {
+        "zh": "T4a · 固定 2D 目标 · P2f · Σ 0.586",
+        "en": "T4a · fixed 2D target · P2f · Σ 0.586",
+        "de": "T4a · festes 2D-Ziel · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03271518001144324,
+        "hybrik_final_to_fixed_target_deg": 54.45579184913021,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 5.9399794326047415
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4at1_off",
+      "short": "T4at1_off",
+      "desc": {
+        "zh": "T4a · 固定 2D 目标 · 官方（off） · Σ 1.000",
+        "en": "T4a · fixed 2D target · Official (off) · Σ 1.000",
+        "de": "T4a · festes 2D-Ziel · Offiziell (off) · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.038455926354567474,
+        "hybrik_final_to_fixed_target_deg": 18.123385237367067,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 5.94740199111208
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4at1_P2b",
+      "short": "T4at1_P2b",
+      "desc": {
+        "zh": "T4a · 固定 2D 目标 · P2b · Σ 1.000",
+        "en": "T4a · fixed 2D target · P2b · Σ 1.000",
+        "de": "T4a · festes 2D-Ziel · P2b · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.04026610336974898,
+        "hybrik_final_to_fixed_target_deg": 26.267923316985225,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 5.993039472493304
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "T4at1_P2f",
+      "short": "T4at1_P2f",
+      "desc": {
+        "zh": "T4a · 固定 2D 目标 · P2f · Σ 1.000",
+        "en": "T4a · fixed 2D target · P2f · Σ 1.000",
+        "de": "T4a · festes 2D-Ziel · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.037992935165074626,
+        "hybrik_final_to_fixed_target_deg": 50.633869482516054,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 5.988666247870425
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "D0_off",
+      "short": "D0_off",
+      "desc": {
+        "zh": "Idea 3 · D0 · 官方（off） · Σ 0.586",
+        "en": "Idea 3 · D0 · Official (off) · Σ 0.586",
+        "de": "Idea 3 · D0 · Offiziell (off) · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07626527505328509,
+        "hybrik_final_to_fixed_target_deg": 31.91488348758165,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 6.946846182644367
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "D0_P2b",
+      "short": "D0_P2b",
+      "desc": {
+        "zh": "Idea 3 · D0 · P2b · Σ 0.586",
+        "en": "Idea 3 · D0 · P2b · Σ 0.586",
+        "de": "Idea 3 · D0 · P2b · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.12058721123671362,
+        "hybrik_final_to_fixed_target_deg": 62.78892735661011,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 6.964419419891783
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "D0_P2f",
+      "short": "D0_P2f",
+      "desc": {
+        "zh": "Idea 3 · D0 · P2f · Σ 0.586",
+        "en": "Idea 3 · D0 · P2f · Σ 0.586",
+        "de": "Idea 3 · D0 · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.041550981417994765,
+        "hybrik_final_to_fixed_target_deg": 44.111089649240384,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 7.038649826770415
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "D0t1_off",
+      "short": "D0t1_off",
+      "desc": {
+        "zh": "Idea 3 · D0 · 官方（off） · Σ 1.000",
+        "en": "Idea 3 · D0 · Official (off) · Σ 1.000",
+        "de": "Idea 3 · D0 · Offiziell (off) · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.042006362855902396,
+        "hybrik_final_to_fixed_target_deg": 11.9190393431895,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 6.974662941237329
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "D0t1_P2b",
+      "short": "D0t1_P2b",
+      "desc": {
+        "zh": "Idea 3 · D0 · P2b · Σ 1.000",
+        "en": "Idea 3 · D0 · P2b · Σ 1.000",
+        "de": "Idea 3 · D0 · P2b · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03949853402138652,
+        "hybrik_final_to_fixed_target_deg": 24.29404228281633,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 6.9989009446920445
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "D0t1_P2f",
+      "short": "D0t1_P2f",
+      "desc": {
+        "zh": "Idea 3 · D0 · P2f · Σ 1.000",
+        "en": "Idea 3 · D0 · P2f · Σ 1.000",
+        "de": "Idea 3 · D0 · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03885634402477203,
+        "hybrik_final_to_fixed_target_deg": 49.31306182289274,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 6.988444595741263
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SX_P2f",
+      "short": "SX",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 0.586",
+        "en": "SX · frequency × step-size sum · P2f · Σ 0.586",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.083749824477972,
+        "hybrik_final_to_fixed_target_deg": 32.93694339696915,
+        "mean_gradient_cosine": 0.028582995039405628,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 9.426880124221013
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXt1_P2f",
+      "short": "SXt1",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 1.000",
+        "en": "SX · frequency × step-size sum · P2f · Σ 1.000",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.036042283778173874,
+        "hybrik_final_to_fixed_target_deg": 22.945875285385913,
+        "mean_gradient_cosine": 0.04499427381202564,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 9.337637384325111
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SX10_P2f",
+      "short": "SX10",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 0.586",
+        "en": "SX · frequency × step-size sum · P2f · Σ 0.586",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.12078179583904115,
+        "hybrik_final_to_fixed_target_deg": 42.07515816314138,
+        "mean_gradient_cosine": -0.00954186425717678,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 9.366874509721917
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXf_P2f",
+      "short": "SXf",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 0.586",
+        "en": "SX · frequency × step-size sum · P2f · Σ 0.586",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.12199969763188076,
+        "hybrik_final_to_fixed_target_deg": 44.24153203609981,
+        "mean_gradient_cosine": -0.04300750060218883,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 9.26127806645818
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXe2_P2f",
+      "short": "SXe2",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 0.586",
+        "en": "SX · frequency × step-size sum · P2f · Σ 0.586",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.1219379302781574,
+        "hybrik_final_to_fixed_target_deg": 42.09145231081118,
+        "mean_gradient_cosine": 0.045771642661579556,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 11.207623552408768
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXe2t1_P2f",
+      "short": "SXe2t1",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 1.000",
+        "en": "SX · frequency × step-size sum · P2f · Σ 1.000",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.08091406450054892,
+        "hybrik_final_to_fixed_target_deg": 36.93605901863267,
+        "mean_gradient_cosine": 0.025556226916494867,
+        "sum_step_sizes": 1,
+        "wall_minutes": 11.204918118873804
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXe2full_P2f",
+      "short": "SXe2full",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 1.908",
+        "en": "SX · frequency × step-size sum · P2f · Σ 1.908",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 1.908"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.0378954010936257,
+        "hybrik_final_to_fixed_target_deg": 21.04586942983279,
+        "mean_gradient_cosine": 0.006301489211093036,
+        "sum_step_sizes": 1.9079790888767534,
+        "wall_minutes": 11.248715314699801
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXe1_P2f",
+      "short": "SXe1",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 0.586",
+        "en": "SX · frequency × step-size sum · P2f · Σ 0.586",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.12198885677534328,
+        "hybrik_final_to_fixed_target_deg": 32.708208055847635,
+        "mean_gradient_cosine": -0.04009015190427595,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 14.317290095465918
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXe1t1_P2f",
+      "short": "SXe1t1",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 1.000",
+        "en": "SX · frequency × step-size sum · P2f · Σ 1.000",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.12075646473497201,
+        "hybrik_final_to_fixed_target_deg": 30.114485021926903,
+        "mean_gradient_cosine": -0.047976776830972165,
+        "sum_step_sizes": 1,
+        "wall_minutes": 14.315137425204739
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "SXe1full_P2f",
+      "short": "SXe1full",
+      "desc": {
+        "zh": "SX · 频率 × 总推动量 · P2f · Σ 4.499",
+        "en": "SX · frequency × step-size sum · P2f · Σ 4.499",
+        "de": "SX · Frequenz × Schrittweitensumme · P2f · Σ 4.499"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03592390957766656,
+        "hybrik_final_to_fixed_target_deg": 17.333415061325045,
+        "mean_gradient_cosine": -0.036841578004223254,
+        "sum_step_sizes": 4.499205338329425,
+        "wall_minutes": 14.323917636966991
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "P2",
+      "short": "P2",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · 官方（off） · Σ 0.586",
+        "en": "Idea 2 · moving teacher · Official (off) · Σ 0.586",
+        "de": "Idea 2 · dynamische Zielpose · Offiziell (off) · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07041811271755254,
+        "hybrik_final_to_fixed_target_deg": 49.62503873502934,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 7.024016660887477
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "S2",
+      "short": "S2",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · 官方（off） · Σ 0.586",
+        "en": "Idea 2 · moving teacher · Official (off) · Σ 0.586",
+        "de": "Idea 2 · dynamische Zielpose · Offiziell (off) · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07333465081588121,
+        "hybrik_final_to_fixed_target_deg": 52.305106041693335,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 7.766985284520585
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "P2_P2f",
+      "short": "P2_P2f",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · P2f · Σ 0.586",
+        "en": "Idea 2 · moving teacher · P2f · Σ 0.586",
+        "de": "Idea 2 · dynamische Zielpose · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.09152663499313834,
+        "hybrik_final_to_fixed_target_deg": 51.921625401852616,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 4.862170754708738
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "S2_P2f",
+      "short": "S2_P2f",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · P2f · Σ 0.586",
+        "en": "Idea 2 · moving teacher · P2f · Σ 0.586",
+        "de": "Idea 2 · dynamische Zielpose · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.1184914244298357,
+        "hybrik_final_to_fixed_target_deg": 61.510721641953495,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 4.901367938687327
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "P2t1_P2f",
+      "short": "P2t1_P2f",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · P2f · Σ 1.000",
+        "en": "Idea 2 · moving teacher · P2f · Σ 1.000",
+        "de": "Idea 2 · dynamische Zielpose · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.11621771537454792,
+        "hybrik_final_to_fixed_target_deg": 55.15838104367832,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 4.846266217920736
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "S2t1_P2f",
+      "short": "S2t1_P2f",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · P2f · Σ 1.000",
+        "en": "Idea 2 · moving teacher · P2f · Σ 1.000",
+        "de": "Idea 2 · dynamische Zielpose · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.05295668932193426,
+        "hybrik_final_to_fixed_target_deg": 74.13909488556268,
+        "mean_gradient_cosine": null,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 7.690661697898759
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 0,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "P2sx_P2f",
+      "short": "P2sx_P2f",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · P2f · Σ 0.586",
+        "en": "Idea 2 · moving teacher · P2f · Σ 0.586",
+        "de": "Idea 2 · dynamische Zielpose · P2f · Σ 0.586"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.11981152674222453,
+        "hybrik_final_to_fixed_target_deg": 29.501268881961416,
+        "mean_gradient_cosine": 0.02752359526024932,
+        "sum_step_sizes": 0.5857936507936509,
+        "wall_minutes": 6.4446875345951415
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    },
+    {
+      "id": "P2sxt1_P2f",
+      "short": "P2sxt1_P2f",
+      "desc": {
+        "zh": "Idea 2 · 移动老师 · P2f · Σ 1.000",
+        "en": "Idea 2 · moving teacher · P2f · Σ 1.000",
+        "de": "Idea 2 · dynamische Zielpose · P2f · Σ 1.000"
+      },
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.09119871742417367,
+        "hybrik_final_to_fixed_target_deg": 51.36141865121127,
+        "mean_gradient_cosine": 0.04730941050500107,
+        "sum_step_sizes": 0.9999999999999999,
+        "wall_minutes": 6.504116175149102
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_final_to_fixed_target_deg": 4,
+        "mean_gradient_cosine": 4,
+        "sum_step_sizes": 4,
+        "wall_minutes": 4
+      }
+    }
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "遮挡框内最终关节误差 / 图像对角线",
+      "en": "Final joint error in the mask / image diagonal",
+      "de": "Gelenk-Endfehler in der Maske / Bilddiagonale",
+      "better": "lower",
+      "digits": 3
+    },
+    "hybrik_final_to_fixed_target_deg": {
+      "zh": "终图 HybrIK 到固定目标的二维骨段角（°）",
+      "en": "Final-image HybrIK 2D bone angle to fixed target (°)",
+      "de": "HybrIK-2D-Knochenwinkel des Endbilds zum festen Ziel (°)",
+      "better": "none",
+      "digits": 1
+    },
+    "mean_gradient_cosine": {
+      "zh": "引导步 Spatial 与 Direct 梯度余弦均值",
+      "en": "Mean Spatial–Direct gradient cosine over guided steps",
+      "de": "Mittlerer Kosinus zwischen Spatial- und Direct-Gradienten",
+      "better": "none",
+      "digits": 2
+    },
+    "sum_step_sizes": {
+      "zh": "Spatial 或并联更新的名义步长总和",
+      "en": "Nominal sum of Spatial or joint-update step sizes",
+      "de": "Nominale Summe der Spatial- oder kombinierten Schrittweiten",
+      "better": "none",
+      "digits": 3
+    },
+    "wall_minutes": {
+      "zh": "生成耗时（分钟）",
+      "en": "Generation wall time (min)",
+      "de": "Laufzeit der Bildgenerierung (min)",
+      "better": "none",
+      "digits": 1
+    }
+  },
+  "references": {
+    "final_mask_error_diag": {
+      "value": 0.08500886790801387,
+      "source": {
+        "zh": "B0 · 棒球两个 seed",
+        "en": "B0 · both baseball seeds",
+        "de": "B0 · beide Baseball-Seeds"
+      }
+    },
+    "sum_step_sizes": {
+      "value": 1,
+      "source": {
+        "zh": "官方 Readout Guidance 的名义总量",
+        "en": "Nominal sum in official Readout Guidance",
+        "de": "Nominale Summe der offiziellen Readout Guidance"
+      }
+    }
+  }
+}
