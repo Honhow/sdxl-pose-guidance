@@ -57,7 +57,7 @@ class Client:
         info=read_json(folder/'response.json');info['ipc_folder']=str(folder)
         if not keep:
             (folder/'rgb.npy').unlink()
-            if operation=='track':(folder/'response.npz').unlink()
+            if operation in ('track','estimate'):(folder/'response.npz').unlink()
         return arrays,info,folder/'response.npz'
     def close(self):
         if self.process.poll() is None:

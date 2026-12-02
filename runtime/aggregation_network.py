@@ -211,6 +211,10 @@ class AggregationNetwork(nn.Module):
             self.output_head = nn.Identity()
 
     def forward(self, batch, emb=None):
+        features = self.aggregate(batch, emb)
+        return self.output_head(features) if self.use_output_head else features
+
+    def aggregate(self, batch, emb=None):
         """
         Assumes batch is shape (B, C, H, W) where C is the concatentation of all layer features.
         """
@@ -235,6 +239,4 @@ class AggregationNetwork(nn.Module):
                 output_feature = bottlenecked_feature
             else:
                 output_feature += bottlenecked_feature
-        if self.use_output_head:
-            output_feature = self.output_head(output_feature)
         return output_feature

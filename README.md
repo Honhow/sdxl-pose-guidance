@@ -16,7 +16,7 @@ Each trajectory uses 100 Euler steps, inpainting strength 1, a black masked regi
 
 ## Run an experiment
 
-The generation runner uses Linux and two CUDA GPUs. Its original resource checks require at least 40.75 GiB of free memory on the SDXL device and 5 GiB on the HybrIK worker device. Install CUDA PyTorch with the same FP32 precision APIs as the original run, then install `requirements-sdxl.txt` in the SDXL environment. Use the HybrIK project's own environment and model assets for the worker. For evaluation, install CPU PyTorch and `requirements-eval.txt`, and make the `lllyasviel/ControlNet` OpenPose weights available to `controlnet-aux`.
+The generation runner uses Linux and CUDA. The batch launcher prefers two GPUs with 25.5 GiB free for SDXL and 7 GiB free for HybrIK. If no pair is available, it can place both on one GPU with 43 GiB free. The shared SDXL allocator leaves 9.5 GiB of headroom for the HybrIK worker and CUDA overhead. Before Direct guidance, the runtime checks that free memory plus this process's reserved memory reaches 24.5 GiB. Install CUDA PyTorch with the same FP32 precision APIs as the original run, then install `requirements-sdxl.txt` in the SDXL environment. Use the HybrIK project's own environment and model assets for the worker. For evaluation, install CPU PyTorch and `requirements-eval.txt`, and make the `lllyasviel/ControlNet` OpenPose weights available to `controlnet-aux`.
 
 Copy `config.example.json` to `config.local.json` and set the local asset paths. Relative paths resolve from the configuration file. `model_manifest.json` records the SDXL snapshot revision, tested weight hashes and Euler scheduler settings. The frozen text NPZ supplies `context`, `text_embeds` and `time_ids`.
 
@@ -37,6 +37,14 @@ Use 1024 × 1024 images and a binary mask, with white pixels marking the missing
 python run_case.py --config config.local.json --case-dir data/example/arm --output runs/example_arm
 python runs/example_arm/case_eval.py
 ```
+
+The default run compares Baseline, Only NRDF (3D quaternion tracking), and NRDF + Readout (tracking the projected NRDF teacher in 2D). It takes `available_rgb.png` and `mask.png` as image inputs. A cached CPU OpenPose installation extracts anchors and a crop from the black-masked RGB. If OpenPose is installed in a separate environment, pass its interpreter with `--pose-python`. Pose inspection uses detections from the generated images. Full-source skeletons are available only through the explicit `--oracle-reproduction` option for historical runs.
+
+### 3D readout
+
+Collect features on masked training and validation images with `run_case.py --collect-readout-3d`. Each collection stores the frozen SDXL features and the 21 local SMPL quaternions estimated by HybrIK on the same decoded previews. Keep every source image in a single split. Fit the head with `python train_readout_3d.py SAMPLE_DIRECTORY SPLIT_JSON CHECKPOINT.pt`. The split file maps `train` and `validation` to lists of sample directory names.
+
+Pass `--readout-3d-checkpoint CHECKPOINT.pt` to add the 3D method, or also pass `--readout-3d-only` to generate only its two paired trajectories. The sampler updates the masked latent against the fixed NRDF teacher using a sign-invariant quaternion loss on the readout head. `observations/*/hybrik_targets.npz` records the head prediction, HybrIK pose and teacher pose. The trace also records HybrIK's pose after an accepted update so that reduced head loss can be compared with changes in the image-based estimate.
 
 Run the second command in the evaluation environment. Repeat for each case using a fresh output directory. `--finite-difference` checks the first NRDF gradient path, as in the original baseball run. `--reference-conditioning` and `--reference-noise` can check exact parity against compatible prior NPZ files. Generated frames, optimization diagnostics and pose metrics are written to the case output directory.
 
