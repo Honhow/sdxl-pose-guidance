@@ -1,0 +1,257 @@
+{
+  "id": "20261203_kp25d_oracle_ws2",
+  "experiment": "20261203_kp25d_oracle",
+  "date": "2026-12-03",
+  "status": "final",
+  "title": {
+    "zh": "kp25d v2 首次引导与原图 HybrIK 老师",
+    "en": "First guidance with kp25d v2 and an original-image HybrIK teacher",
+    "de": "Erste Guidance mit kp25d v2 und HybrIK-Zielpose aus dem Originalbild"
+  },
+  "question": {
+    "zh": "换成无遮挡原图的 HybrIK 骨架后，目标质量、读出头和更新方式分别怎样影响补图？",
+    "en": "With a HybrIK skeleton from the unmasked original, how do target quality, the readout head and the update rule affect inpainting?",
+    "de": "Wie wirken sich Zielqualität, Readout-Kopf und Update-Regel auf das Inpainting aus, wenn die HybrIK-Zielpose aus dem unmaskierten Originalbild stammt?"
+  },
+  "conclusion": {
+    "zh": "原图老师带来最大的整体提升。仅替换官方头的目标（T4a_off → T4o_off），棒球误差从 0.034 / 0.033 降到 0.019 / 0.021，网球角度从 25.5° / 19.3° 降到 9.9° / 11.3°。四条轨迹的手臂都完整清楚，网球 seed 101 底边有一小段字样。结果指向 T4a 当前的主要瓶颈是第 0 步目标质量。",
+    "en": "The original-image teacher gave the largest overall gain. Changing only the official head’s target (T4a_off → T4o_off) reduced baseball error from 0.034 / 0.033 to 0.019 / 0.021 and tennis angles from 25.5° / 19.3° to 9.9° / 11.3°. All four arms are complete and clear, with a small text-like mark at the bottom of tennis seed 101. This points to step-0 target quality as the main bottleneck for T4a.",
+    "de": "Die Zielpose aus dem Originalbild brachte insgesamt die größte Verbesserung. Beim offiziellen Kopf senkte allein der Zielwechsel (T4a_off → T4o_off) den Baseball-Fehler von 0,034 / 0,033 auf 0,019 / 0,021 und die Tenniswinkel von 25,5° / 19,3° auf 9,9° / 11,3°. In allen vier Endbildern ist der Arm vollständig und klar zu erkennen. Im Tennis-Seed 101 steht am unteren Rand eine kleine schriftartige Spur. Das spricht dafür, dass die Qualität der Zielpose aus Schritt 0 T4a derzeit am stärksten begrenzt."
+  },
+  "result_dir": "../../1203/kp25d_oracle_20261203_071654_ws2",
+  "batch": "kp25d_oracle_20261203_071654_ws2",
+  "images": [
+    "477320",
+    "430225"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "终图 OpenPose 到源图的匹配遮挡关节误差，按整张画布对角线归一化",
+      "en": "Final OpenPose error to the source for matched occluded joints, normalized by the full canvas diagonal",
+      "de": "OpenPose-Endfehler zugeordneter verdeckter Gelenke zum Quellbild, normiert mit der Diagonale der gesamten Leinwand",
+      "better": "lower",
+      "digits": 3
+    },
+    "hybrik_hidden_to_oracle_deg": {
+      "zh": "终图 HybrIK 遮挡骨到原图老师的 3D 角度（度）",
+      "en": "Final-image HybrIK 3D angle to the original-image teacher for occluded bones (degrees)",
+      "de": "3D-Winkel verdeckter Knochen zwischen HybrIK im Endbild und Zielpose aus dem Originalbild (Grad)",
+      "better": "lower",
+      "digits": 1
+    },
+    "oracle_final_mask_error_diag": {
+      "zh": "终图 OpenPose 到原图 HybrIK 投影的遮挡区误差，按整张画布对角线归一化",
+      "en": "Final OpenPose mask error to the original-image HybrIK projection, normalized by the full canvas diagonal",
+      "de": "OpenPose-Endfehler im Maskenbereich zur HybrIK-Projektion aus dem Originalbild, normiert mit der Diagonale der gesamten Leinwand",
+      "better": "lower",
+      "digits": 3
+    }
+  },
+  "references": {},
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.08500886790801387,
+        "hybrik_hidden_to_oracle_deg": 43.526360321373055,
+        "oracle_final_mask_error_diag": 0.07509238856106146
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "无引导的 SDXL 补图 · readout_pose2d_20261129_063949_ws2",
+        "en": "Unguided SDXL inpainting · readout_pose2d_20261129_063949_ws2",
+        "de": "SDXL-Inpainting ohne Guidance · readout_pose2d_20261129_063949_ws2"
+      }
+    },
+    {
+      "id": "T4a_off",
+      "short": "T4a_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03389202288112125,
+        "hybrik_hidden_to_oracle_deg": 20.502360512245083,
+        "oracle_final_mask_error_diag": 0.09011580454929602
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "第 0 步遮挡输入的 HybrIK 2D 骨架 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586 · readout_pose2d_20261129_063949_ws2",
+        "en": "HybrIK 2D skeleton from the masked step-0 input · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586 · readout_pose2d_20261129_063949_ws2",
+        "de": "HybrIK-2D-Skelett aus der maskierten Eingabe bei Schritt 0 · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586 · readout_pose2d_20261129_063949_ws2"
+      }
+    },
+    {
+      "id": "T4at1_off",
+      "short": "T4at1_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.038455926354567474,
+        "hybrik_hidden_to_oracle_deg": 24.490187304950773,
+        "oracle_final_mask_error_diag": 0.0490227373617143
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "第 0 步遮挡输入的 HybrIK 2D 骨架 · RMS 1/s · 第 5、10、…、50 步 · Σ 1.0 · sx_pose2d_20261202_053142_ws2",
+        "en": "HybrIK 2D skeleton from the masked step-0 input · RMS 1/s · Steps 5, 10, …, 50 · Σ 1.0 · sx_pose2d_20261202_053142_ws2",
+        "de": "HybrIK-2D-Skelett aus der maskierten Eingabe bei Schritt 0 · RMS 1/s · Schritte 5, 10, …, 50 · Σ 1,0 · sx_pose2d_20261202_053142_ws2"
+      }
+    },
+    {
+      "id": "T4a_P2f",
+      "short": "T4a_P2f",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03271518001144324,
+        "hybrik_hidden_to_oracle_deg": 25.480390460173908,
+        "oracle_final_mask_error_diag": 0.0948073435609548
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "第 0 步遮挡输入的 HybrIK 2D 骨架 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586 · readout_pose2d_20261129_063949_ws2",
+        "en": "HybrIK 2D skeleton from the masked step-0 input · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586 · readout_pose2d_20261129_063949_ws2",
+        "de": "HybrIK-2D-Skelett aus der maskierten Eingabe bei Schritt 0 · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586 · readout_pose2d_20261129_063949_ws2"
+      }
+    },
+    {
+      "id": "T4o_off",
+      "short": "T4o_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.019850492321392684,
+        "hybrik_hidden_to_oracle_deg": 15.326012761991631,
+        "oracle_final_mask_error_diag": 0.07229468084788902
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "原图 HybrIK 投影成彩色骨架 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586 · kp25d_oracle_20261203_071654_ws2",
+        "en": "Colour skeleton projected from original-image HybrIK · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586 · kp25d_oracle_20261203_071654_ws2",
+        "de": "Farbig projiziertes Skelett aus dem Originalbild · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586 · kp25d_oracle_20261203_071654_ws2"
+      }
+    },
+    {
+      "id": "K25o",
+      "short": "K25o",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03216291087016852,
+        "hybrik_hidden_to_oracle_deg": 20.068061206888377,
+        "oracle_final_mask_error_diag": 0.08075209357927834
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586 · kp25d_oracle_20261203_071654_ws2",
+        "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586 · kp25d_oracle_20261203_071654_ws2",
+        "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586 · kp25d_oracle_20261203_071654_ws2"
+      }
+    },
+    {
+      "id": "K25ot1",
+      "short": "K25ot1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.02291881307183269,
+        "hybrik_hidden_to_oracle_deg": 19.981748145846517,
+        "oracle_final_mask_error_diag": 0.07417971111122515
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · RMS 1/s · 第 5、10、…、50 步 · Σ 1.0 · kp25d_oracle_20261203_071654_ws2",
+        "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · RMS 1/s · Steps 5, 10, …, 50 · Σ 1.0 · kp25d_oracle_20261203_071654_ws2",
+        "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · RMS 1/s · Schritte 5, 10, …, 50 · Σ 1,0 · kp25d_oracle_20261203_071654_ws2"
+      }
+    },
+    {
+      "id": "T4oRG_off",
+      "short": "T4oRG_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.020566510554169106,
+        "hybrik_hidden_to_oracle_deg": 19.338346384573505,
+        "oracle_final_mask_error_diag": 0.024631859211774354
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "原图 HybrIK 投影成彩色骨架 · 官方 RG · 第 1–50 采样步每步新建 AdamW · lr 0.02 · kp25d_oracle_20261203_071654_ws2",
+        "en": "Colour skeleton projected from original-image HybrIK · Official RG · Fresh AdamW at each sampling step 1–50 · lr 0.02 · kp25d_oracle_20261203_071654_ws2",
+        "de": "Farbig projiziertes Skelett aus dem Originalbild · Offizielles RG · Neuer AdamW je Sampling-Schritt 1–50 · lr 0,02 · kp25d_oracle_20261203_071654_ws2"
+      }
+    },
+    {
+      "id": "K25oRG",
+      "short": "K25oRG",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.056743703100361614,
+        "hybrik_hidden_to_oracle_deg": 27.86719456194905,
+        "oracle_final_mask_error_diag": 0.10916650460727369
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · 官方 RG · 第 1–50 采样步每步新建 AdamW · lr 0.02 · kp25d_oracle_20261203_071654_ws2",
+        "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · Official RG · Fresh AdamW at each sampling step 1–50 · lr 0.02 · kp25d_oracle_20261203_071654_ws2",
+        "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · Offizielles RG · Neuer AdamW je Sampling-Schritt 1–50 · lr 0,02 · kp25d_oracle_20261203_071654_ws2"
+      }
+    },
+    {
+      "id": "O1",
+      "short": "O1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.07798203108864213,
+        "hybrik_hidden_to_oracle_deg": 36.13789545079236,
+        "oracle_final_mask_error_diag": 0.07046831103898274
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4,
+        "oracle_final_mask_error_diag": 4
+      },
+      "desc": {
+        "zh": "第 0 步遮挡输入的 HybrIK 2D 骨架 · 官方 RG · 第 1–50 采样步每步新建 AdamW · lr 0.02 · official_rg_20261123_030107_ws2",
+        "en": "HybrIK 2D skeleton from the masked step-0 input · Official RG · Fresh AdamW at each sampling step 1–50 · lr 0.02 · official_rg_20261123_030107_ws2",
+        "de": "HybrIK-2D-Skelett aus der maskierten Eingabe bei Schritt 0 · Offizielles RG · Neuer AdamW je Sampling-Schritt 1–50 · lr 0,02 · official_rg_20261123_030107_ws2"
+      }
+    }
+  ]
+}

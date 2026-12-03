@@ -16520,6 +16520,1352 @@
       "directionExclusions": [
         "ann_430225/lower_right_region"
       ]
+    },
+    {
+      "id": "kp25d-oracle",
+      "date": "2026-12-03",
+      "reports": [
+        "20261203_kp25d_oracle_ws2"
+      ],
+      "title": {
+        "zh": "kp25d v2 首次引导与原图 HybrIK 老师",
+        "en": "First guidance with kp25d v2 and an original-image HybrIK teacher",
+        "de": "Erste Guidance mit kp25d v2 und HybrIK-Zielpose aus dem Originalbild"
+      },
+      "short": {
+        "zh": "热图 + 深度头首次引导 + 原图老师上限",
+        "en": "First heatmap and depth head guidance + original-image teacher upper bound",
+        "de": "Erste Guidance mit Heatmap- und Tiefenkopf + Oracle aus dem Originalbild"
+      },
+      "scope": {
+        "zh": "2026-12-03 · ws2 · FP32 · 网球 430225、棒球 477320 · Seed 100 / 101",
+        "en": "2026-12-03 · ws2 · FP32 · Tennis 430225 and baseball 477320 · Seeds 100 / 101",
+        "de": "2026-12-03 · ws2 · FP32 · Tennis 430225 und Baseball 477320 · Seeds 100 / 101"
+      },
+      "why": {
+        "zh": "离线遮挡骨误差约 33° 的 kp25d v2 能否引导补图？T4a 的瓶颈有多少来自第 0 步目标？",
+        "en": "Can kp25d v2 guide inpainting despite an offline occluded-bone error of about 33°? How much does the step-0 target limit T4a?",
+        "de": "Kann kp25d v2 bei rund 33° Offline-Fehler für verdeckte Knochen das Inpainting führen? Wie stark begrenzt das Ziel aus Schritt 0 T4a?"
+      },
+      "change": {
+        "zh": "仅用 Spatial。官方头匹配彩色骨架，kp25d v2 匹配 24 个关节的 xy 和深度，框内权重 ×2。比较 RMS 1/s（Σ 0.586 / 1.0）和官方 RG（第 1–50 步，AdamW lr 0.02）。",
+        "en": "Use Spatial alone. The official head matches the colour skeleton and kp25d v2 matches xy and depth for 24 joints with 2× weight inside the mask box. Compare RMS 1/s (Σ 0.586 / 1.0) with official RG (steps 1–50, AdamW lr 0.02).",
+        "de": "Nur Spatial einsetzen. Der offizielle Kopf gleicht das farbige Skelett ab, kp25d v2 die xy-Koordinaten und Tiefe von 24 Gelenken mit doppeltem Gewicht im Maskenrechteck. RMS 1/s (Σ 0,586 / 1,0) und offizielles RG (Schritte 1–50, AdamW lr 0,02) vergleichen."
+      },
+      "look": {
+        "zh": "kp25d 把部分指标推得更低。网球 seed 100 的最低角度是 6.5–6.7°，但可见拍框状圆圈，seed 101 有多余手臂或球拍状物。棒球 seed 100 的 K25o 和 K25ot1 都生成了漂浮的球，手臂没有伸出。按图像完整性和伪影判断，官方头更稳定。",
+        "en": "kp25d brought some scores lower. The lowest tennis seed-100 angles were 6.5–6.7°, with visible racket-like rings. Seed 101 added an extra arm or racket-like object. In baseball seed 100, both K25o and K25ot1 produced a floating ball and failed to extend the arm. The official head was more consistent in arm completeness and artifact control.",
+        "de": "kp25d senkte einzelne Messwerte stärker. Die kleinsten Tenniswinkel für Seed 100 lagen bei 6,5–6,7°, mit sichtbaren Schlägerringen. Bei Seed 101 kam ein zusätzlicher Arm oder ein schlägerartiges Objekt hinzu. Im Baseball-Seed 100 erzeugten K25o und K25ot1 einen schwebenden Ball, ohne den Arm auszustrecken. Der offizielle Kopf lieferte gleichmäßigere Ergebnisse bei der Vollständigkeit des Arms und bei Artefakten."
+      },
+      "numbers": {
+        "zh": "T4a_off → T4o_off：棒球误差 0.034 / 0.033 → 0.019 / 0.021，网球角度 25.5° / 19.3° → 9.9° / 11.3°，四条手臂都完整。kp25d 的网球 seed 100 角度降到 6.5–6.7°，但多出圆圈等伪影。官方 RG 仍有涂鸦。",
+        "en": "T4a_off → T4o_off lowered baseball error from 0.034 / 0.033 to 0.019 / 0.021 and tennis angles from 25.5° / 19.3° to 9.9° / 11.3°. All four arms were complete. kp25d reached 6.5–6.7° for tennis seed 100 with rings and other artifacts. Official RG still produced scribbles.",
+        "de": "T4a_off → T4o_off senkte den Baseball-Fehler von 0,034 / 0,033 auf 0,019 / 0,021 und die Tenniswinkel von 25,5° / 19,3° auf 9,9° / 11,3°. Alle vier Arme waren vollständig. kp25d erreichte im Tennis-Seed 100 6,5–6,7° mit Ringen und anderen Artefakten. Offizielles RG erzeugte weiterhin Kritzeleien."
+      },
+      "next": {
+        "zh": "原图老师提供 oracle 上限。每组只有 2 案例 × 2 seed，结果只说明方向。下一步是从遮挡输入得到更接近原图骨架的第 0 步目标。",
+        "en": "The original-image teacher provides an oracle upper bound. Each group covers two cases and two seeds, so the results indicate a direction. The next step is to estimate a step-0 target closer to the original-image skeleton from the masked input.",
+        "de": "Die Zielpose aus dem Originalbild dient als Oracle-Obergrenze. Zwei Fälle mit je zwei Seeds pro Gruppe erlauben eine erste Tendenz. Als Nächstes soll aus der maskierten Eingabe eine Zielpose für Schritt 0 geschätzt werden, die näher am Skelett des Originalbilds liegt."
+      },
+      "notes": {
+        "zh": "最终误差及 B0 配对差值来自棒球（每组有效 n=2 / 总数 4）。三维方向是两案例的终图 HybrIK 遮挡骨相对原图老师的角度（每组 n=4）。",
+        "en": "Final error and paired B0 differences use baseball (n=2 of 4 per group). The 3D direction column uses final-image HybrIK angles to the original-image teacher on occluded bones in both cases (n=4 per group).",
+        "de": "Endfehler und Differenzen zum gepaarten B0 stammen aus Baseball (n=2 von 4 pro Gruppe). Die 3D-Richtung gibt den Winkel verdeckter HybrIK-Knochen im Endbild zur Zielpose aus dem Originalbild für beide Fälle an (n=4 pro Gruppe)."
+      },
+      "batches": [
+        "kp25d_oracle_20261203_071654_ws2",
+        "readout_pose2d_20261129_063949_ws2",
+        "sx_pose2d_20261202_053142_ws2",
+        "official_rg_20261123_030107_ws2"
+      ],
+      "sources": [
+        {
+          "path": "../20261203_kp25d_oracle_ws2/index.html",
+          "title": {
+            "zh": "kp25d v2 首次引导与原图 HybrIK 老师",
+            "en": "First guidance with kp25d v2 and an original-image HybrIK teacher",
+            "de": "Erste Guidance mit kp25d v2 und HybrIK-Zielpose aus dem Originalbild"
+          }
+        }
+      ],
+      "evidence": [
+        "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv"
+      ],
+      "groups": [
+        {
+          "id": "T4o_off",
+          "code": "T4o_off",
+          "family": 4,
+          "tweaks": {
+            "zh": "原图 HybrIK 投影成彩色骨架 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586",
+            "en": "Colour skeleton projected from original-image HybrIK · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586",
+            "de": "Farbig projiziertes Skelett aus dem Originalbild · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586"
+          },
+          "change": {
+            "zh": "原图 HybrIK 投影成彩色骨架 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586",
+            "en": "Colour skeleton projected from original-image HybrIK · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586",
+            "de": "Farbig projiziertes Skelett aus dem Originalbild · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586"
+          },
+          "assessment": {
+            "zh": "两条都清楚伸臂，手里有球。Seed 100 的球部分被手遮住。",
+            "en": "Both arms extend clearly with a ball in hand. The ball in seed 100 is partly covered by the hand.",
+            "de": "Beide Arme sind klar ausgestreckt und halten einen Ball. In Seed 100 verdeckt die Hand den Ball teilweise."
+          },
+          "modules": [
+            "whole",
+            "oracle-original",
+            "rms",
+            "every-five"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kp25d_oracle_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kp25d_oracle_20261203_071654_ws2",
+              "error": 0.019850492321392684,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "media": "kp25d_oracle_20261203_071654_ws2/T4o_off",
+              "baselineMedia": "kp25d_oracle_20261203_071654_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.01879561305699181,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.03303482757465496,
+                  "angle2d": null,
+                  "angle3d": 18.191578650626397
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.02090537158579356,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.09728192359858741,
+                  "angle2d": null,
+                  "angle3d": 21.903013255228785
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 9.948128076858254
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 11.261331065253085
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "K25o",
+          "code": "K25o",
+          "family": 4,
+          "tweaks": {
+            "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586",
+            "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586",
+            "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586"
+          },
+          "change": {
+            "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · RMS 1/s · 第 5、10、…、50 步 · Σ 0.586",
+            "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · RMS 1/s · Steps 5, 10, …, 50 · Σ 0.586",
+            "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · RMS 1/s · Schritte 5, 10, …, 50 · Σ 0,586"
+          },
+          "assessment": {
+            "zh": "漂浮的球，手臂未伸出 / 清楚伸臂并拿球。",
+            "en": "Floating ball without an extended arm / clear arm extension holding a ball.",
+            "de": "Schwebender Ball ohne ausgestreckten Arm / klar ausgestreckter Arm mit Ball."
+          },
+          "modules": [
+            "whole",
+            "oracle-original",
+            "rms",
+            "every-five",
+            "head-kp25d-v2"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kp25d_oracle_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kp25d_oracle_20261203_071654_ws2",
+              "error": 0.03216291087016852,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "media": "kp25d_oracle_20261203_071654_ws2/K25o",
+              "baselineMedia": "kp25d_oracle_20261203_071654_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.04431899432863972,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.007511446303007048,
+                  "angle2d": null,
+                  "angle3d": 44.483992375056395
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.02000682741169732,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.09818046777268365,
+                  "angle2d": null,
+                  "angle3d": 15.140093142289775
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 6.6637451445216325
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.984414165685703
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "K25ot1",
+          "code": "K25ot1",
+          "family": 4,
+          "tweaks": {
+            "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · RMS 1/s · 第 5、10、…、50 步 · Σ 1.0",
+            "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · RMS 1/s · Steps 5, 10, …, 50 · Σ 1.0",
+            "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · RMS 1/s · Schritte 5, 10, …, 50 · Σ 1,0"
+          },
+          "change": {
+            "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · RMS 1/s · 第 5、10、…、50 步 · Σ 1.0",
+            "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · RMS 1/s · Steps 5, 10, …, 50 · Σ 1.0",
+            "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · RMS 1/s · Schritte 5, 10, …, 50 · Σ 1,0"
+          },
+          "assessment": {
+            "zh": "漂浮的球和深色手套，手臂未伸出 / 伸臂并拿球，臂下仍有深色手套状物。",
+            "en": "Floating ball and dark glove without arm extension / extended arm holding the ball, with a dark glove-like object underneath.",
+            "de": "Schwebender Ball und dunkler Handschuh ohne ausgestreckten Arm / ausgestreckter Arm mit Ball und dunklem handschuhartigem Objekt darunter."
+          },
+          "modules": [
+            "whole",
+            "oracle-original",
+            "rms",
+            "every-five",
+            "head-kp25d-v2"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kp25d_oracle_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kp25d_oracle_20261203_071654_ws2",
+              "error": 0.02291881307183269,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "media": "kp25d_oracle_20261203_071654_ws2/K25ot1",
+              "baselineMedia": "kp25d_oracle_20261203_071654_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.03500751285938909,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.016822927772257676,
+                  "angle2d": null,
+                  "angle3d": 51.84240204450037
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.010830113284276287,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.10735718190010468,
+                  "angle2d": null,
+                  "angle3d": 10.334758696744208
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 6.53470196142803
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 11.215129880713459
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "T4oRG_off",
+          "code": "T4oRG_off",
+          "family": 4,
+          "tweaks": {
+            "zh": "原图 HybrIK 投影成彩色骨架 · 官方 RG · 第 1–50 采样步每步新建 AdamW · lr 0.02",
+            "en": "Colour skeleton projected from original-image HybrIK · Official RG · Fresh AdamW at each sampling step 1–50 · lr 0.02",
+            "de": "Farbig projiziertes Skelett aus dem Originalbild · Offizielles RG · Neuer AdamW je Sampling-Schritt 1–50 · lr 0,02"
+          },
+          "change": {
+            "zh": "原图 HybrIK 投影成彩色骨架 · 官方 RG · 第 1–50 采样步每步新建 AdamW · lr 0.02",
+            "en": "Colour skeleton projected from original-image HybrIK · Official RG · Fresh AdamW at each sampling step 1–50 · lr 0.02",
+            "de": "Farbig projiziertes Skelett aus dem Originalbild · Offizielles RG · Neuer AdamW je Sampling-Schritt 1–50 · lr 0,02"
+          },
+          "assessment": {
+            "zh": "伸臂带手套 / 伸臂周围有大片黑色涂鸦，上方有橙色带字的球棒状物。",
+            "en": "Extended arm with a glove / extended arm with broad black scribbles and an orange bat-like shape with lettering above it.",
+            "de": "Ausgestreckter Arm mit Handschuh / ausgestreckter Arm mit großflächigen schwarzen Kritzeleien und einem orangefarbenen schlägerartigen Objekt mit Schrift darüber."
+          },
+          "modules": [
+            "whole",
+            "oracle-original",
+            "adamw",
+            "one-to-fifty"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kp25d_oracle_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kp25d_oracle_20261203_071654_ws2",
+              "error": 0.020566510554169106,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "media": "kp25d_oracle_20261203_071654_ws2/T4oRG_off",
+              "baselineMedia": "kp25d_oracle_20261203_071654_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.010319099578281121,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.041511341053365645,
+                  "angle2d": null,
+                  "angle3d": 7.961681515969046
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.03081392153005709,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.08737337365432388,
+                  "angle2d": null,
+                  "angle3d": 28.563655513541626
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 12.885253324324447
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 27.9427951844589
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "K25oRG",
+          "code": "K25oRG",
+          "family": 4,
+          "tweaks": {
+            "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · 官方 RG · 第 1–50 采样步每步新建 AdamW · lr 0.02",
+            "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · Official RG · Fresh AdamW at each sampling step 1–50 · lr 0.02",
+            "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · Offizielles RG · Neuer AdamW je Sampling-Schritt 1–50 · lr 0,02"
+          },
+          "change": {
+            "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2 · 官方 RG · 第 1–50 采样步每步新建 AdamW · lr 0.02",
+            "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box · Official RG · Fresh AdamW at each sampling step 1–50 · lr 0.02",
+            "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck · Offizielles RG · Neuer AdamW je Sampling-Schritt 1–50 · lr 0,02"
+          },
+          "assessment": {
+            "zh": "漂浮的球，手臂未伸出 / 清楚伸臂并拿球。",
+            "en": "Floating ball without an extended arm / clear arm extension holding a ball.",
+            "de": "Schwebender Ball ohne ausgestreckten Arm / klar ausgestreckter Arm mit Ball."
+          },
+          "modules": [
+            "whole",
+            "oracle-original",
+            "adamw",
+            "one-to-fifty",
+            "head-kp25d-v2"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kp25d_oracle_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kp25d_oracle_20261203_071654_ws2",
+              "error": 0.056743703100361614,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "media": "kp25d_oracle_20261203_071654_ws2/K25oRG",
+              "baselineMedia": "kp25d_oracle_20261203_071654_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kp25d_oracle_20261203_071654_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.09553747797351171,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.04370703734186494,
+                  "angle2d": null,
+                  "angle3d": 72.61321898959389
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.01794992822721151,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.10023736695716945,
+                  "angle2d": null,
+                  "angle3d": 14.376127511005066
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.359016420712715
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 11.120415326484519
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "figures": {
+        "finalOverview": true,
+        "final": [
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/T4a_off/ann_477320_arm/runs/T4a_fixed_every5_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25ot1_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4oRG_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4oRG_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25oRG",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25oRG_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/T4a_off/ann_477320_arm/runs/T4a_fixed_every5_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25ot1_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4oRG_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4oRG_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25oRG",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25oRG_seed101/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/T4a_off/ann_430225_lower_right_region/runs/T4a_fixed_every5_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25ot1_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4oRG_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4oRG_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25oRG",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25oRG_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/references/T4a_off/ann_430225_lower_right_region/runs/T4a_fixed_every5_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25ot1_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4oRG_off",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4oRG_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25oRG",
+                "path": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25oRG_seed101/final_composited.jpg"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kn-teacher",
+      "date": "2026-12-03",
+      "reports": [
+        "20261203_kn_teacher_ws2"
+      ],
+      "title": {
+        "zh": "kp25d 早期读数 + NRDF 拟合老师（KN）",
+        "en": "Early kp25d readouts + NRDF-fitted teacher (KN)",
+        "de": "Frühe kp25d-Auslesungen + NRDF-angepasste Zielpose (KN)"
+      },
+      "short": "KN",
+      "scope": {
+        "zh": "网球 430225、棒球 477320 · seed 100 / 101 · ws2 · FP32 · 新跑 20 条，复用 20 条",
+        "en": "Tennis 430225 and baseball 477320 · seeds 100 / 101 · ws2 · FP32 · 20 new runs, 20 reused",
+        "de": "Tennis 430225 und Baseball 477320 · Seeds 100 / 101 · ws2 · FP32 · 20 neue und 20 wiederverwendete Läufe"
+      },
+      "why": {
+        "zh": "能否用生成早期的 kp25d 读数建一个固定老师，并用它引导 T4a 和 D0？",
+        "en": "Can early kp25d readouts supply a fixed teacher for T4a and D0?",
+        "de": "Lässt sich aus frühen kp25d-Auslesungen eine feste Zielpose für T4a und D0 gewinnen?"
+      },
+      "change": {
+        "zh": "在 T4a / D0 上替换固定目标，比较官方头与 kp25d Spatial、HybrIK 与 kp25d Direct，并测试仅 kp25d Direct。",
+        "en": "Replace the fixed target in T4a and D0. Compare the official head and kp25d for Spatial, HybrIK and kp25d for Direct, and test kp25d Direct alone.",
+        "de": "Das feste Ziel in T4a und D0 austauschen. Den offiziellen Kopf und kp25d für Spatial vergleichen, HybrIK und kp25d für Direct vergleichen und kp25d Direct allein testen."
+      },
+      "look": {
+        "zh": "KN 老师更差，棒球有些指标仍优于 T4a_off。KN_off 把投球臂伸出，原图老师误差降到 0.014 / 0.027（T4a_off 为 0.034 / 0.039），却多画了一只手套。终图能看出这个关节指标漏掉的错误。",
+        "en": "Several KN runs improved the baseball metric over T4a_off despite the worse teacher. KN_off extended the throwing arm and lowered the original-image teacher error to 0.014 / 0.027 from 0.034 / 0.039, while adding a glove. The final images expose an error the joint metric misses.",
+        "de": "Mehrere KN-Läufe verbesserten trotz der schlechteren Zielpose die Baseball-Metrik gegenüber T4a_off. KN_off streckte den Wurfarm und senkte den Fehler zur Zielpose aus dem Originalbild von 0,034 / 0,039 auf 0,014 / 0,027, erzeugte dabei aber einen zusätzlichen Handschuh. Die Endbilder zeigen diesen Fehler, den die Gelenkmetrik übersieht."
+      },
+      "numbers": {
+        "zh": "KN 老师的遮挡骨误差比黑框 HybrIK 高约 20–24°。棒球 KN_off 的原图老师误差为 0.014 / 0.027（T4a_off 为 0.034 / 0.039），终图仍多出手套。网球 KN_off 遮挡骨角度为 15.0 / 10.8°（T4a_off 为 25.5 / 19.3°）。KN_Dk 接近 B0，kp25d Direct 的平均单步损失仅降约 4–7%。",
+        "en": "KN added about 20–24° of teacher error over raw black-input HybrIK. In baseball, KN_off lowered the original-image teacher error from T4a_off’s 0.034 / 0.039 to 0.014 / 0.027 and added a glove. In tennis, KN_off lowered the occluded-bone angle from T4a_off’s 25.5 / 19.3° to 15.0 / 10.8°. KN_Dk resembled B0. kp25d Direct reduced loss per update by about 4–7% on average.",
+        "de": "Der Winkelfehler der KN-Zielpose lag rund 20–24° über HybrIK direkt auf dem maskierten Bild. Im Baseball senkte KN_off den Fehler zur Zielpose aus dem Originalbild von 0,034 / 0,039 bei T4a_off auf 0,014 / 0,027 und erzeugte einen zusätzlichen Handschuh. Im Tennis senkte KN_off den Winkel verdeckter Knochen von 25,5 / 19,3° bei T4a_off auf 15,0 / 10,8°. KN_Dk ähnelte B0. Bei kp25d Direct sank der Verlust je Aktualisierung im Mittel um etwa 4–7 %."
+      },
+      "next": {
+        "zh": "每组只有 2 案例 × 2 seed，结果只提供方向。下一步可直接试黑框 HybrIK 读数作为老师，省去 NRDF。",
+        "en": "Each group covers only two cases and two seeds, so the results indicate a trend. A next test could use raw black-input HybrIK as the teacher with no NRDF fit.",
+        "de": "Jede Gruppe umfasst nur zwei Fälle und zwei Seeds. Die Ergebnisse zeigen daher eine Tendenz. Ein nächster Versuch könnte HybrIK direkt auf dem maskierten Bild als Zielpose verwenden und die NRDF-Anpassung weglassen."
+      },
+      "notes": {
+        "zh": "组表的最终误差及 B0 配对差值使用棒球源姿态误差（final_mask_error_diag，每组有效 n=2 / 总数 4）。三维方向用两个案例的终图 HybrIK 遮挡骨相对原图老师的角度（每组 n=4）。",
+        "en": "The group table uses baseball source-pose error (final_mask_error_diag, n=2 of 4 per group) for final error and paired B0 differences. The 3D direction uses final-image HybrIK occluded-bone angles to the original-image teacher for both cases (n=4 per group).",
+        "de": "Die Gruppentabelle verwendet für den Endfehler und die Differenz zum gepaarten B0 den Baseball-Fehler zur Quellpose (final_mask_error_diag, n=2 von 4 pro Gruppe). Die 3D-Richtung verwendet für beide Fälle den Winkel verdeckter HybrIK-Knochen im Endbild zur Zielpose aus dem Originalbild (n=4 pro Gruppe)."
+      },
+      "batches": [
+        "sx_pose2d_20261202_053142_ws2",
+        "kn_teacher_20261203_090459_ws2",
+        "kp25d_oracle_20261203_071654_ws2"
+      ],
+      "sources": [
+        {
+          "path": "../20261203_kn_teacher_ws2/index.html",
+          "title": {
+            "zh": "kp25d 早期读数 + NRDF 拟合老师（KN）",
+            "en": "Early kp25d readouts + NRDF-fitted teacher (KN)",
+            "de": "Frühe kp25d-Auslesungen + NRDF-angepasste Zielpose (KN)"
+          }
+        }
+      ],
+      "evidence": [
+        "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+        "../../1203/kn_teacher_20261203_090459_ws2/teacher_check.csv",
+        "../../1203/kn_teacher_20261203_090459_ws2/analysis/direct_steps.csv"
+      ],
+      "groups": [
+        {
+          "id": "KN_off",
+          "code": "KN_off",
+          "family": 4,
+          "tweaks": {
+            "zh": "官方头对齐 KN 骨架图",
+            "en": "Official head matches the KN skeleton image",
+            "de": "Offizieller Kopf gleicht das KN-Skelettbild ab"
+          },
+          "change": {
+            "zh": "官方头对齐 KN 骨架图",
+            "en": "Official head matches the KN skeleton image",
+            "de": "Offizieller Kopf gleicht das KN-Skelettbild ab"
+          },
+          "assessment": {
+            "zh": "两条都伸臂，末端多出类似棕色手套的物体。原有手套在另一只手上。",
+            "en": "Both runs extend the arm and add a brown glove-like object at its end. The other hand already wears a glove.",
+            "de": "Beide Läufe strecken den Arm und erzeugen am Ende ein braunes, handschuhähnliches Objekt. Die andere Hand trägt bereits einen Handschuh."
+          },
+          "modules": [
+            "teacher-kn",
+            "every-five",
+            "whole",
+            "rms"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kn_teacher_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kn_teacher_20261203_090459_ws2",
+              "error": 0.01527345783184365,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "media": "kn_teacher_20261203_090459_ws2/KN_off",
+              "baselineMedia": "kn_teacher_20261203_090459_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.009427248581584759,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.04240319205006201,
+                  "angle2d": null,
+                  "angle3d": 20.644278155696924
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.02111966708210254,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.09706762810227842,
+                  "angle2d": null,
+                  "angle3d": 33.861582588924406
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 14.967098829561333
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 10.84380146474314
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "KN_k25",
+          "code": "KN_k25",
+          "family": 4,
+          "tweaks": {
+            "zh": "kp25d_v2_loss 对齐 KN 关节的 xy 和深度",
+            "en": "kp25d_v2_loss matches KN joint xy and depth",
+            "de": "kp25d_v2_loss gleicht xy und Tiefe der KN-Gelenke ab"
+          },
+          "change": {
+            "zh": "kp25d_v2_loss 对齐 KN 关节的 xy 和深度",
+            "en": "kp25d_v2_loss matches KN joint xy and depth",
+            "de": "kp25d_v2_loss gleicht xy und Tiefe der KN-Gelenke ab"
+          },
+          "assessment": {
+            "zh": "Seed 100 多出一块写字的牌子。",
+            "en": "Seed 100 adds a sign with lettering.",
+            "de": "Seed 100 erzeugt ein zusätzliches Schild mit Schrift."
+          },
+          "modules": [
+            "teacher-kn",
+            "every-five",
+            "whole",
+            "rms",
+            "head-kp25d-v2"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kn_teacher_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kn_teacher_20261203_090459_ws2",
+              "error": 0.024716423938476187,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "media": "kn_teacher_20261203_090459_ws2/KN_k25",
+              "baselineMedia": "kn_teacher_20261203_090459_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.009941171216903317,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.041889269414743455,
+                  "angle2d": null,
+                  "angle3d": 24.689498141522506
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.03949167666004906,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.0786956185243319,
+                  "angle2d": null,
+                  "angle3d": 26.60200090631323
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 43.21878919688307
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 11.22184064761891
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "KN_D0",
+          "code": "KN_D0",
+          "family": 6,
+          "tweaks": {
+            "zh": "官方头对齐 KN 骨架图 · HybrIK Direct · KN 遮挡旋转（21 个身体旋转的 D0 实现）",
+            "en": "Official head matches the KN skeleton image · HybrIK Direct · KN occluded rotations (D0 implementation with 21 body rotations)",
+            "de": "Offizieller Kopf gleicht das KN-Skelettbild ab · HybrIK Direct · verdeckte KN-Rotationen (D0-Implementierung mit 21 Körperrotationen)"
+          },
+          "change": {
+            "zh": "官方头对齐 KN 骨架图 · HybrIK Direct · KN 遮挡旋转（21 个身体旋转的 D0 实现）",
+            "en": "Official head matches the KN skeleton image · HybrIK Direct · KN occluded rotations (D0 implementation with 21 body rotations)",
+            "de": "Offizieller Kopf gleicht das KN-Skelettbild ab · HybrIK Direct · verdeckte KN-Rotationen (D0-Implementierung mit 21 Körperrotationen)"
+          },
+          "assessment": {
+            "zh": "投球臂伸出，末端呈手套状。",
+            "en": "The throwing arm extends and ends in a glove-like shape.",
+            "de": "Der Wurfarm ist ausgestreckt und endet in einer handschuhähnlichen Form."
+          },
+          "modules": [
+            "teacher-kn",
+            "every-five",
+            "whole",
+            "rms",
+            "direct-fixed"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kn_teacher_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kn_teacher_20261203_090459_ws2",
+              "error": 0.017833663576055613,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "media": "kn_teacher_20261203_090459_ws2/KN_D0",
+              "baselineMedia": "kn_teacher_20261203_090459_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.015246327563163289,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.03658411306848348,
+                  "angle2d": null,
+                  "angle3d": 34.38492325129272
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.020420999588947938,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.09776629559543303,
+                  "angle2d": null,
+                  "angle3d": 36.0315089695211
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 10.671823727378934
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 15.40210315491267
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "KN_D0k",
+          "code": "KN_D0k",
+          "family": 6,
+          "tweaks": {
+            "zh": "官方头对齐 KN 骨架图 · kp25d Direct · 当前 latent 的被遮挡关节 xy 和深度对齐 KN",
+            "en": "Official head matches the KN skeleton image · kp25d Direct · match occluded joint xy and depth from the current latent to KN",
+            "de": "Offizieller Kopf gleicht das KN-Skelettbild ab · kp25d Direct · xy und Tiefe verdeckter Gelenke aus dem aktuellen Latent an KN angleichen"
+          },
+          "change": {
+            "zh": "官方头对齐 KN 骨架图 · kp25d Direct · 当前 latent 的被遮挡关节 xy 和深度对齐 KN",
+            "en": "Official head matches the KN skeleton image · kp25d Direct · match occluded joint xy and depth from the current latent to KN",
+            "de": "Offizieller Kopf gleicht das KN-Skelettbild ab · kp25d Direct · xy und Tiefe verdeckter Gelenke aus dem aktuellen Latent an KN angleichen"
+          },
+          "assessment": {
+            "zh": "投球臂伸出，末端呈手套状。",
+            "en": "The throwing arm extends and ends in a glove-like shape.",
+            "de": "Der Wurfarm ist ausgestreckt und endet in einer handschuhähnlichen Form."
+          },
+          "modules": [
+            "teacher-kn",
+            "every-five",
+            "whole",
+            "rms",
+            "direct-kp25d",
+            "head-kp25d-v2"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kn_teacher_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kn_teacher_20261203_090459_ws2",
+              "error": 0.019962563842022704,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "media": "kn_teacher_20261203_090459_ws2/KN_D0k",
+              "baselineMedia": "kn_teacher_20261203_090459_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.020711521393217233,
+                  "baseline": 0.05183044063164677,
+                  "delta": -0.031118919238429535,
+                  "angle2d": null,
+                  "angle3d": 18.486083785446127
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.01921360629082817,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.09897368889355279,
+                  "angle2d": null,
+                  "angle3d": 44.98633698700742
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 18.781087700730847
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.853477354175189
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "KN_Dk",
+          "code": "KN_Dk",
+          "family": 7,
+          "tweaks": {
+            "zh": "kp25d Direct · 当前 latent 的被遮挡关节 xy 和深度对齐 KN",
+            "en": "kp25d Direct · match occluded joint xy and depth from the current latent to KN",
+            "de": "kp25d Direct · xy und Tiefe verdeckter Gelenke aus dem aktuellen Latent an KN angleichen"
+          },
+          "change": {
+            "zh": "kp25d Direct · 当前 latent 的被遮挡关节 xy 和深度对齐 KN",
+            "en": "kp25d Direct · match occluded joint xy and depth from the current latent to KN",
+            "de": "kp25d Direct · xy und Tiefe verdeckter Gelenke aus dem aktuellen Latent an KN angleichen"
+          },
+          "assessment": {
+            "zh": "两条在投球臂的位置都只留下漂浮的球。B0 同样没有伸出的投球臂，seed 100 仍可见收在身边的手。",
+            "en": "A floating ball occupies the throwing-arm region in both runs. B0 also lacks an extended throwing arm, with a tucked hand still visible in seed 100.",
+            "de": "In beiden Läufen schwebt ein Ball im Bereich des Wurfarms. Auch bei B0 fehlt der ausgestreckte Wurfarm. In Seed 100 ist dort noch die angezogene Hand sichtbar."
+          },
+          "modules": [
+            "teacher-kn",
+            "every-five",
+            "direct-kp25d",
+            "head-kp25d-v2"
+          ],
+          "results": [
+            {
+              "report": "../20261203_kn_teacher_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "kn_teacher_20261203_090459_ws2",
+              "error": 0.11855130901554792,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "media": "kn_teacher_20261203_090459_ws2/KN_Dk",
+              "baselineMedia": "kn_teacher_20261203_090459_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1203/kn_teacher_20261203_090459_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.11942274166431707,
+                  "baseline": 0.05183044063164677,
+                  "delta": 0.0675923010326703,
+                  "angle2d": null,
+                  "angle3d": 79.09574783635767
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.11767987636677876,
+                  "baseline": 0.11818729518438097,
+                  "delta": -0.0005074188176022038,
+                  "angle2d": null,
+                  "angle3d": 83.68558851600102
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 16.23070623720354
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 17.363262736588176
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "figures": {
+        "finalOverview": true,
+        "final": [
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4a_off/ann_477320_arm/runs/T4a_fixed_every5_seed100/final_composited.jpg"
+              },
+              {
+                "label": "D0t1_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/D0t1_off/ann_477320_arm/runs/D0t1_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_k25",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_k25_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0k",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0k_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_Dk",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_Dk_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4o_off/ann_477320_arm/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/K25ot1/ann_477320_arm/runs/K25ot1_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4a_off/ann_477320_arm/runs/T4a_fixed_every5_seed101/final_composited.jpg"
+              },
+              {
+                "label": "D0t1_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/D0t1_off/ann_477320_arm/runs/D0t1_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_k25",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_k25_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0k",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0k_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_Dk",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_Dk_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4o_off/ann_477320_arm/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/K25ot1/ann_477320_arm/runs/K25ot1_seed101/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4a_off/ann_430225_lower_right_region/runs/T4a_fixed_every5_seed100/final_composited.jpg"
+              },
+              {
+                "label": "D0t1_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/D0t1_off/ann_430225_lower_right_region/runs/D0t1_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_k25",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_k25_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0k",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0k_seed100/final_composited.jpg"
+              },
+              {
+                "label": "KN_Dk",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_Dk_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4o_off/ann_430225_lower_right_region/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/K25ot1/ann_430225_lower_right_region/runs/K25ot1_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4a_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4a_off/ann_430225_lower_right_region/runs/T4a_fixed_every5_seed101/final_composited.jpg"
+              },
+              {
+                "label": "D0t1_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/D0t1_off/ann_430225_lower_right_region/runs/D0t1_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_k25",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_k25_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_D0k",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0k_seed101/final_composited.jpg"
+              },
+              {
+                "label": "KN_Dk",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_Dk_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/T4o_off/ann_430225_lower_right_region/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25ot1",
+                "path": "../../1203/kn_teacher_20261203_090459_ws2/references/K25ot1/ann_430225_lower_right_region/runs/K25ot1_seed101/final_composited.jpg"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "hubLink": "../index.html",
@@ -16966,6 +18312,32 @@
             "en": "Stitch the pose, then update only occluded rotations. Take occluded rotations from the current preview and the remaining rotations, root orientation, body shape and camera from the step-0 input.",
             "de": "Pose kombinieren, dann nur verdeckte Rotationen aktualisieren. Verdeckte Rotationen stammen aus der aktuellen Vorschau. Übrige Rotationen, Wurzelausrichtung, Körperform und Kamera stammen aus dem Eingabebild bei Schritt 0."
           }
+        },
+        {
+          "id": "oracle-original",
+          "label": {
+            "zh": "原图 HybrIK 老师",
+            "en": "Original-image HybrIK teacher",
+            "de": "HybrIK-Zielpose aus dem Originalbild"
+          },
+          "description": {
+            "zh": "用无遮挡原图的 HybrIK 骨架上限作为固定 Spatial 目标。",
+            "en": "Use the unmasked original’s HybrIK skeleton as a fixed oracle Spatial target.",
+            "de": "Das HybrIK-Skelett aus dem unmaskierten Originalbild dient als festes Spatial-Oracle-Ziel."
+          }
+        },
+        {
+          "id": "teacher-kn",
+          "label": {
+            "zh": "kp25d 早期读数 + NRDF 拟合老师（KN）",
+            "en": "Early kp25d readouts + NRDF-fitted teacher (KN)",
+            "de": "Frühe kp25d-Auslesungen + NRDF-angepasste Zielpose (KN)"
+          },
+          "description": {
+            "zh": "构建 KN 只用黑框输入和 B0 早期读数。原图 HybrIK 老师用于评估 KN 和终图。",
+            "en": "KN is built from the black-masked input and early B0 readouts. The original-image HybrIK teacher is used to evaluate KN and the final images.",
+            "de": "KN entsteht aus dem schwarz maskierten Eingabebild und frühen B0-Auslesungen. Die HybrIK-Zielpose aus dem Originalbild dient zur Bewertung von KN und den Endbildern."
+          }
         }
       ]
     },
@@ -17147,6 +18519,15 @@
             "zh": "同一 latent 上分别归一化 Spatial 与 Direct 梯度，按五段 3D 权重合成，无线搜索。",
             "en": "Normalize the Spatial and Direct gradients at the same latent and combine with a five-stage 3D weighting and no line search.",
             "de": "Spatial- und Direct-Gradienten am selben Latent normieren und mit fünfstufigem 3D-Gewicht ohne Liniensuche kombinieren."
+          }
+        },
+        {
+          "id": "direct-kp25d",
+          "label": "kp25d Direct",
+          "description": {
+            "zh": "kp25d Direct · 当前 latent 的被遮挡关节 xy 和深度对齐 KN",
+            "en": "kp25d Direct · match occluded joint xy and depth from the current latent to KN",
+            "de": "kp25d Direct · xy und Tiefe verdeckter Gelenke aus dem aktuellen Latent an KN angleichen"
           }
         }
       ]
@@ -17489,6 +18870,15 @@
             "zh": "100% 全黑（mask 全 1，等价于只看加噪图）",
             "en": "100% full black (mask all ones, so only the noised image carries image information)",
             "de": "100 % ganz schwarz (Maske überall 1, damit stammen die Bildinformationen allein aus dem verrauschten Bild)"
+          }
+        },
+        {
+          "id": "head-kp25d-v2",
+          "label": "kp25d v2",
+          "description": {
+            "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2",
+            "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box",
+            "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck"
           }
         }
       ]
@@ -18493,6 +19883,66 @@
         },
         "links": [
           "d0-pose2d"
+        ]
+      },
+      {
+        "stage": {
+          "zh": "热图 + 深度头首次引导 + 原图老师上限",
+          "en": "First heatmap and depth head guidance + original-image teacher upper bound",
+          "de": "Erste Guidance mit Heatmap- und Tiefenkopf + Oracle aus dem Originalbild"
+        },
+        "problem": {
+          "zh": "离线遮挡骨误差约 33° 的 kp25d v2 能否引导补图？T4a 的瓶颈有多少来自第 0 步目标？",
+          "en": "Can kp25d v2 guide inpainting despite an offline occluded-bone error of about 33°? How much does the step-0 target limit T4a?",
+          "de": "Kann kp25d v2 bei rund 33° Offline-Fehler für verdeckte Knochen das Inpainting führen? Wie stark begrenzt das Ziel aus Schritt 0 T4a?"
+        },
+        "idea": {
+          "zh": "从无遮挡原图读 HybrIK 3D 骨架，作为固定 Spatial 老师的 oracle 上限。",
+          "en": "Use a fixed HybrIK 3D skeleton read from the unmasked original as the oracle Spatial target.",
+          "de": "Das aus dem unmaskierten Originalbild ausgelesene 3D-HybrIK-Skelett dient als festes Spatial-Oracle-Ziel."
+        },
+        "plan": {
+          "zh": "仅用 Spatial。官方头匹配彩色骨架，kp25d v2 匹配 24 个关节的 xy 和深度，框内权重 ×2。比较 RMS 1/s（Σ 0.586 / 1.0）和官方 RG（第 1–50 步，AdamW lr 0.02）。",
+          "en": "Use Spatial alone. The official head matches the colour skeleton and kp25d v2 matches xy and depth for 24 joints with 2× weight inside the mask box. Compare RMS 1/s (Σ 0.586 / 1.0) with official RG (steps 1–50, AdamW lr 0.02).",
+          "de": "Nur Spatial einsetzen. Der offizielle Kopf gleicht das farbige Skelett ab, kp25d v2 die xy-Koordinaten und Tiefe von 24 Gelenken mit doppeltem Gewicht im Maskenrechteck. RMS 1/s (Σ 0,586 / 1,0) und offizielles RG (Schritte 1–50, AdamW lr 0,02) vergleichen."
+        },
+        "outcome": {
+          "zh": "T4a_off → T4o_off：棒球误差 0.034 / 0.033 → 0.019 / 0.021，网球角度 25.5° / 19.3° → 9.9° / 11.3°，四条手臂都完整。kp25d 的网球 seed 100 角度降到 6.5–6.7°，但多出圆圈等伪影。官方 RG 仍有涂鸦。",
+          "en": "T4a_off → T4o_off lowered baseball error from 0.034 / 0.033 to 0.019 / 0.021 and tennis angles from 25.5° / 19.3° to 9.9° / 11.3°. All four arms were complete. kp25d reached 6.5–6.7° for tennis seed 100 with rings and other artifacts. Official RG still produced scribbles.",
+          "de": "T4a_off → T4o_off senkte den Baseball-Fehler von 0,034 / 0,033 auf 0,019 / 0,021 und die Tenniswinkel von 25,5° / 19,3° auf 9,9° / 11,3°. Alle vier Arme waren vollständig. kp25d erreichte im Tennis-Seed 100 6,5–6,7° mit Ringen und anderen Artefakten. Offizielles RG erzeugte weiterhin Kritzeleien."
+        },
+        "links": [
+          "kp25d-oracle"
+        ]
+      },
+      {
+        "stage": {
+          "zh": "kp25d 早期读数 + NRDF 拟合老师（KN）",
+          "en": "Early kp25d readouts + NRDF-fitted teacher (KN)",
+          "de": "Frühe kp25d-Auslesungen + NRDF-angepasste Zielpose (KN)"
+        },
+        "problem": {
+          "zh": "能否用生成早期的 kp25d 读数建一个固定老师，并用它引导 T4a 和 D0？",
+          "en": "Can early kp25d readouts supply a fixed teacher for T4a and D0?",
+          "de": "Lässt sich aus frühen kp25d-Auslesungen eine feste Zielpose für T4a und D0 gewinnen?"
+        },
+        "idea": {
+          "zh": "用 B0 第 1–5 步 kp25d 读被遮挡关节，拼接黑框 HybrIK 的可见关节，用 SMPL + NRDF 拟合固定老师 KN。",
+          "en": "Combine occluded joint readouts from B0 steps 1–5 with visible joints from black-input HybrIK and fit the fixed KN teacher with SMPL + NRDF.",
+          "de": "Verdeckte Gelenke aus B0-Schritt 1–5 mit sichtbaren HybrIK-Gelenken aus dem maskierten Bild zusammenführen und mit SMPL + NRDF zur festen KN-Zielpose anpassen."
+        },
+        "plan": {
+          "zh": "在 T4a / D0 上替换固定目标，比较官方头与 kp25d Spatial、HybrIK 与 kp25d Direct，并测试仅 kp25d Direct。",
+          "en": "Replace the fixed target in T4a and D0. Compare the official head and kp25d for Spatial, HybrIK and kp25d for Direct, and test kp25d Direct alone.",
+          "de": "Das feste Ziel in T4a und D0 austauschen. Den offiziellen Kopf und kp25d für Spatial vergleichen, HybrIK und kp25d für Direct vergleichen und kp25d Direct allein testen."
+        },
+        "outcome": {
+          "zh": "KN 老师的遮挡骨误差比黑框 HybrIK 高约 20–24°。棒球 KN_off 的原图老师误差为 0.014 / 0.027（T4a_off 为 0.034 / 0.039），终图仍多出手套。网球 KN_off 遮挡骨角度为 15.0 / 10.8°（T4a_off 为 25.5 / 19.3°）。KN_Dk 接近 B0，kp25d Direct 的平均单步损失仅降约 4–7%。",
+          "en": "KN added about 20–24° of teacher error over raw black-input HybrIK. In baseball, KN_off lowered the original-image teacher error from T4a_off’s 0.034 / 0.039 to 0.014 / 0.027 and added a glove. In tennis, KN_off lowered the occluded-bone angle from T4a_off’s 25.5 / 19.3° to 15.0 / 10.8°. KN_Dk resembled B0. kp25d Direct reduced loss per update by about 4–7% on average.",
+          "de": "Der Winkelfehler der KN-Zielpose lag rund 20–24° über HybrIK direkt auf dem maskierten Bild. Im Baseball senkte KN_off den Fehler zur Zielpose aus dem Originalbild von 0,034 / 0,039 bei T4a_off auf 0,014 / 0,027 und erzeugte einen zusätzlichen Handschuh. Im Tennis senkte KN_off den Winkel verdeckter Knochen von 25,5 / 19,3° bei T4a_off auf 15,0 / 10,8°. KN_Dk ähnelte B0. Bei kp25d Direct sank der Verlust je Aktualisierung im Mittel um etwa 4–7 %."
+        },
+        "links": [
+          "kn-teacher"
         ]
       }
     ],

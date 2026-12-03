@@ -55260,5 +55260,221 @@
       "final": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage44/ann_477320_arm/runs/P2sxt1_P2f_seed101/final_composited.jpg",
       "gif": "../../1202/sx_pose2d_20261202_053142_ws2/outputs/stage44/ann_477320_arm/gifs/P2sxt1_P2f_seed101_full.webp"
     }
+  },
+  "kp25d_oracle_20261203_071654_ws2/B0": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_477320_arm/gifs/B0_sdxl_baseline_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_477320_arm/gifs/B0_sdxl_baseline_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed101_full.webp"
+    }
+  },
+  "kp25d_oracle_20261203_071654_ws2/T4o_off": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4o_off_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/T4o_off_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4o_off_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/T4o_off_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4o_off_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/T4o_off_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4o_off_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/T4o_off_seed101_full.webp"
+    }
+  },
+  "kp25d_oracle_20261203_071654_ws2/K25o": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25o_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/K25o_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25o_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/K25o_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25o_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/K25o_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25o_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/K25o_seed101_full.webp"
+    }
+  },
+  "kp25d_oracle_20261203_071654_ws2/K25ot1": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25ot1_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/K25ot1_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25ot1_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/K25ot1_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25ot1_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/K25ot1_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25ot1_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/K25ot1_seed101_full.webp"
+    }
+  },
+  "kp25d_oracle_20261203_071654_ws2/T4oRG_off": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4oRG_off_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/T4oRG_off_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/T4oRG_off_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/T4oRG_off_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4oRG_off_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/T4oRG_off_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/T4oRG_off_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/T4oRG_off_seed101_full.webp"
+    }
+  },
+  "kp25d_oracle_20261203_071654_ws2/K25oRG": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25oRG_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/K25oRG_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/runs/K25oRG_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_477320_arm/gifs/K25oRG_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25oRG_seed100/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/K25oRG_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/runs/K25oRG_seed101/final_composited.jpg",
+      "gif": "../../1203/kp25d_oracle_20261203_071654_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/K25oRG_seed101_full.webp"
+    }
+  },
+  "kn_teacher_20261203_090459_ws2/B0": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_477320_arm/gifs/B0_sdxl_baseline_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_477320_arm/gifs/B0_sdxl_baseline_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/gifs/B0_sdxl_baseline_seed101_full.webp"
+    }
+  },
+  "kn_teacher_20261203_090459_ws2/KN_off": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_off_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_off_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_off_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_off_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_off_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_off_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_off_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_off_seed101_full.webp"
+    }
+  },
+  "kn_teacher_20261203_090459_ws2/KN_k25": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_k25_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_k25_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_k25_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_k25_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_k25_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_k25_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_k25_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_k25_seed101_full.webp"
+    }
+  },
+  "kn_teacher_20261203_090459_ws2/KN_D0": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_D0_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_D0_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_D0_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_D0_seed101_full.webp"
+    }
+  },
+  "kn_teacher_20261203_090459_ws2/KN_D0k": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0k_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_D0k_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_D0k_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_D0k_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0k_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_D0k_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_D0k_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_D0k_seed101_full.webp"
+    }
+  },
+  "kn_teacher_20261203_090459_ws2/KN_Dk": {
+    "ann_477320/arm|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_Dk_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_Dk_seed100_full.webp"
+    },
+    "ann_477320/arm|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/runs/KN_Dk_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_477320_arm/gifs/KN_Dk_seed101_full.webp"
+    },
+    "ann_430225/lower_right_region|100": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_Dk_seed100/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_Dk_seed100_full.webp"
+    },
+    "ann_430225/lower_right_region|101": {
+      "final": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/runs/KN_Dk_seed101/final_composited.jpg",
+      "gif": "../../1203/kn_teacher_20261203_090459_ws2/outputs/stage1/ann_430225_lower_right_region/gifs/KN_Dk_seed101_full.webp"
+    }
   }
 }

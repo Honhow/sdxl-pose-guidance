@@ -1,0 +1,230 @@
+{
+  "id": "20261203_kn_teacher_ws2",
+  "experiment": "20261203_kn_teacher",
+  "date": "2026-12-03",
+  "status": "final",
+  "title": {
+    "zh": "kp25d 早期读数 + NRDF 拟合老师（KN）",
+    "en": "Early kp25d readouts + NRDF-fitted teacher (KN)",
+    "de": "Frühe kp25d-Auslesungen + NRDF-angepasste Zielpose (KN)"
+  },
+  "question": {
+    "zh": "能否用生成早期的 kp25d 读数建一个固定老师，并用它引导 T4a 和 D0？",
+    "en": "Can early kp25d readouts supply a fixed teacher for T4a and D0?",
+    "de": "Lässt sich aus frühen kp25d-Auslesungen eine feste Zielpose für T4a und D0 gewinnen?"
+  },
+  "conclusion": {
+    "zh": "本实验的 kp25d 早期读数不足以建老师。第 1–5 步没有读对被遮挡肢体，KN 比黑框 HybrIK 多约 20–24° 的误差。上一批 kp25d 在成图上可以读准，这次在早期 latent 上失准。",
+    "en": "The early kp25d readouts did not provide a usable teacher in this experiment. Readouts at steps 1–5 misplaced occluded limbs, and KN added about 20–24° of error over raw black-input HybrIK. kp25d could read the finished images accurately in the previous batch and failed on the early latents here.",
+    "de": "Die frühen kp25d-Auslesungen lieferten in diesem Experiment keine brauchbare Zielpose. In Schritt 1–5 wurden verdeckte Gliedmaßen falsch lokalisiert. KN lag rund 20–24° über HybrIK direkt auf dem maskierten Bild. Im früheren Batch konnte kp25d fertige Bilder präzise auslesen. Hier gelang das in frühen Latents nicht."
+  },
+  "result_dir": "../../1203/kn_teacher_20261203_090459_ws2",
+  "batch": "kn_teacher_20261203_090459_ws2",
+  "images": [
+    "477320",
+    "430225"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "metric_defs": {
+    "final_mask_error_diag": {
+      "zh": "终图补全区关节平均误差（整图对角线归一化）",
+      "en": "Final masked-joint mean error (image-diagonal normalized)",
+      "de": "Mittlerer Endfehler verdeckter Gelenke (auf Bilddiagonale normiert)",
+      "better": "lower",
+      "digits": 4
+    },
+    "hybrik_hidden_to_oracle_deg": {
+      "zh": "终图 HybrIK 遮挡骨到原图老师的角度（°）",
+      "en": "Final-image HybrIK occluded-bone angle to the original-image teacher (°)",
+      "de": "Winkel verdeckter HybrIK-Knochen im Endbild zur Zielpose aus dem Originalbild (°)",
+      "better": "lower",
+      "digits": 1
+    }
+  },
+  "references": {},
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.08500886790801387,
+        "hybrik_hidden_to_oracle_deg": 43.526360321373055
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "SDXL 基线，无引导 · sx_pose2d_20261202_053142_ws2",
+        "en": "Unguided SDXL baseline · sx_pose2d_20261202_053142_ws2",
+        "de": "SDXL-Baseline ohne Guidance · sx_pose2d_20261202_053142_ws2"
+      }
+    },
+    {
+      "id": "T4a_off",
+      "short": "T4a_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.03389202288112125,
+        "hybrik_hidden_to_oracle_deg": 20.502360512245083
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "官方头对齐第 0 步固定骨架 · sx_pose2d_20261202_053142_ws2",
+        "en": "Official head matches the fixed step-0 skeleton · sx_pose2d_20261202_053142_ws2",
+        "de": "Offizieller Kopf gleicht das feste Skelett aus Schritt 0 ab · sx_pose2d_20261202_053142_ws2"
+      }
+    },
+    {
+      "id": "D0t1_off",
+      "short": "D0t1_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.042006362855902396,
+        "hybrik_hidden_to_oracle_deg": 32.780964893330385
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "官方头对齐第 0 步固定骨架 · HybrIK Direct · 第 0 步 HybrIK + NRDF 旋转 · sx_pose2d_20261202_053142_ws2",
+        "en": "Official head matches the fixed step-0 skeleton · HybrIK Direct · step-0 HybrIK + NRDF rotations · sx_pose2d_20261202_053142_ws2",
+        "de": "Offizieller Kopf gleicht das feste Skelett aus Schritt 0 ab · HybrIK Direct · Rotationen aus HybrIK + NRDF in Schritt 0 · sx_pose2d_20261202_053142_ws2"
+      }
+    },
+    {
+      "id": "KN_off",
+      "short": "KN_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.01527345783184365,
+        "hybrik_hidden_to_oracle_deg": 20.07919025973145
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "官方头对齐 KN 骨架图 · kn_teacher_20261203_090459_ws2",
+        "en": "Official head matches the KN skeleton image · kn_teacher_20261203_090459_ws2",
+        "de": "Offizieller Kopf gleicht das KN-Skelettbild ab · kn_teacher_20261203_090459_ws2"
+      }
+    },
+    {
+      "id": "KN_k25",
+      "short": "KN_k25",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.024716423938476187,
+        "hybrik_hidden_to_oracle_deg": 26.433032223084428
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "kp25d_v2_loss 对齐 KN 关节的 xy 和深度 · kn_teacher_20261203_090459_ws2",
+        "en": "kp25d_v2_loss matches KN joint xy and depth · kn_teacher_20261203_090459_ws2",
+        "de": "kp25d_v2_loss gleicht xy und Tiefe der KN-Gelenke ab · kn_teacher_20261203_090459_ws2"
+      }
+    },
+    {
+      "id": "KN_D0",
+      "short": "KN_D0",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.017833663576055613,
+        "hybrik_hidden_to_oracle_deg": 24.122589775776355
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "官方头对齐 KN 骨架图 · HybrIK Direct · KN 遮挡旋转（21 个身体旋转的 D0 实现） · kn_teacher_20261203_090459_ws2",
+        "en": "Official head matches the KN skeleton image · HybrIK Direct · KN occluded rotations (D0 implementation with 21 body rotations) · kn_teacher_20261203_090459_ws2",
+        "de": "Offizieller Kopf gleicht das KN-Skelettbild ab · HybrIK Direct · verdeckte KN-Rotationen (D0-Implementierung mit 21 Körperrotationen) · kn_teacher_20261203_090459_ws2"
+      }
+    },
+    {
+      "id": "KN_D0k",
+      "short": "KN_D0k",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.019962563842022704,
+        "hybrik_hidden_to_oracle_deg": 24.026746456839895
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "官方头对齐 KN 骨架图 · kp25d Direct · 当前 latent 的被遮挡关节 xy 和深度对齐 KN · kn_teacher_20261203_090459_ws2",
+        "en": "Official head matches the KN skeleton image · kp25d Direct · match occluded joint xy and depth from the current latent to KN · kn_teacher_20261203_090459_ws2",
+        "de": "Offizieller Kopf gleicht das KN-Skelettbild ab · kp25d Direct · xy und Tiefe verdeckter Gelenke aus dem aktuellen Latent an KN angleichen · kn_teacher_20261203_090459_ws2"
+      }
+    },
+    {
+      "id": "KN_Dk",
+      "short": "KN_Dk",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.11855130901554792,
+        "hybrik_hidden_to_oracle_deg": 49.093826331537606
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "kp25d Direct · 当前 latent 的被遮挡关节 xy 和深度对齐 KN · kn_teacher_20261203_090459_ws2",
+        "en": "kp25d Direct · match occluded joint xy and depth from the current latent to KN · kn_teacher_20261203_090459_ws2",
+        "de": "kp25d Direct · xy und Tiefe verdeckter Gelenke aus dem aktuellen Latent an KN angleichen · kn_teacher_20261203_090459_ws2"
+      }
+    },
+    {
+      "id": "T4o_off",
+      "short": "T4o_off",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.019850492321392684,
+        "hybrik_hidden_to_oracle_deg": 15.326012761991631
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "官方头对齐原图 HybrIK 骨架 · kp25d_oracle_20261203_071654_ws2",
+        "en": "Official head matches the original-image HybrIK skeleton · kp25d_oracle_20261203_071654_ws2",
+        "de": "Offizieller Kopf gleicht das HybrIK-Skelett aus dem Originalbild ab · kp25d_oracle_20261203_071654_ws2"
+      }
+    },
+    {
+      "id": "K25ot1",
+      "short": "K25ot1",
+      "n": 4,
+      "metrics": {
+        "final_mask_error_diag": 0.02291881307183269,
+        "hybrik_hidden_to_oracle_deg": 19.981748145846517
+      },
+      "metric_n": {
+        "final_mask_error_diag": 2,
+        "hybrik_hidden_to_oracle_deg": 4
+      },
+      "desc": {
+        "zh": "kp25d v2 对齐原图老师关节 · kp25d_oracle_20261203_071654_ws2",
+        "en": "kp25d v2 matches original-image teacher joints · kp25d_oracle_20261203_071654_ws2",
+        "de": "kp25d v2 gleicht die Gelenke der Zielpose aus dem Originalbild ab · kp25d_oracle_20261203_071654_ws2"
+      }
+    }
+  ]
+}
