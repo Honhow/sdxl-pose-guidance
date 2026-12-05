@@ -1,0 +1,6 @@
+.method-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px);gap:20px;align-items:start}
+.depth-target img{width:128px;height:128px;margin:auto}
+.depth-target figcaption{margin-bottom:6px}
+.subhead{margin-top:22px}
+.dialog-image img.wide{width:max(100%,2700px)}
+@media(max-width:700px){.method-grid{grid-template-columns:1fr}.depth-target{max-width:260px}}

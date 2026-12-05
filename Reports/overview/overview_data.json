@@ -17866,6 +17866,768 @@
           }
         ]
       }
+    },
+    {
+      "id": "readout-skel25d",
+      "date": "2026-12-05",
+      "reports": [
+        "20261203_readout_skel25d_ws2"
+      ],
+      "title": {
+        "zh": "骨架图式 2.5D 头（S25a / S25b）",
+        "en": "Skeleton-map 2.5D heads (S25a / S25b)",
+        "de": "2,5D-Readout-Köpfe mit Skelettkarten (S25a / S25b)"
+      },
+      "short": "S25a / S25b",
+      "scope": {
+        "zh": "ws2 · 棒球 477320、网球 430225 · Seed 100 / 101 · FP32 · 24 条新轨迹 + 12 条复用",
+        "en": "ws2 · Baseball 477320 and tennis 430225 · Seeds 100 / 101 · FP32 · 24 new and 12 reused trajectories",
+        "de": "ws2 · Baseball 477320 und Tennis 430225 · Seeds 100 / 101 · FP32 · 24 neue und 12 wiederverwendete Trajektorien"
+      },
+      "why": {
+        "zh": "把深度画成整根骨段，能否补上被遮挡的手臂，并避免点式目标被局部物体骗过？",
+        "en": "Can depth drawn along entire bones help reconstruct an occluded arm and avoid false matches to local objects?",
+        "de": "Kann entlang ganzer Knochen kodierte Tiefe einen verdeckten Arm ergänzen und falsche Treffer durch lokale Objekte vermeiden?"
+      },
+      "change": {
+        "zh": "离线用 COCO EFT 比较 RGB sparse MSE、遮挡骨角度和 latent 置换。引导以原图 HybrIK 固定目标比较 6 个新组及复用对照。",
+        "en": "Compare RGB sparse MSE, occluded-bone angles and latent swaps on COCO EFT. Test guidance with a fixed original-image HybrIK target across six new groups and reused controls.",
+        "de": "RGB-Sparse-MSE, Winkel verdeckter Knochen und Latent-Austausch auf COCO EFT vergleichen. Guidance mit festem HybrIK-Ziel aus dem Originalbild für sechs neue Gruppen und wiederverwendete Kontrollen testen."
+      },
+      "look": {
+        "zh": "骨架图式深度没有改善引导。S25a_d 与 S25b 的棒球手臂基本未伸出，和 B0 相近。S25a 加深度后在棒球 s100 产生黑手套，误差 0.043，单用官方 RGB 的 T4o_off 为 0.010。",
+        "en": "Skeleton-map depth did not improve guidance. S25a_d and S25b barely extended the baseball arm, much like B0. Adding depth in S25a produced a black glove and 0.043 error on baseball s100, compared with 0.010 for the official RGB-only T4o_off.",
+        "de": "Skelettkarten mit Tiefe verbesserten die Guidance nicht. Bei S25a_d und S25b blieb der Baseballarm ähnlich wie bei B0 fast ganz zurückgezogen. S25a erzeugte mit Tiefe in Baseball s100 einen schwarzen Handschuh und erreichte 0,043 Fehler. Mit offiziellem RGB allein erreichte T4o_off 0,010."
+      },
+      "numbers": {
+        "zh": "深度角误差约 20–21.5°，比 kp25d v2 高约 7°，置换后对供体和受体均约 22–23°。自训 RGB 的大黑框 sparse MSE 低约 17%，棒球引导误差却约 0.045，对比官方约 0.010。加入骨架深度未改善补图，T4o_off 最干净。",
+        "en": "Depth errors are about 20–21.5°, roughly 7° above kp25d v2, and around 22–23° to both references after swapping. Trained RGB heads cut large-rectangle offline sparse MSE by about 17%, but baseball guidance error is about 0.045 versus 0.010 for the official head. Skeleton depth did not improve inpainting, and T4o_off remains the cleanest.",
+        "de": "Der Tiefenwinkelfehler liegt bei etwa 20–21,5°, rund 7° über kp25d v2, und nach dem Latent-Austausch bei 22–23° zu beiden Referenzen. Selbst trainierte RGB-Köpfe senken den Offline-Sparse-MSE bei großen Rechtecken um etwa 17 %, erreichen beim Baseball aber rund 0,045 Fehler gegenüber 0,010 beim offiziellen Kopf. Skeletttiefe verbessert die Ergänzung nicht. T4o_off bleibt visuell am saubersten."
+      },
+      "next": {
+        "zh": "每组仅两案例 × 两个 seed，结论是方向性的。T4o_off 的最终图总体最干净。",
+        "en": "Each group covers two cases and two seeds, so the findings are directional. T4o_off gives the cleanest final images overall.",
+        "de": "Pro Gruppe gibt es zwei Fälle mit je zwei Seeds. Die Ergebnisse zeigen daher eine Tendenz. T4o_off liefert insgesamt die saubersten Endbilder."
+      },
+      "notes": {
+        "zh": "组表的最终 2D 误差及 B0 配对差值用棒球 oracle_final_mask_error_diag（有效 n=2 / 总数 4）。3D 方向用两案例的最终图 HybrIK 遮挡骨相对原图老师的角度（n=4）。",
+        "en": "Group-table final 2D errors and paired B0 differences use baseball oracle_final_mask_error_diag (n=2 of 4). The 3D direction uses final-image HybrIK occluded-bone angles to the original-image teacher across both cases (n=4).",
+        "de": "Die finalen 2D-Fehler und gepaarten B0-Differenzen verwenden für Baseball oracle_final_mask_error_diag (n=2 von 4). Die 3D-Richtung nutzt die Winkel verdeckter HybrIK-Knochen im Endbild zur Zielpose aus dem Originalbild für beide Fälle (n=4)."
+      },
+      "batches": [
+        "kp25d_oracle_20261203_071654_ws2",
+        "readout_skel25d_20261204_012304_ws2"
+      ],
+      "sources": [
+        {
+          "path": "../20261203_readout_skel25d_ws2/index.html",
+          "title": {
+            "zh": "骨架图式 2.5D 头（S25a / S25b）",
+            "en": "Skeleton-map 2.5D heads (S25a / S25b)",
+            "de": "2,5D-Readout-Köpfe mit Skelettkarten (S25a / S25b)"
+          }
+        }
+      ],
+      "evidence": [
+        "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+        "../../1205/readout_skel25d_20261204_012304_ws2/analysis/coco_sparse_mse.csv",
+        "../../1205/readout_skel25d_20261204_012304_ws2/analysis/coco_depth.csv",
+        "../../1205/readout_skel25d_20261204_012304_ws2/analysis/coco_protocol.json",
+        "../../1205/readout_skel25d_20261204_012304_ws2/analysis/latent_swap_depth.csv",
+        "../../1205/readout_skel25d_20261204_012304_ws2/analysis/latent_swap_rgb.csv",
+        "../../1205/readout_skel25d_20261204_012304_ws2/analysis/latent_swap_pairs.csv"
+      ],
+      "groups": [
+        {
+          "id": "S25a",
+          "code": "S25a",
+          "family": 5,
+          "tweaks": {
+            "zh": "冻结的官方 2D 头 RGB 骨架项 + 独立分支的深度骨架项。",
+            "en": "RGB skeleton term from the frozen official 2D head plus the separate branch’s depth skeleton term.",
+            "de": "RGB-Skelettterm des eingefrorenen offiziellen 2D-Kopfes plus Tiefenskelettterm des separaten Zweigs."
+          },
+          "change": {
+            "zh": "冻结的官方 2D 头 RGB 骨架项 + 独立分支的深度骨架项。",
+            "en": "RGB skeleton term from the frozen official 2D head plus the separate branch’s depth skeleton term.",
+            "de": "RGB-Skelettterm des eingefrorenen offiziellen 2D-Kopfes plus Tiefenskelettterm des separaten Zweigs."
+          },
+          "assessment": {
+            "zh": "s100 多出黑手套，周围有碎屑。s101 手臂完整，拳中可见浅色球状物。",
+            "en": "s100 adds a black glove with debris around it. s101 has a complete arm and a light, ball-like object in the fist.",
+            "de": "In s100 kommen ein schwarzer Handschuh und Partikel hinzu. In s101 ist der Arm vollständig und in der Faust ist ein heller, ballartiger Gegenstand sichtbar."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "depth-skeleton-map",
+            "normalized"
+          ],
+          "results": [
+            {
+              "report": "../20261203_readout_skel25d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_skel25d_20261204_012304_ws2",
+              "error": 0.025849793681754767,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "media": "readout_skel25d_20261204_012304_ws2/S25a",
+              "baselineMedia": "readout_skel25d_20261204_012304_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.04306116613696603,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.015803647145690006,
+                  "angle2d": null,
+                  "angle3d": 36.025095008030746
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.008638421226543506,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.11876450507248754,
+                  "angle2d": null,
+                  "angle3d": 16.15017692096595
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 9.256925730077317
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 24.916168794418894
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25a_d",
+          "code": "S25a_d",
+          "family": 5,
+          "tweaks": {
+            "zh": "只用 S25a 独立分支的深度骨架项。",
+            "en": "Depth skeleton term from the separate S25a branch alone.",
+            "de": "Nur der Tiefenskelettterm des separaten S25a-Zweigs."
+          },
+          "change": {
+            "zh": "只用 S25a 独立分支的深度骨架项。",
+            "en": "Depth skeleton term from the separate S25a branch alone.",
+            "de": "Nur der Tiefenskelettterm des separaten S25a-Zweigs."
+          },
+          "assessment": {
+            "zh": "两条手臂都几乎没伸出，接近 B0。",
+            "en": "Both arms barely extend, as in B0.",
+            "de": "Beide Arme sind wie bei B0 kaum ausgestreckt."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "depth-skeleton-map"
+          ],
+          "results": [
+            {
+              "report": "../20261203_readout_skel25d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_skel25d_20261204_012304_ws2",
+              "error": 0.13097662641354246,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "media": "readout_skel25d_20261204_012304_ws2/S25a_d",
+              "baselineMedia": "readout_skel25d_20261204_012304_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.1317847370474513,
+                  "baseline": 0.05886481328265603,
+                  "delta": 0.07291992376479528,
+                  "angle2d": null,
+                  "angle3d": 66.88454905505874
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.13016851577963362,
+                  "baseline": 0.12740292629903105,
+                  "delta": 0.0027655894806025705,
+                  "angle2d": null,
+                  "angle3d": 86.42865495518359
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 14.535269624731702
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 25.773652911848664
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25b",
+          "code": "S25b",
+          "family": 5,
+          "tweaks": {
+            "zh": "自训四通道头的 RGB 骨架项 + 深度骨架项。",
+            "en": "RGB and depth skeleton terms from the trained four-channel head.",
+            "de": "RGB- und Tiefenskelettterme des selbst trainierten Vierkanalkopfes."
+          },
+          "change": {
+            "zh": "自训四通道头的 RGB 骨架项 + 深度骨架项。",
+            "en": "RGB and depth skeleton terms from the trained four-channel head.",
+            "de": "RGB- und Tiefenskelettterme des selbst trainierten Vierkanalkopfes."
+          },
+          "assessment": {
+            "zh": "两条手臂都几乎没伸出，接近 B0。",
+            "en": "Both arms barely extend, as in B0.",
+            "de": "Beide Arme sind wie bei B0 kaum ausgestreckt."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-s25b",
+            "depth-skeleton-map",
+            "normalized"
+          ],
+          "results": [
+            {
+              "report": "../20261203_readout_skel25d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_skel25d_20261204_012304_ws2",
+              "error": 0.12806549186934804,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "media": "readout_skel25d_20261204_012304_ws2/S25b",
+              "baselineMedia": "readout_skel25d_20261204_012304_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.12833374135541736,
+                  "baseline": 0.05886481328265603,
+                  "delta": 0.06946892807276134,
+                  "angle2d": null,
+                  "angle3d": 80.36257755250442
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.12779724238327872,
+                  "baseline": 0.12740292629903105,
+                  "delta": 0.00039431608424767006,
+                  "angle2d": null,
+                  "angle3d": 75.61579178234165
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 8.902437341448845
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.03426273743862
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25b_rgb",
+          "code": "S25b_rgb",
+          "family": 4,
+          "tweaks": {
+            "zh": "只用自训 S25b 头的三个 RGB 通道。",
+            "en": "Only the three RGB channels of the trained S25b head.",
+            "de": "Nur die drei RGB-Kanäle des selbst trainierten S25b-Kopfes."
+          },
+          "change": {
+            "zh": "只用自训 S25b 头的三个 RGB 通道。",
+            "en": "Only the three RGB channels of the trained S25b head.",
+            "de": "Nur die drei RGB-Kanäle des selbst trainierten S25b-Kopfes."
+          },
+          "assessment": {
+            "zh": "两条伸出的手臂都短。s100 末端是黑手套，s101 有浅色和棕色伪影。",
+            "en": "Both arms extend only a short way. s100 ends in a black glove, and s101 has pale and brown artifacts.",
+            "de": "Beide Arme sind nur kurz ausgestreckt. In s100 endet der Arm in einem schwarzen Handschuh, in s101 treten helle und braune Artefakte auf."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-s25b"
+          ],
+          "results": [
+            {
+              "report": "../20261203_readout_skel25d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_skel25d_20261204_012304_ws2",
+              "error": 0.047804694564477127,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "media": "readout_skel25d_20261204_012304_ws2/S25b_rgb",
+              "baselineMedia": "readout_skel25d_20261204_012304_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.04643816780224496,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.012426645480411072,
+                  "angle2d": null,
+                  "angle3d": 23.727820336708444
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.0491712213267093,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.07823170497232175,
+                  "angle2d": null,
+                  "angle3d": 36.59091254638423
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.217060086635987
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 11.19017046258998
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "Z1o",
+          "code": "Z1o",
+          "family": 5,
+          "tweaks": {
+            "zh": "官方 2D 头 + 官方场景深度头 readout_sdxl_spatial_depth.pt。深度目标由原图 HybrIK 老师的 SMPL 网格渲染，对齐与损失沿用 Z1n。",
+            "en": "Official 2D head plus official scene-depth head readout_sdxl_spatial_depth.pt. Depth comes from the original-image HybrIK teacher’s rendered SMPL mesh, using Z1n alignment and loss.",
+            "de": "Offizieller 2D-Kopf plus offizieller Szenentiefenkopf readout_sdxl_spatial_depth.pt. Das Tiefenziel stammt aus dem gerenderten SMPL-Mesh von HybrIK auf dem Originalbild. Ausrichtung und Verlust folgen Z1n."
+          },
+          "change": {
+            "zh": "官方 2D 头 + 官方场景深度头 readout_sdxl_spatial_depth.pt。深度目标由原图 HybrIK 老师的 SMPL 网格渲染，对齐与损失沿用 Z1n。",
+            "en": "Official 2D head plus official scene-depth head readout_sdxl_spatial_depth.pt. Depth comes from the original-image HybrIK teacher’s rendered SMPL mesh, using Z1n alignment and loss.",
+            "de": "Offizieller 2D-Kopf plus offizieller Szenentiefenkopf readout_sdxl_spatial_depth.pt. Das Tiefenziel stammt aus dem gerenderten SMPL-Mesh von HybrIK auf dem Originalbild. Ausrichtung und Verlust folgen Z1n."
+          },
+          "assessment": {
+            "zh": "两个 seed 都伸出手臂，s101 手中可见球状物。",
+            "en": "Both seeds extend the arm, with a ball-like object in the s101 hand.",
+            "de": "In beiden Seeds ist der Arm ausgestreckt. In s101 ist ein ballartiger Gegenstand in der Hand sichtbar."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "depth-one",
+            "normalized"
+          ],
+          "results": [
+            {
+              "report": "../20261203_readout_skel25d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_skel25d_20261204_012304_ws2",
+              "error": 0.012576556652991053,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "media": "readout_skel25d_20261204_012304_ws2/Z1o",
+              "baselineMedia": "readout_skel25d_20261204_012304_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.0131974835327335,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.04566732974992253,
+                  "angle2d": null,
+                  "angle3d": 39.56146186111823
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.011955629773248605,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.11544729652578245,
+                  "angle2d": null,
+                  "angle3d": 25.893153020424954
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 12.326014504957797
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 11.53396350512362
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "P2bo",
+          "code": "P2bo",
+          "family": 4,
+          "tweaks": {
+            "zh": "在 T4o_off 设置中换用已训练的 P2b RGB 头（readout_pose2d_20261129_063949_ws2）。",
+            "en": "T4o_off setup with the previously trained P2b RGB head (readout_pose2d_20261129_063949_ws2).",
+            "de": "T4o_off-Aufbau mit dem vortrainierten P2b-RGB-Kopf (readout_pose2d_20261129_063949_ws2)."
+          },
+          "change": {
+            "zh": "在 T4o_off 设置中换用已训练的 P2b RGB 头（readout_pose2d_20261129_063949_ws2）。",
+            "en": "T4o_off setup with the previously trained P2b RGB head (readout_pose2d_20261129_063949_ws2).",
+            "de": "T4o_off-Aufbau mit dem vortrainierten P2b-RGB-Kopf (readout_pose2d_20261129_063949_ws2)."
+          },
+          "assessment": {
+            "zh": "两条伸出的手臂都短。s100 是黑手套加球棒状物，s101 手附近有模糊伪影。",
+            "en": "Both arms extend only a short way. s100 adds a black glove and a bat-like object. s101 has blurred artifacts near the hand.",
+            "de": "Beide Arme sind nur kurz ausgestreckt. In s100 erscheinen ein schwarzer Handschuh und ein baseballschlägerartiges Objekt. In s101 sind Artefakte nahe der Hand verschwommen."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-p2b"
+          ],
+          "results": [
+            {
+              "report": "../20261203_readout_skel25d_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_skel25d_20261204_012304_ws2",
+              "error": 0.04524526092524632,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "media": "readout_skel25d_20261204_012304_ws2/P2bo",
+              "baselineMedia": "readout_skel25d_20261204_012304_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1205/readout_skel25d_20261204_012304_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.043825440650028226,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.015039372632627807,
+                  "angle2d": null,
+                  "angle3d": 20.749404858931356
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.046665081200464406,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.08073784509856664,
+                  "angle2d": null,
+                  "angle3d": 35.84737998505642
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.740670803783336
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.169061735333099
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "figures": {
+        "finalOverview": true,
+        "final": [
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/T4o_off/ann_477320_arm/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/K25o/ann_477320_arm/runs/K25o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25a_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25a_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25b_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25b_rgb_seed100/final_composited.jpg"
+              },
+              {
+                "label": "Z1o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/Z1o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/P2bo_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/T4o_off/ann_477320_arm/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/K25o/ann_477320_arm/runs/K25o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25a_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25a_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25b_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/S25b_rgb_seed101/final_composited.jpg"
+              },
+              {
+                "label": "Z1o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/Z1o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_477320_arm/runs/P2bo_seed101/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/T4o_off/ann_430225_lower_right_region/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/K25o/ann_430225_lower_right_region/runs/K25o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25a_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25a_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25b_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25b_rgb_seed100/final_composited.jpg"
+              },
+              {
+                "label": "Z1o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/Z1o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/P2bo_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/T4o_off/ann_430225_lower_right_region/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/references/K25o/ann_430225_lower_right_region/runs/K25o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25a_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25a_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25b_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25b_rgb_seed101/final_composited.jpg"
+              },
+              {
+                "label": "Z1o",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/Z1o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1205/readout_skel25d_20261204_012304_ws2/outputs/stage1/ann_430225_lower_right_region/runs/P2bo_seed101/final_composited.jpg"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "hubLink": "../index.html",
@@ -18601,6 +19363,19 @@
             "en": "Weight the depth loss by 4 and the pose loss by 1.",
             "de": "Der Tiefenverlust erhält Gewicht 4 und der Pose-Verlust Gewicht 1."
           }
+        },
+        {
+          "id": "depth-skeleton-map",
+          "label": {
+            "zh": "骨架图式深度",
+            "en": "Skeleton-map depth",
+            "de": "Tiefe als Skelettkarte"
+          },
+          "description": {
+            "zh": "深度骨架图与 render_pose 使用相同的 OpenPose18 骨段、线宽和位置，也画被遮挡关节。沿线对两端关节的骨盆相对深度做线性插值（kp25d v2 单位，+z 远，原点为两髋中点），乘 0.828 映射到 tanh 范围。背景为 0，重叠时近处覆盖远处。",
+            "en": "The depth map uses the same OpenPose18 segments, line width and positions as render_pose, including occluded joints. Values along a segment linearly interpolate endpoint depths relative to the hip midpoint (kp25d v2 units, +z farther away). A factor of 0.828 maps values into the tanh range. Background is zero, and nearer segments overwrite farther ones at overlaps.",
+            "de": "Die Tiefenkarte nutzt dieselben OpenPose18-Segmente, Strichbreiten und Positionen wie render_pose und zeichnet auch verdeckte Gelenke. Die Tiefe entlang eines Segments wird zwischen den Endgelenken linear interpoliert, relativ zur Hüftmitte (kp25d-v2-Einheiten, +z bedeutet weiter entfernt). Der Faktor 0,828 skaliert in den tanh-Bereich. Der Hintergrund ist null. Bei Überlappungen überdecken nähere Segmente die weiter entfernten."
+          }
         }
       ]
     },
@@ -18879,6 +19654,19 @@
             "zh": "原图 HybrIK 的 24 个关节 xy + 深度，沿用训练损失，框内关节 ×2",
             "en": "Original-image HybrIK xy and depth for 24 joints, using the training loss with 2× weight inside the mask box",
             "de": "HybrIK-xy und -Tiefe aus dem Originalbild für 24 Gelenke, mit Trainingsverlust und doppeltem Gewicht im Maskenrechteck"
+          }
+        },
+        {
+          "id": "head-s25b",
+          "label": {
+            "zh": "S25b 四通道 2.5D 头",
+            "en": "S25b four-channel 2.5D head",
+            "de": "S25b-2,5D-Kopf mit vier Kanälen"
+          },
+          "description": {
+            "zh": "自训四通道头的 RGB 骨架项 + 深度骨架项。",
+            "en": "RGB and depth skeleton terms from the trained four-channel head.",
+            "de": "RGB- und Tiefenskelettterme des selbst trainierten Vierkanalkopfes."
           }
         }
       ]
@@ -19943,6 +20731,36 @@
         },
         "links": [
           "kn-teacher"
+        ]
+      },
+      {
+        "stage": {
+          "zh": "骨架图式 2.5D 头（S25a / S25b）",
+          "en": "Skeleton-map 2.5D heads (S25a / S25b)",
+          "de": "2,5D-Readout-Köpfe mit Skelettkarten (S25a / S25b)"
+        },
+        "problem": {
+          "zh": "把深度画成整根骨段，能否补上被遮挡的手臂，并避免点式目标被局部物体骗过？",
+          "en": "Can depth drawn along entire bones help reconstruct an occluded arm and avoid false matches to local objects?",
+          "de": "Kann entlang ganzer Knochen kodierte Tiefe einen verdeckten Arm ergänzen und falsche Treffer durch lokale Objekte vermeiden?"
+        },
+        "idea": {
+          "zh": "冻结官方 RGB 头并另训深度分支（S25a），或同官方结构联合训练 RGB 与深度骨架图（S25b）。",
+          "en": "Freeze the official RGB head and train a separate depth branch (S25a), or jointly train RGB and depth skeleton maps using the official architecture (S25b).",
+          "de": "Den offiziellen RGB-Kopf einfrieren und einen separaten Tiefenzweig trainieren (S25a) oder RGB- und Tiefenskelettkarten in der offiziellen Architektur gemeinsam trainieren (S25b)."
+        },
+        "plan": {
+          "zh": "离线用 COCO EFT 比较 RGB sparse MSE、遮挡骨角度和 latent 置换。引导以原图 HybrIK 固定目标比较 6 个新组及复用对照。",
+          "en": "Compare RGB sparse MSE, occluded-bone angles and latent swaps on COCO EFT. Test guidance with a fixed original-image HybrIK target across six new groups and reused controls.",
+          "de": "RGB-Sparse-MSE, Winkel verdeckter Knochen und Latent-Austausch auf COCO EFT vergleichen. Guidance mit festem HybrIK-Ziel aus dem Originalbild für sechs neue Gruppen und wiederverwendete Kontrollen testen."
+        },
+        "outcome": {
+          "zh": "深度角误差约 20–21.5°，比 kp25d v2 高约 7°，置换后对供体和受体均约 22–23°。自训 RGB 的大黑框 sparse MSE 低约 17%，棒球引导误差却约 0.045，对比官方约 0.010。加入骨架深度未改善补图，T4o_off 最干净。",
+          "en": "Depth errors are about 20–21.5°, roughly 7° above kp25d v2, and around 22–23° to both references after swapping. Trained RGB heads cut large-rectangle offline sparse MSE by about 17%, but baseball guidance error is about 0.045 versus 0.010 for the official head. Skeleton depth did not improve inpainting, and T4o_off remains the cleanest.",
+          "de": "Der Tiefenwinkelfehler liegt bei etwa 20–21,5°, rund 7° über kp25d v2, und nach dem Latent-Austausch bei 22–23° zu beiden Referenzen. Selbst trainierte RGB-Köpfe senken den Offline-Sparse-MSE bei großen Rechtecken um etwa 17 %, erreichen beim Baseball aber rund 0,045 Fehler gegenüber 0,010 beim offiziellen Kopf. Skeletttiefe verbessert die Ergänzung nicht. T4o_off bleibt visuell am saubersten."
+        },
+        "links": [
+          "readout-skel25d"
         ]
       }
     ],

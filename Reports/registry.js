@@ -1,6 +1,219 @@
 window.REPORT_REGISTRY = {
   "reports": [
     {
+      "id": "20261203_readout_skel25d_ws2",
+      "experiment": "20261203_readout_skel25d",
+      "date": "2026-12-05",
+      "status": "final",
+      "title": {
+        "zh": "骨架图式 2.5D 头（S25a / S25b）",
+        "en": "Skeleton-map 2.5D heads (S25a / S25b)",
+        "de": "2,5D-Readout-Köpfe mit Skelettkarten (S25a / S25b)"
+      },
+      "question": {
+        "zh": "把深度画成整根骨段，能否补上被遮挡的手臂，并避免点式目标被局部物体骗过？",
+        "en": "Can depth drawn along entire bones help reconstruct an occluded arm and avoid false matches to local objects?",
+        "de": "Kann entlang ganzer Knochen kodierte Tiefe einen verdeckten Arm ergänzen und falsche Treffer durch lokale Objekte vermeiden?"
+      },
+      "conclusion": {
+        "zh": "骨架图式深度没有改善引导。S25a_d 与 S25b 的棒球手臂基本未伸出，和 B0 相近。S25a 加深度后在棒球 s100 产生黑手套，误差 0.043，单用官方 RGB 的 T4o_off 为 0.010。",
+        "en": "Skeleton-map depth did not improve guidance. S25a_d and S25b barely extended the baseball arm, much like B0. Adding depth in S25a produced a black glove and 0.043 error on baseball s100, compared with 0.010 for the official RGB-only T4o_off.",
+        "de": "Skelettkarten mit Tiefe verbesserten die Guidance nicht. Bei S25a_d und S25b blieb der Baseballarm ähnlich wie bei B0 fast ganz zurückgezogen. S25a erzeugte mit Tiefe in Baseball s100 einen schwarzen Handschuh und erreichte 0,043 Fehler. Mit offiziellem RGB allein erreichte T4o_off 0,010."
+      },
+      "result_dir": "../../1205/readout_skel25d_20261204_012304_ws2",
+      "batch": "readout_skel25d_20261204_012304_ws2",
+      "images": [
+        "477320",
+        "430225"
+      ],
+      "seeds": [
+        100,
+        101
+      ],
+      "metric_defs": {
+        "oracle_final_mask_error_diag": {
+          "zh": "原图老师 2D 误差（仅棒球）",
+          "en": "2D error to original-image teacher (baseball only)",
+          "de": "2D-Fehler zur Zielpose aus dem Originalbild (nur Baseball)",
+          "better": "lower",
+          "digits": 3
+        },
+        "hybrik_hidden_to_oracle_deg": {
+          "zh": "被遮挡骨 3D 角度",
+          "en": "Occluded-bone 3D angle",
+          "de": "3D-Winkel verdeckter Knochen",
+          "better": "lower",
+          "digits": 1
+        }
+      },
+      "references": {},
+      "groups": [
+        {
+          "id": "B0_sdxl_baseline",
+          "short": "B0",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.09313386979084354,
+            "hybrik_hidden_to_oracle_deg": 43.526360321373055
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "原始 SDXL，零引导。 · kp25d_oracle_20261203_071654_ws2",
+            "en": "Original SDXL with zero guidance. · kp25d_oracle_20261203_071654_ws2",
+            "de": "Originales SDXL ohne Guidance. · kp25d_oracle_20261203_071654_ws2"
+          }
+        },
+        {
+          "id": "T4o_off",
+          "short": "T4o_off",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.009939480887196012,
+            "hybrik_hidden_to_oracle_deg": 15.326012761991631
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "官方 2D 头 RGB 骨架项。 · kp25d_oracle_20261203_071654_ws2",
+            "en": "RGB skeleton term from the official 2D head. · kp25d_oracle_20261203_071654_ws2",
+            "de": "RGB-Skelettterm des offiziellen 2D-Kopfes. · kp25d_oracle_20261203_071654_ws2"
+          }
+        },
+        {
+          "id": "K25o",
+          "short": "K25o",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.030398906188420942,
+            "hybrik_hidden_to_oracle_deg": 20.068061206888377
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "kp25d v2 关节点的 XY + 深度项。 · kp25d_oracle_20261203_071654_ws2",
+            "en": "Joint XY and depth terms from kp25d v2. · kp25d_oracle_20261203_071654_ws2",
+            "de": "XY- und Tiefenterme für Gelenkpunkte aus kp25d v2. · kp25d_oracle_20261203_071654_ws2"
+          }
+        },
+        {
+          "id": "S25a",
+          "short": "S25a",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.025849793681754767,
+            "hybrik_hidden_to_oracle_deg": 21.587091613373225
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "冻结的官方 2D 头 RGB 骨架项 + 独立分支的深度骨架项。 · readout_skel25d_20261204_012304_ws2",
+            "en": "RGB skeleton term from the frozen official 2D head plus the separate branch’s depth skeleton term. · readout_skel25d_20261204_012304_ws2",
+            "de": "RGB-Skelettterm des eingefrorenen offiziellen 2D-Kopfes plus Tiefenskelettterm des separaten Zweigs. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "S25a_d",
+          "short": "S25a_d",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.13097662641354246,
+            "hybrik_hidden_to_oracle_deg": 48.405531636705675
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "只用 S25a 独立分支的深度骨架项。 · readout_skel25d_20261204_012304_ws2",
+            "en": "Depth skeleton term from the separate S25a branch alone. · readout_skel25d_20261204_012304_ws2",
+            "de": "Nur der Tiefenskelettterm des separaten S25a-Zweigs. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "S25b",
+          "short": "S25b",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.12806549186934804,
+            "hybrik_hidden_to_oracle_deg": 44.47876735343338
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "自训四通道头的 RGB 骨架项 + 深度骨架项。 · readout_skel25d_20261204_012304_ws2",
+            "en": "RGB and depth skeleton terms from the trained four-channel head. · readout_skel25d_20261204_012304_ws2",
+            "de": "RGB- und Tiefenskelettterme des selbst trainierten Vierkanalkopfes. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "S25b_rgb",
+          "short": "S25b_rgb",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.047804694564477127,
+            "hybrik_hidden_to_oracle_deg": 21.18149085807966
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "只用自训 S25b 头的三个 RGB 通道。 · readout_skel25d_20261204_012304_ws2",
+            "en": "Only the three RGB channels of the trained S25b head. · readout_skel25d_20261204_012304_ws2",
+            "de": "Nur die drei RGB-Kanäle des selbst trainierten S25b-Kopfes. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "Z1o",
+          "short": "Z1o",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.012576556652991053,
+            "hybrik_hidden_to_oracle_deg": 22.328648222906153
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "官方 2D 头 + 官方场景深度头 readout_sdxl_spatial_depth.pt。深度目标由原图 HybrIK 老师的 SMPL 网格渲染，对齐与损失沿用 Z1n。 · readout_skel25d_20261204_012304_ws2",
+            "en": "Official 2D head plus official scene-depth head readout_sdxl_spatial_depth.pt. Depth comes from the original-image HybrIK teacher’s rendered SMPL mesh, using Z1n alignment and loss. · readout_skel25d_20261204_012304_ws2",
+            "de": "Offizieller 2D-Kopf plus offizieller Szenentiefenkopf readout_sdxl_spatial_depth.pt. Das Tiefenziel stammt aus dem gerenderten SMPL-Mesh von HybrIK auf dem Originalbild. Ausrichtung und Verlust folgen Z1n. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "P2bo",
+          "short": "P2bo",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.04524526092524632,
+            "hybrik_hidden_to_oracle_deg": 20.876629345776053
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "在 T4o_off 设置中换用已训练的 P2b RGB 头（readout_pose2d_20261129_063949_ws2）。 · readout_skel25d_20261204_012304_ws2",
+            "en": "T4o_off setup with the previously trained P2b RGB head (readout_pose2d_20261129_063949_ws2). · readout_skel25d_20261204_012304_ws2",
+            "de": "T4o_off-Aufbau mit dem vortrainierten P2b-RGB-Kopf (readout_pose2d_20261129_063949_ws2). · readout_skel25d_20261204_012304_ws2"
+          }
+        }
+      ],
+      "url": "20261203_readout_skel25d_ws2/index.html"
+    },
+    {
       "id": "20261203_kn_teacher_ws2",
       "experiment": "20261203_kn_teacher",
       "date": "2026-12-03",
