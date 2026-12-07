@@ -1,0 +1,167 @@
+{
+  "id": "20261206_readout_nocontext_ftest_ws2",
+  "experiment": "20261206_readout_nocontext",
+  "date": "2026-12-07",
+  "status": "partial",
+  "title": {
+    "zh": "去掉框外信息后的读出头 · 已被正式报告取代",
+    "en": "Readout heads trained without outside-mask context · Superseded by the final report",
+    "de": "Readout-Heads ohne Kontext außerhalb der Maske · Durch den Abschlussbericht ersetzt"
+  },
+  "question": {
+    "zh": "去掉框外的干净图像后，读出头学到了什么？它能否在生成时把被遮挡的手臂推出来？",
+    "en": "What does the readout head learn when clean pixels outside the mask are removed from training? Can it guide the model to generate the occluded arm?",
+    "de": "Was lernt der Readout-Head beim Training ohne die sauberen Bildpixel außerhalb der Maske? Kann er die Generierung des verdeckten Arms steuern?"
+  },
+  "conclusion": {
+    "zh": "去掉框外信息后，P2fo 和 S25bF_rgb 的 RGB 引导在棒球 s101 推出了完整的手臂。这支持黑框训练让头借助框外信息走捷径的猜测。",
+    "en": "After removing outside-mask context from training, RGB guidance from P2fo and S25bF_rgb produced a fully extended arm at baseball s101. This supports the hypothesis that black-rectangle training lets the head take a shortcut via the visible context.",
+    "de": "Nach dem Training ohne Kontext außerhalb der Maske erzeugte die RGB-Guidance mit P2fo und S25bF_rgb bei Baseball s101 einen vollständig ausgestreckten Arm. Das stützt die Vermutung, dass der Head beim Rechtecktraining den sichtbaren Kontext als Abkürzung nutzt."
+  },
+  "result_dir": "../../1207/readout_nocontext_20261206_040924_ws2_ftest",
+  "batch": "readout_nocontext_20261206_040924_ws2_ftest",
+  "images": [
+    "477320",
+    "430225"
+  ],
+  "seeds": [
+    100,
+    101
+  ],
+  "metric_defs": {},
+  "references": {},
+  "groups": [
+    {
+      "id": "B0_sdxl_baseline",
+      "short": "B0",
+      "desc": {
+        "zh": "原生 SDXL，无引导 · readout_skel25d_20261204_012304_ws2",
+        "en": "Native SDXL without guidance · readout_skel25d_20261204_012304_ws2",
+        "de": "Unverändertes SDXL ohne Guidance · readout_skel25d_20261204_012304_ws2"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "T4o_off",
+      "short": "T4o_off",
+      "desc": {
+        "zh": "仅官方 RGB · readout_skel25d_20261204_012304_ws2",
+        "en": "Official RGB only · readout_skel25d_20261204_012304_ws2",
+        "de": "Nur offizielles RGB · readout_skel25d_20261204_012304_ws2"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "P2bo",
+      "short": "P2bo",
+      "desc": {
+        "zh": "P2b RGB · readout_skel25d_20261204_012304_ws2",
+        "en": "P2b RGB · readout_skel25d_20261204_012304_ws2",
+        "de": "P2b-RGB · readout_skel25d_20261204_012304_ws2"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "P2fo",
+      "short": "P2fo",
+      "desc": {
+        "zh": "P2f RGB · readout_nocontext_20261206_040924_ws2_ftest",
+        "en": "P2f RGB · readout_nocontext_20261206_040924_ws2_ftest",
+        "de": "P2f-RGB · readout_nocontext_20261206_040924_ws2_ftest"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25a",
+      "short": "S25a",
+      "desc": {
+        "zh": "官方 RGB + S25a 骨架深度 · readout_skel25d_20261204_012304_ws2",
+        "en": "Official RGB + S25a skeleton depth · readout_skel25d_20261204_012304_ws2",
+        "de": "Offizielles RGB + S25a-Skeletttiefe · readout_skel25d_20261204_012304_ws2"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25aF",
+      "short": "S25aF",
+      "desc": {
+        "zh": "官方 RGB + S25aF 骨架深度 · readout_nocontext_20261206_040924_ws2_ftest",
+        "en": "Official RGB + S25aF skeleton depth · readout_nocontext_20261206_040924_ws2_ftest",
+        "de": "Offizielles RGB + S25aF-Skeletttiefe · readout_nocontext_20261206_040924_ws2_ftest"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25a_d",
+      "short": "S25a_d",
+      "desc": {
+        "zh": "仅 S25a 骨架深度 · readout_skel25d_20261204_012304_ws2",
+        "en": "S25a skeleton depth only · readout_skel25d_20261204_012304_ws2",
+        "de": "Nur S25a-Skeletttiefe · readout_skel25d_20261204_012304_ws2"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25aF_d",
+      "short": "S25aF_d",
+      "desc": {
+        "zh": "仅 S25aF 骨架深度 · readout_nocontext_20261206_040924_ws2_ftest",
+        "en": "S25aF skeleton depth only · readout_nocontext_20261206_040924_ws2_ftest",
+        "de": "Nur S25aF-Skeletttiefe · readout_nocontext_20261206_040924_ws2_ftest"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25b",
+      "short": "S25b",
+      "desc": {
+        "zh": "S25b 的 RGB + 骨架深度 · readout_skel25d_20261204_012304_ws2",
+        "en": "S25b RGB + skeleton depth · readout_skel25d_20261204_012304_ws2",
+        "de": "S25b-RGB + Skeletttiefe · readout_skel25d_20261204_012304_ws2"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25bF",
+      "short": "S25bF",
+      "desc": {
+        "zh": "S25bF 的 RGB + 骨架深度 · readout_nocontext_20261206_040924_ws2_ftest",
+        "en": "S25bF RGB + skeleton depth · readout_nocontext_20261206_040924_ws2_ftest",
+        "de": "S25bF-RGB + Skeletttiefe · readout_nocontext_20261206_040924_ws2_ftest"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25b_rgb",
+      "short": "S25b_rgb",
+      "desc": {
+        "zh": "仅 S25b 的 RGB · readout_skel25d_20261204_012304_ws2",
+        "en": "S25b RGB only · readout_skel25d_20261204_012304_ws2",
+        "de": "Nur S25b-RGB · readout_skel25d_20261204_012304_ws2"
+      },
+      "n": 4,
+      "metrics": {}
+    },
+    {
+      "id": "S25bF_rgb",
+      "short": "S25bF_rgb",
+      "desc": {
+        "zh": "仅 S25bF 的 RGB · readout_nocontext_20261206_040924_ws2_ftest",
+        "en": "S25bF RGB only · readout_nocontext_20261206_040924_ws2_ftest",
+        "de": "Nur S25bF-RGB · readout_nocontext_20261206_040924_ws2_ftest"
+      },
+      "n": 4,
+      "metrics": {}
+    }
+  ]
+}

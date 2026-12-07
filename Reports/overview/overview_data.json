@@ -18628,6 +18628,1131 @@
           }
         ]
       }
+    },
+    {
+      "id": "readout-nocontext",
+      "date": "2026-12-07",
+      "reports": [
+        "20261206_readout_nocontext_ws2"
+      ],
+      "title": {
+        "zh": "去掉框外信息训练的头（F 全黑 / B base 整图加噪）",
+        "en": "Readout heads trained without outside-box context (fully black F / whole-image noise B)",
+        "de": "Readout-Köpfe ohne Kontext außerhalb der Box (vollständig schwarz F / Base mit verrauschtem Gesamtbild B)"
+      },
+      "short": "P2fo / S25 F / B",
+      "scope": {
+        "zh": "ws2 · 网球 430225、棒球 477320 · Seed 100 / 101 · FP32 · 36 条新轨迹 + 32 条复用",
+        "en": "ws2 · Tennis 430225 and baseball 477320 · Seeds 100 / 101 · FP32 · 36 new and 32 reused trajectories",
+        "de": "ws2 · Tennis 430225 und Baseball 477320 · Seeds 100 / 101 · FP32 · 36 neue und 32 wiederverwendete Trajektorien"
+      },
+      "why": {
+        "zh": "去掉训练时框外的干净信息，能否让自训 RGB 头和骨架图式深度头补出被遮挡的手臂？",
+        "en": "Does removing clean outside-box context during training help the trained RGB and skeleton-depth heads reconstruct an occluded arm?",
+        "de": "Können selbst trainierte RGB- und Skeletttiefenköpfe einen verdeckten Arm ergänzen, wenn beim Training der unverrauschte Kontext außerhalb der Box entfällt?"
+      },
+      "change": {
+        "zh": "F 在 Inpainting 上用全黑输入，B 在 SDXL base 上用整图加噪后移植到 Inpainting。用同一原图老师比较 RGB、深度和双项引导。",
+        "en": "Train F on fully black Inpainting inputs and B on whole-image noise with SDXL base, then transfer B to Inpainting. Compare RGB-only, depth-only and combined guidance against the same original-image teacher.",
+        "de": "F auf vollständig schwarzen Inpainting-Eingaben und B auf verrauschten Gesamtbildern mit SDXL Base trainieren. B für Inpainting übernehmen. Reine RGB-, reine Tiefen- und kombinierte Guidance mit derselben Zielpose aus dem Originalbild vergleichen."
+      },
+      "look": {
+        "zh": "去掉框外干净信息后，自训 RGB 头能把棒球手臂推出来。S25bF_rgb 与 S25bB_rgb 都在两个 seed 伸臂，2D 误差为 0.018 / 0.005 和 0.019 / 0.003，接近或低于 T4o_off 的 0.010 / 0.010。黑框版 S25b_rgb 仍是短臂。F 和 B 的效果相近，支持框外信息可能给了头走捷径的机会。在本实验中，两种训练 U-Net 都能得到这一改善。",
+        "en": "Removing clean outside-box context lets the trained RGB heads extend the baseball arm. S25bF_rgb and S25bB_rgb extend it at both seeds, with 2D errors of 0.018 / 0.005 and 0.019 / 0.003, close to or below T4o_off at 0.010 / 0.010. The black-box S25b_rgb leaves a short arm. Similar results for F and B support the outside-context shortcut hypothesis. Both training U-Nets achieved this improvement here.",
+        "de": "Ohne unverrauschten Kontext außerhalb der Box können die selbst trainierten RGB-Köpfe den Baseballarm ausstrecken. S25bF_rgb und S25bB_rgb schaffen dies bei beiden Seeds. Ihre 2D-Fehler von 0,018 / 0,005 und 0,019 / 0,003 liegen nahe bei oder unter T4o_off mit 0,010 / 0,010. Bei S25b_rgb mit Box-Training bleibt der Arm kurz. Die ähnlichen Ergebnisse für F und B stützen die Hypothese, dass der Außenkontext eine Abkürzung ermöglicht. Beide Trainings-U-Nets erreichen hier diese Verbesserung."
+      },
+      "numbers": {
+        "zh": "F / B 的自训 RGB 组都在棒球两个 seed 伸臂。P2fo 只在一个 seed 成功。骨架深度未改善伸臂，叠加后 seed 100 的表现下降。离线分数与置换结果解释不了引导差别。",
+        "en": "Trained F and B RGB heads extend the baseball arm at both seeds. P2fo succeeds at one seed. Skeleton depth fails to improve extension and weakens seed 100 when added to RGB. Offline scores and swapping do not explain the guidance gap.",
+        "de": "Die selbst trainierten RGB-Köpfe F und B strecken den Baseballarm bei beiden Seeds aus. P2fo gelingt dies bei einem Seed. Skeletttiefe verbessert die Armstreckung nicht und schwächt RGB bei Seed 100. Offline-Werte und Austausch erklären den Guidance-Unterschied nicht."
+      },
+      "next": {
+        "zh": "每组只有 2 案例 × 2 seed，结果只说明本批次的趋势。两个新 RGB 组在棒球都能伸臂，不过 seed 100 仍有小伪影，网球 seed 101 还出现文字或额外的手。",
+        "en": "Each group covers two cases and two seeds, so the results are directional. Both new RGB groups extend the baseball arm, with small artifacts at seed 100 and lettering or an extra hand in tennis seed 101.",
+        "de": "Jede Gruppe umfasst zwei Fälle und zwei Seeds. Die Ergebnisse zeigen daher eine Tendenz dieses Batches. Beide neuen RGB-Gruppen strecken den Baseballarm aus, mit kleinen Artefakten bei Seed 100 sowie Schrift oder einer zusätzlichen Hand beim Tennis mit Seed 101."
+      },
+      "notes": {
+        "zh": "棒球 2D 误差和 B0 配对差值用两个 seed（n=2）。遮挡骨 3D 角度用网球和棒球四条轨迹（n=4）。两个新 RGB 组仍有伪影，见正式报告图注。",
+        "en": "Baseball 2D errors and paired B0 differences use both seeds (n=2). Occluded-bone 3D angles use all four tennis and baseball trajectories (n=4). Both new RGB groups show artifacts documented in the final report captions.",
+        "de": "Die 2D-Fehler beim Baseball und die gepaarten Differenzen zu B0 verwenden beide Seeds (n=2). Die 3D-Winkel verdeckter Knochen verwenden alle vier Tennis- und Baseballtrajektorien (n=4). Beide neuen RGB-Gruppen zeigen Artefakte, die in den Bildtexten des Abschlussberichts beschrieben sind."
+      },
+      "batches": [
+        "kp25d_oracle_20261203_071654_ws2",
+        "readout_skel25d_20261204_012304_ws2",
+        "readout_nocontext_20261206_040924_ws2"
+      ],
+      "sources": [
+        {
+          "path": "../20261206_readout_nocontext_ws2/index.html",
+          "title": {
+            "zh": "去掉框外信息训练的头（F 全黑 / B base 整图加噪）",
+            "en": "Readout heads trained without outside-box context (fully black F / whole-image noise B)",
+            "de": "Readout-Köpfe ohne Kontext außerhalb der Box (vollständig schwarz F / Base mit verrauschtem Gesamtbild B)"
+          }
+        },
+        {
+          "path": "../20261206_readout_nocontext_ftest_ws2/index.html",
+          "title": {
+            "zh": "中期报告（已被正式报告取代）",
+            "en": "Interim report (superseded by the final report)",
+            "de": "Zwischenbericht (durch den Abschlussbericht ersetzt)"
+          }
+        }
+      ],
+      "evidence": [
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/guidance_steps.json",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/coco_sparse_mse.csv",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/coco_depth.csv",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/coco_protocol.json",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/latent_swap_depth.csv",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/latent_swap_rgb.csv",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/latent_swap_pairs.csv",
+        "../../1207/readout_nocontext_20261206_040924_ws2/analysis/latent_swap_donor_preference.csv"
+      ],
+      "groups": [
+        {
+          "id": "P2fo",
+          "code": "P2fo",
+          "family": 4,
+          "tweaks": {
+            "zh": "用全黑训练的 P2f RGB 骨架头替换 T4o_off 的官方头。权重来自 readout_pose2d_20261129_063949_ws2。",
+            "en": "Uses the fully black-trained P2f RGB skeleton head in the T4o_off setup. Weights come from readout_pose2d_20261129_063949_ws2.",
+            "de": "Verwendet im T4o_off-Aufbau den auf vollständig schwarzen Eingaben trainierten P2f-RGB-Skelettkopf. Die Gewichte stammen aus readout_pose2d_20261129_063949_ws2."
+          },
+          "change": {
+            "zh": "用全黑训练的 P2f RGB 骨架头替换 T4o_off 的官方头。权重来自 readout_pose2d_20261129_063949_ws2。",
+            "en": "Uses the fully black-trained P2f RGB skeleton head in the T4o_off setup. Weights come from readout_pose2d_20261129_063949_ws2.",
+            "de": "Verwendet im T4o_off-Aufbau den auf vollständig schwarzen Eingaben trainierten P2f-RGB-Skelettkopf. Die Gewichte stammen aus readout_pose2d_20261129_063949_ws2."
+          },
+          "assessment": {
+            "zh": "P2fo 对 seed 敏感。棒球 seed 101 完整伸臂（0.007），seed 100 仍推不动（0.118），只留下漂浮球状物。",
+            "en": "P2fo is seed-sensitive. Baseball seed 101 extends the arm (0.007), while seed 100 leaves a floating ball-like object and fails to extend the arm (0.118).",
+            "de": "P2fo hängt stark vom Seed ab. Beim Baseball ist der Arm mit Seed 101 ausgestreckt (0,007). Bei Seed 100 bleibt ein schwebendes ballartiges Objekt und der Arm bleibt kurz (0,118)."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-p2f"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.06239305774583358,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/P2fo",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.11821309379663057,
+                  "baseline": 0.05886481328265603,
+                  "delta": 0.05934828051397454,
+                  "angle2d": null,
+                  "angle3d": 72.22311118320305
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.006573021695036578,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.12082990460399447,
+                  "angle2d": null,
+                  "angle3d": 9.346356343640755
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 9.15320765053606
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.668176884720136
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25aF",
+          "code": "S25aF",
+          "family": 5,
+          "tweaks": {
+            "zh": "官方 RGB 骨架 + S25aF 的独立深度骨架项（F）。",
+            "en": "Official RGB skeleton + separate S25aF depth skeleton term (F).",
+            "de": "Offizielles RGB-Skelett + separater S25aF-Tiefenskelettterm (F)."
+          },
+          "change": {
+            "zh": "官方 RGB 骨架 + S25aF 的独立深度骨架项（F）。",
+            "en": "Official RGB skeleton + separate S25aF depth skeleton term (F).",
+            "de": "Offizielles RGB-Skelett + separater S25aF-Tiefenskelettterm (F)."
+          },
+          "assessment": {
+            "zh": "棒球 s100 未伸臂，s101 伸臂。",
+            "en": "Baseball arm stays short at s100 and extends at s101.",
+            "de": "Beim Baseball bleibt der Arm bei s100 kurz und ist bei s101 ausgestreckt."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "depth-skeleton-map-f",
+            "normalized"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.06644764377168866,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25aF",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.1260642364409573,
+                  "baseline": 0.05886481328265603,
+                  "delta": 0.06719942315830127,
+                  "angle2d": null,
+                  "angle3d": 79.36503213306082
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.0068310511024200354,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.12057187519661101,
+                  "angle2d": null,
+                  "angle3d": 18.55135340426829
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 9.97824083529616
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 24.666118954430136
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25aF_d",
+          "code": "S25aF_d",
+          "family": 5,
+          "tweaks": {
+            "zh": "仅用 S25aF 的单通道深度骨架项（F）。",
+            "en": "One-channel S25aF depth skeleton term only (F).",
+            "de": "Nur der Einkanal-S25aF-Tiefenskelettterm (F)."
+          },
+          "change": {
+            "zh": "仅用 S25aF 的单通道深度骨架项（F）。",
+            "en": "One-channel S25aF depth skeleton term only (F).",
+            "de": "Nur der Einkanal-S25aF-Tiefenskelettterm (F)."
+          },
+          "assessment": {
+            "zh": "棒球两 seed 都未伸臂，网球有粉橙色物和棕色布状伪影。",
+            "en": "No baseball arm extension at either seed. Tennis adds pink-orange and brown fabric-like artifacts.",
+            "de": "Beim Baseball bleibt der Arm bei beiden Seeds kurz. Beim Tennis erscheinen ein rosa-oranges und ein braunes stoffartiges Artefakt."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "depth-skeleton-map-f"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.1310390539788855,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25aF_d",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.13167150568299074,
+                  "baseline": 0.05886481328265603,
+                  "delta": 0.07280669240033472,
+                  "angle2d": null,
+                  "angle3d": 83.78504208090047
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.13040660227478024,
+                  "baseline": 0.12740292629903105,
+                  "delta": 0.003003675975749187,
+                  "angle2d": null,
+                  "angle3d": 86.25134386259536
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 14.941152963816359
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 14.072374797789035
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25bF",
+          "code": "S25bF",
+          "family": 5,
+          "tweaks": {
+            "zh": "S25bF 四通道头的自训 RGB 骨架项 + 深度骨架项（F）。",
+            "en": "Trained RGB and depth skeleton terms from the four-channel S25bF head (F).",
+            "de": "Selbst trainierte RGB- und Tiefenskelettterme des Vierkanalkopfes S25bF (F)."
+          },
+          "change": {
+            "zh": "S25bF 四通道头的自训 RGB 骨架项 + 深度骨架项（F）。",
+            "en": "Trained RGB and depth skeleton terms from the four-channel S25bF head (F).",
+            "de": "Selbst trainierte RGB- und Tiefenskelettterme des Vierkanalkopfes S25bF (F)."
+          },
+          "assessment": {
+            "zh": "棒球 s100 手臂短且出现文字牌，s101 伸臂。网球多出球拍状物和白色圆盘状区域。",
+            "en": "Baseball s100 has a short arm and lettered sign, and s101 extends the arm. Tennis adds a racket-like object and a white disc-like patch.",
+            "de": "Beim Baseball zeigt s100 einen kurzen Arm und ein Schild mit Schrift, s101 einen ausgestreckten Arm. Beim Tennis erscheinen ein schlägerartiges Objekt und eine weiße scheibenartige Fläche."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-s25bf",
+            "depth-skeleton-map-f",
+            "normalized"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.02933560755956713,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25bF",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.05289531112948368,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.005969502153172351,
+                  "angle2d": null,
+                  "angle3d": 44.59792678927312
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.005775903989650576,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.12162702230938047,
+                  "angle2d": null,
+                  "angle3d": 8.130402118833189
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 8.573091163222136
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 13.492741726139243
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25bF_rgb",
+          "code": "S25bF_rgb",
+          "family": 4,
+          "tweaks": {
+            "zh": "仅用 S25bF 四通道头的三个 RGB 骨架通道（F）。",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bF head (F).",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bF (F)."
+          },
+          "change": {
+            "zh": "仅用 S25bF 四通道头的三个 RGB 骨架通道（F）。",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bF head (F).",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bF (F)."
+          },
+          "assessment": {
+            "zh": "棒球两 seed 都伸臂，s100 球旁有黑色碎片。网球 s101 有伪文字。",
+            "en": "Baseball arm extends at both seeds, with a black fragment by the ball at s100. Tennis s101 has pseudo-lettering.",
+            "de": "Der Baseballarm ist bei beiden Seeds ausgestreckt. Bei s100 liegt ein schwarzes Fragment am Ball. Tennis s101 zeigt Schriftattrappen."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-s25bf"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.011380542138469963,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25bF_rgb",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.01751848677599904,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.041346326506657,
+                  "angle2d": null,
+                  "angle3d": 5.228614307584354
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.005242597500940888,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.12216032879809016,
+                  "angle2d": null,
+                  "angle3d": 9.979868575988737
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 8.672850814881262
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 11.031348602192768
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25aB",
+          "code": "S25aB",
+          "family": 5,
+          "tweaks": {
+            "zh": "官方 RGB 骨架 + S25aB 的独立深度骨架项（B）。",
+            "en": "Official RGB skeleton + separate S25aB depth skeleton term (B).",
+            "de": "Offizielles RGB-Skelett + separater S25aB-Tiefenskelettterm (B)."
+          },
+          "change": {
+            "zh": "官方 RGB 骨架 + S25aB 的独立深度骨架项（B）。",
+            "en": "Official RGB skeleton + separate S25aB depth skeleton term (B).",
+            "de": "Offizielles RGB-Skelett + separater S25aB-Tiefenskelettterm (B)."
+          },
+          "assessment": {
+            "zh": "棒球两 seed 都未伸臂。网球 s100 手旁有小块红褐痕迹。",
+            "en": "No baseball arm extension at either seed. Tennis s100 shows a small reddish-brown mark beside the hand.",
+            "de": "Beim Baseball bleibt der Arm bei beiden Seeds kurz. Tennis s100 zeigt einen kleinen rotbraunen Fleck neben der Hand."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "depth-skeleton-map-b",
+            "normalized"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.12721593730567732,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25aB",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.12438328782654497,
+                  "baseline": 0.05886481328265603,
+                  "delta": 0.06551847454388893,
+                  "angle2d": null,
+                  "angle3d": 48.67967232553845
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.13004858678480966,
+                  "baseline": 0.12740292629903105,
+                  "delta": 0.002645660485778606,
+                  "angle2d": null,
+                  "angle3d": 87.02987714559193
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 9.985462405365357
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 9.737053254757651
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25aB_d",
+          "code": "S25aB_d",
+          "family": 5,
+          "tweaks": {
+            "zh": "仅用 S25aB 的单通道深度骨架项（B）。",
+            "en": "One-channel S25aB depth skeleton term only (B).",
+            "de": "Nur der Einkanal-S25aB-Tiefenskelettterm (B)."
+          },
+          "change": {
+            "zh": "仅用 S25aB 的单通道深度骨架项（B）。",
+            "en": "One-channel S25aB depth skeleton term only (B).",
+            "de": "Nur der Einkanal-S25aB-Tiefenskelettterm (B)."
+          },
+          "assessment": {
+            "zh": "棒球两 seed 都未伸臂。网球 s101 多出人物上半身。",
+            "en": "No baseball arm extension at either seed. Tennis s101 adds a person’s upper body.",
+            "de": "Beim Baseball bleibt der Arm bei beiden Seeds kurz. Tennis s101 ergänzt den Oberkörper einer weiteren Person."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "depth-skeleton-map-b"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.1319855837747494,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25aB_d",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.13327981991212257,
+                  "baseline": 0.05886481328265603,
+                  "delta": 0.07441500662946654,
+                  "angle2d": null,
+                  "angle3d": 89.13438762196091
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.1306913476373762,
+                  "baseline": 0.12740292629903105,
+                  "delta": 0.0032884213383451433,
+                  "angle2d": null,
+                  "angle3d": 86.41013369265482
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 24.089846944773615
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 23.165506690446755
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25bB",
+          "code": "S25bB",
+          "family": 5,
+          "tweaks": {
+            "zh": "S25bB 四通道头的自训 RGB 骨架项 + 深度骨架项（B）。",
+            "en": "Trained RGB and depth skeleton terms from the four-channel S25bB head (B).",
+            "de": "Selbst trainierte RGB- und Tiefenskelettterme des Vierkanalkopfes S25bB (B)."
+          },
+          "change": {
+            "zh": "S25bB 四通道头的自训 RGB 骨架项 + 深度骨架项（B）。",
+            "en": "Trained RGB and depth skeleton terms from the four-channel S25bB head (B).",
+            "de": "Selbst trainierte RGB- und Tiefenskelettterme des Vierkanalkopfes S25bB (B)."
+          },
+          "assessment": {
+            "zh": "棒球 s100 手臂短、有网纹块，s101 伸臂。网球 s101 有伪文字和额外的手。",
+            "en": "Baseball s100 has a short arm and a mesh-like patch, and s101 extends the arm. Tennis s101 has pseudo-lettering and an extra hand.",
+            "de": "Beim Baseball zeigt s100 einen kurzen Arm und eine netzartige Fläche, s101 einen ausgestreckten Arm. Tennis s101 zeigt Schriftattrappen und eine zusätzliche Hand."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-s25bb",
+            "depth-skeleton-map-b",
+            "normalized"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.02804779923632204,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25bB",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.051081093662205104,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.007783719620450928,
+                  "angle2d": null,
+                  "angle3d": 42.76468117883381
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.005014504810438975,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.12238842148859208,
+                  "angle2d": null,
+                  "angle3d": 8.90410446830637
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 10.513599844557483
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 12.764129071690732
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "S25bB_rgb",
+          "code": "S25bB_rgb",
+          "family": 4,
+          "tweaks": {
+            "zh": "仅用 S25bB 四通道头的三个 RGB 骨架通道（B）。",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bB head (B).",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bB (B)."
+          },
+          "change": {
+            "zh": "仅用 S25bB 四通道头的三个 RGB 骨架通道（B）。",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bB head (B).",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bB (B)."
+          },
+          "assessment": {
+            "zh": "棒球两 seed 都伸臂，s100 腋下有肉色垂片。网球 s101 有额外的手。",
+            "en": "Baseball arm extends at both seeds, with a flesh-coloured flap under the shoulder at s100. Tennis s101 has an extra hand.",
+            "de": "Der Baseballarm ist bei beiden Seeds ausgestreckt. Bei s100 hängt ein hautfarbener Fortsatz unter der Schulter. Tennis s101 zeigt eine zusätzliche Hand."
+          },
+          "modules": [
+            "oracle-original",
+            "whole",
+            "rms",
+            "every-five",
+            "head-s25bb"
+          ],
+          "results": [
+            {
+              "report": "../20261206_readout_nocontext_ws2/index.html",
+              "machine": "ws2",
+              "sourceMachine": "ws2",
+              "batch": "readout_nocontext_20261206_040924_ws2",
+              "error": 0.011345733596586062,
+              "n": 2,
+              "total": 4,
+              "analysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "directionAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "media": "readout_nocontext_20261206_040924_ws2/S25bB_rgb",
+              "baselineMedia": "readout_nocontext_20261206_040924_ws2/B0",
+              "baselineMachine": "ws1",
+              "baselineAnalysis": "../../1207/readout_nocontext_20261206_040924_ws2/analysis/trajectories.csv",
+              "samples": {
+                "ann_477320/arm|100": {
+                  "error": 0.01940695702039656,
+                  "baseline": 0.05886481328265603,
+                  "delta": -0.03945785626225948,
+                  "angle2d": null,
+                  "angle3d": 9.015695974500463
+                },
+                "ann_477320/arm|101": {
+                  "error": 0.0032845101727755665,
+                  "baseline": 0.12740292629903105,
+                  "delta": -0.12411841612625549,
+                  "angle2d": null,
+                  "angle3d": 14.40283920797371
+                },
+                "ann_430225/lower_right_region|100": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 8.849090008391439
+                },
+                "ann_430225/lower_right_region|101": {
+                  "error": null,
+                  "baseline": null,
+                  "delta": null,
+                  "angle2d": null,
+                  "angle3d": 10.953084251788157
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "figures": {
+        "finalOverview": true,
+        "final": [
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/T4o_off/ann_477320_arm/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/K25o/ann_477320_arm/runs/K25o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/P2bo/ann_477320_arm/runs/P2bo_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a/ann_477320_arm/runs/S25a_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a_d/ann_477320_arm/runs/S25a_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b/ann_477320_arm/runs/S25b_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b_rgb/ann_477320_arm/runs/S25b_rgb_seed100/final_composited.jpg"
+              },
+              {
+                "label": "P2fo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/P2fo_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aF_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aF_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aF_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bF_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bF_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bF_rgb_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aB_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aB_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aB_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bB_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bB_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bB_rgb_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 477320,
+            "caseName": {
+              "zh": "棒球",
+              "en": "Baseball",
+              "de": "Baseball"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                135,
+                260,
+                441,
+                465
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/B0_sdxl_baseline/ann_477320_arm/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/T4o_off/ann_477320_arm/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/K25o/ann_477320_arm/runs/K25o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/P2bo/ann_477320_arm/runs/P2bo_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a/ann_477320_arm/runs/S25a_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a_d/ann_477320_arm/runs/S25a_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b/ann_477320_arm/runs/S25b_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b_rgb/ann_477320_arm/runs/S25b_rgb_seed101/final_composited.jpg"
+              },
+              {
+                "label": "P2fo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/P2fo_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aF_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aF_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aF_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bF_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bF_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bF_rgb_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aB_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aB_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25aB_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bB_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bB_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_477320_arm/runs/S25bB_rgb_seed101/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 100,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed100/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/T4o_off/ann_430225_lower_right_region/runs/T4o_off_seed100/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/K25o/ann_430225_lower_right_region/runs/K25o_seed100/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/P2bo/ann_430225_lower_right_region/runs/P2bo_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a/ann_430225_lower_right_region/runs/S25a_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a_d/ann_430225_lower_right_region/runs/S25a_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b/ann_430225_lower_right_region/runs/S25b_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b_rgb/ann_430225_lower_right_region/runs/S25b_rgb_seed100/final_composited.jpg"
+              },
+              {
+                "label": "P2fo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/P2fo_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aF_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aF_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aF_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bF_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bF_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bF_rgb_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aB_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25aB_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aB_d_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bB_seed100/final_composited.jpg"
+              },
+              {
+                "label": "S25bB_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bB_rgb_seed100/final_composited.jpg"
+              }
+            ]
+          },
+          {
+            "ann": 430225,
+            "caseName": {
+              "zh": "网球",
+              "en": "Tennis",
+              "de": "Tennis"
+            },
+            "seed": 101,
+            "crop": {
+              "size": [
+                1024,
+                1024
+              ],
+              "mask": [
+                512,
+                512,
+                1024,
+                1024
+              ]
+            },
+            "images": [
+              {
+                "label": "B0",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/B0_sdxl_baseline/ann_430225_lower_right_region/runs/B0_sdxl_baseline_seed101/final_composited.jpg"
+              },
+              {
+                "label": "T4o_off",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/T4o_off/ann_430225_lower_right_region/runs/T4o_off_seed101/final_composited.jpg"
+              },
+              {
+                "label": "K25o",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/K25o/ann_430225_lower_right_region/runs/K25o_seed101/final_composited.jpg"
+              },
+              {
+                "label": "P2bo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/P2bo/ann_430225_lower_right_region/runs/P2bo_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a/ann_430225_lower_right_region/runs/S25a_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25a_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25a_d/ann_430225_lower_right_region/runs/S25a_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b/ann_430225_lower_right_region/runs/S25b_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25b_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/references/S25b_rgb/ann_430225_lower_right_region/runs/S25b_rgb_seed101/final_composited.jpg"
+              },
+              {
+                "label": "P2fo",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/P2fo_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aF_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aF_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aF_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bF",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bF_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bF_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bF_rgb_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aB_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25aB_d",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25aB_d_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bB",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bB_seed101/final_composited.jpg"
+              },
+              {
+                "label": "S25bB_rgb",
+                "path": "../../1207/readout_nocontext_20261206_040924_ws2/outputs/stage1/ann_430225_lower_right_region/runs/S25bB_rgb_seed101/final_composited.jpg"
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "hubLink": "../index.html",
@@ -19376,6 +20501,32 @@
             "en": "The depth map uses the same OpenPose18 segments, line width and positions as render_pose, including occluded joints. Values along a segment linearly interpolate endpoint depths relative to the hip midpoint (kp25d v2 units, +z farther away). A factor of 0.828 maps values into the tanh range. Background is zero, and nearer segments overwrite farther ones at overlaps.",
             "de": "Die Tiefenkarte nutzt dieselben OpenPose18-Segmente, Strichbreiten und Positionen wie render_pose und zeichnet auch verdeckte Gelenke. Die Tiefe entlang eines Segments wird zwischen den Endgelenken linear interpoliert, relativ zur Hüftmitte (kp25d-v2-Einheiten, +z bedeutet weiter entfernt). Der Faktor 0,828 skaliert in den tanh-Bereich. Der Hintergrund ist null. Bei Überlappungen überdecken nähere Segmente die weiter entfernten."
           }
+        },
+        {
+          "id": "depth-skeleton-map-f",
+          "label": {
+            "zh": "F · 全黑训练的骨架深度",
+            "en": "F · skeleton depth trained on fully black inputs",
+            "de": "F · Skeletttiefe aus Training mit vollständig schwarzen Eingaben"
+          },
+          "description": {
+            "zh": "仅用 S25aF 的单通道深度骨架项（F）。",
+            "en": "One-channel S25aF depth skeleton term only (F).",
+            "de": "Nur der Einkanal-S25aF-Tiefenskelettterm (F)."
+          }
+        },
+        {
+          "id": "depth-skeleton-map-b",
+          "label": {
+            "zh": "B · base 整图加噪训练的骨架深度",
+            "en": "B · skeleton depth trained on whole-image noise with Base",
+            "de": "B · Skeletttiefe aus Base-Training mit verrauschtem Gesamtbild"
+          },
+          "description": {
+            "zh": "仅用 S25aB 的单通道深度骨架项（B）。",
+            "en": "One-channel S25aB depth skeleton term only (B).",
+            "de": "Nur der Einkanal-S25aB-Tiefenskelettterm (B)."
+          }
         }
       ]
     },
@@ -19667,6 +20818,32 @@
             "zh": "自训四通道头的 RGB 骨架项 + 深度骨架项。",
             "en": "RGB and depth skeleton terms from the trained four-channel head.",
             "de": "RGB- und Tiefenskelettterme des selbst trainierten Vierkanalkopfes."
+          }
+        },
+        {
+          "id": "head-s25bf",
+          "label": {
+            "zh": "S25bF · 全黑训练",
+            "en": "S25bF · fully black training",
+            "de": "S25bF · Training mit vollständig schwarzen Eingaben"
+          },
+          "description": {
+            "zh": "仅用 S25bF 四通道头的三个 RGB 骨架通道（F）。",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bF head (F).",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bF (F)."
+          }
+        },
+        {
+          "id": "head-s25bb",
+          "label": {
+            "zh": "S25bB · base 整图加噪训练",
+            "en": "S25bB · Base whole-image noise training",
+            "de": "S25bB · Base-Training mit verrauschtem Gesamtbild"
+          },
+          "description": {
+            "zh": "仅用 S25bB 四通道头的三个 RGB 骨架通道（B）。",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bB head (B).",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bB (B)."
           }
         }
       ]
@@ -20761,6 +21938,36 @@
         },
         "links": [
           "readout-skel25d"
+        ]
+      },
+      {
+        "stage": {
+          "zh": "去掉框外信息训练的头（F 全黑 / B base 整图加噪）",
+          "en": "Readout heads trained without outside-box context (fully black F / whole-image noise B)",
+          "de": "Readout-Köpfe ohne Kontext außerhalb der Box (vollständig schwarz F / Base mit verrauschtem Gesamtbild B)"
+        },
+        "problem": {
+          "zh": "去掉训练时框外的干净信息，能否让自训 RGB 头和骨架图式深度头补出被遮挡的手臂？",
+          "en": "Does removing clean outside-box context during training help the trained RGB and skeleton-depth heads reconstruct an occluded arm?",
+          "de": "Können selbst trainierte RGB- und Skeletttiefenköpfe einen verdeckten Arm ergänzen, wenn beim Training der unverrauschte Kontext außerhalb der Box entfällt?"
+        },
+        "idea": {
+          "zh": "训练时不给头看框外的干净像素。",
+          "en": "Remove clean outside-box context during head training.",
+          "de": "Beim Training der Köpfe den unverrauschten Kontext außerhalb der Box entfernen."
+        },
+        "plan": {
+          "zh": "F 在 Inpainting 上用全黑输入，B 在 SDXL base 上用整图加噪后移植到 Inpainting。用同一原图老师比较 RGB、深度和双项引导。",
+          "en": "Train F on fully black Inpainting inputs and B on whole-image noise with SDXL base, then transfer B to Inpainting. Compare RGB-only, depth-only and combined guidance against the same original-image teacher.",
+          "de": "F auf vollständig schwarzen Inpainting-Eingaben und B auf verrauschten Gesamtbildern mit SDXL Base trainieren. B für Inpainting übernehmen. Reine RGB-, reine Tiefen- und kombinierte Guidance mit derselben Zielpose aus dem Originalbild vergleichen."
+        },
+        "outcome": {
+          "zh": "F / B 的自训 RGB 组都在棒球两个 seed 伸臂。P2fo 只在一个 seed 成功。骨架深度未改善伸臂，叠加后 seed 100 的表现下降。离线分数与置换结果解释不了引导差别。",
+          "en": "Trained F and B RGB heads extend the baseball arm at both seeds. P2fo succeeds at one seed. Skeleton depth fails to improve extension and weakens seed 100 when added to RGB. Offline scores and swapping do not explain the guidance gap.",
+          "de": "Die selbst trainierten RGB-Köpfe F und B strecken den Baseballarm bei beiden Seeds aus. P2fo gelingt dies bei einem Seed. Skeletttiefe verbessert die Armstreckung nicht und schwächt RGB bei Seed 100. Offline-Werte und Austausch erklären den Guidance-Unterschied nicht."
+        },
+        "links": [
+          "readout-nocontext"
         ]
       }
     ],

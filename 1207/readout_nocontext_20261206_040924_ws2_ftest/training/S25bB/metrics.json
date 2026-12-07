@@ -1,0 +1,22 @@
+{
+  "best": {
+    "step": 2000,
+    "all": 0.03434242878016085,
+    "whole_image_noise": 0.03434242878016085
+  },
+  "history": [
+    {
+      "step": 1000,
+      "all": 0.034982625702396034,
+      "whole_image_noise": 0.034982625702396034
+    },
+    {
+      "step": 2000,
+      "all": 0.03434242878016085,
+      "whole_image_noise": 0.03434242878016085
+    }
+  ],
+  "input_distribution": {
+    "whole_image_noise": 16000
+  }
+}

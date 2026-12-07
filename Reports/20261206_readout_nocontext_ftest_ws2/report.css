@@ -1,0 +1,43 @@
+.top,.language{display:flex;align-items:center;gap:8px}
+.top{justify-content:space-between}
+.top a,.language button{color:#e5f2ee}
+.language button{padding:4px 11px;background:#1f414c;border-color:#56747e}
+.language button[aria-pressed="true"]{background:#d8f0e8;color:#143c3a;border-color:#d8f0e8}
+.status{color:#f5d6a5;margin:20px 0 0}
+.panel>p,.findings{max-width:96ch}
+.prose th,.prose td{text-align:left;white-space:normal;vertical-align:top}
+.pilot{background:#fff0e4;color:#783e18}
+.trace-chart svg{max-width:620px}
+.trace-axis{fill:#4a656d;font-size:12px}
+.trace-grid{stroke:#dbe5e8}
+.trace-line{fill:none;stroke-width:2.5;stroke-linejoin:round}
+.chart-legend{margin:4px 0 8px;gap:4px 18px;font-size:.81rem}
+.chart-legend a{display:inline-flex;gap:6px;align-items:center;text-underline-offset:2px}
+.key-line{width:24px;border-top:3px solid var(--series-color)}
+.key-line.dashed{border-top-style:dashed}
+.final-cases{display:grid;gap:20px}
+.final-cases figcaption{font-weight:650;margin-bottom:6px}
+.board{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#f7faf9}
+.board-art{position:relative;min-width:1700px}
+.board-art a{position:absolute;border-radius:3px}
+.board-art a:hover,.board-art a:focus-visible{outline:3px solid #197f70;outline-offset:-3px}
+.final-notes{margin:9px 0 0;padding-left:1.55rem;max-width:96ch}
+.final-notes li+li,.findings li+li{margin-top:7px}
+.findings{padding-left:1.55rem;margin:0}
+.step-control{flex:1;min-width:240px;max-width:660px}
+.step-control output{font-variant-numeric:tabular-nums}
+.step-control input{width:100%;margin:9px 0;accent-color:var(--accent);cursor:pointer}
+.step-control input:focus-visible{outline:3px solid #32a398;outline-offset:3px}
+.frame-table{margin-bottom:20px}
+.frame-table table{min-width:930px;table-layout:fixed}
+.frame-table th,.frame-table td{text-align:center;padding:5px}
+.frame-table td{vertical-align:middle}
+.frame-table .group-name{display:block;font-weight:650;margin-top:3px}
+.frame-table a{display:block;border-radius:4px;overflow:hidden}
+.frame-table img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#e8eef0}
+.frame-table .teacher{background:#f0f6f5}
+.frame-table .pair-end{border-right:1px solid var(--line)}
+.metric-table th:not(:first-child){text-align:center}
+.subhead{margin-top:20px}
+.technical-sources{overflow-wrap:anywhere}
+@media(max-width:700px){.board-art{min-width:1550px}}

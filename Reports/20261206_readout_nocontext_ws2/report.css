@@ -1,0 +1,12 @@
+.subhead{margin-top:22px}
+.board .media-button{min-width:2550px}
+.dialog-image img.wide{width:max(100%,5100px)}
+.captions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;font-size:.92rem;font-weight:400;margin:10px 0}
+.captions p{margin:0}
+.captions strong{display:block}
+.comparison td{min-width:118px}
+.group-sources code{overflow-wrap:anywhere}
+.group-sources ul{padding-left:1.35rem}
+.table-scroll td .group-code{font-weight:650;display:block}
+.swap-values td{white-space:nowrap}
+@media(max-width:700px){.captions{grid-template-columns:1fr}}

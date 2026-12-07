@@ -1,0 +1,590 @@
+{
+  "case": "ann_430225/lower_right_region",
+  "input_sha256": "f912488010bed62f92888a4ddfce3080679a2ac2a09af8a07c782749c4d38455",
+  "conditioning_sha256": {
+    "context": "cdb7637775d78275a11125607ae807c95c6a162ccd592a4b38ac0a1167302db4",
+    "text_embeds": "9249aa4928dde23f8b6ec2fb2cab13b5728ec3e4f98ea9d3b190d7ec40f2b3ec",
+    "time_ids": "911558d600fc9d20a5a6b0559f78ae89b8e5c3fcf83fc58eb0c60445366871d3",
+    "mask": "04bd6264a5237fccbacaa9a420c98e4d6748a16d94e25e71d748c8ae2b542b88",
+    "masked_image_latent": "cd1c7f2a2463f544824a588ff60fcba07ccc5f408d7fd0a1153cd71fea0d32ea"
+  },
+  "seeds": [
+    100,
+    101
+  ],
+  "steps": 100,
+  "cfg": 7.5,
+  "strength": 1.0,
+  "computation": "FP32 IEEE",
+  "latent_noise_FP16_rounded": true,
+  "hidden_RGB_used": false,
+  "model": {
+    "repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+        "bytes": 246144867
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+        "bytes": 1389382884
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+        "bytes": 5135178560
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+        "bytes": 167335338
+      }
+    },
+    "snapshot": "~/.cache/huggingface/hub/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e"
+  },
+  "prompt": "frozen empty text",
+  "missing_rgb": [
+    0,
+    0,
+    0
+  ],
+  "host_alias": "ws2",
+  "methods": [
+    [
+      "P2fo",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25aF",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25aF_d",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25bF",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25bF_rgb",
+      "spatial",
+      "reciprocal"
+    ]
+  ],
+  "source_skeleton_used": false,
+  "teacher_from_original": true,
+  "teacher_source_step": 0,
+  "teacher": {
+    "case": "ann_430225/lower_right_region",
+    "source": "HybrIK raw on unmasked COCO original",
+    "source_step": 0,
+    "source_image": "~/readout_guidance/data/raw/MSCOCO/images/train2017/000000181906.jpg",
+    "source_sha256": "a87472aae83177847d3a2f9904ae40e07deb8860b34959e673bcdb0415a3145e",
+    "image_id": 181906,
+    "original_size": [
+      640,
+      480
+    ],
+    "bbox": [
+      128.36,
+      135.91,
+      363.51,
+      428.22
+    ],
+    "scale": [
+      3.3467985857270603,
+      2.6953904388660037
+    ],
+    "offset": [
+      -310.58675604260884,
+      -247.71261324538597
+    ],
+    "registration": {
+      "inliers": 160,
+      "rms_px": 0.9557598413667835
+    },
+    "mask_box": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "mask_sha256": "a76a9f693cf0d0d8170c3b243a711b5d783533e528f7e109405ba178f78f00ea",
+    "nrdf": false,
+    "direct": false,
+    "depth_convention": "(z-z_pelvis) * canvas_focal_x / pelvis_camera_z / 1024",
+    "label_on_canvas": {
+      "directions": [
+        [
+          -0.5330132842063904,
+          -0.3488476276397705,
+          0.7708451151847839
+        ],
+        [
+          0.630112886428833,
+          -0.17180755734443665,
+          0.7572581171989441
+        ],
+        [
+          -0.08472292870283127,
+          0.5823596715927124,
+          -0.8085043430328369
+        ],
+        [
+          -0.15386177599430084,
+          -0.7604736685752869,
+          0.6308775544166565
+        ],
+        [
+          0.4049917757511139,
+          -0.7691183090209961,
+          0.49440741539001465
+        ],
+        [
+          -0.021593298763036728,
+          0.047080352902412415,
+          -0.9986576437950134
+        ],
+        [
+          0.002667858265340328,
+          -0.44415757060050964,
+          0.8959446549415588
+        ],
+        [
+          0.39623913168907166,
+          -0.708825409412384,
+          0.5835762023925781
+        ],
+        [
+          0.02098962850868702,
+          -0.5683159232139587,
+          -0.8225427269935608
+        ],
+        [
+          0.11776546388864517,
+          -0.56826251745224,
+          0.8143764138221741
+        ],
+        [
+          0.20182892680168152,
+          -0.4855465590953827,
+          0.8505937457084656
+        ],
+        [
+          -0.011570741422474384,
+          -0.1827450543642044,
+          -0.9830922484397888
+        ],
+        [
+          -0.5433969497680664,
+          -0.15849672257900238,
+          -0.8243775963783264
+        ],
+        [
+          0.4907793402671814,
+          0.02569734677672386,
+          -0.8709049224853516
+        ],
+        [
+          0.17276999354362488,
+          -0.5414511561393738,
+          -0.8227887153625488
+        ],
+        [
+          -0.9530388712882996,
+          -0.14375728368759155,
+          -0.26655346155166626
+        ],
+        [
+          0.8744698762893677,
+          -0.03708645701408386,
+          -0.4836600720882416
+        ],
+        [
+          -0.30239537358283997,
+          0.5939399003982544,
+          0.7455148696899414
+        ],
+        [
+          0.2216104418039322,
+          0.7169560790061951,
+          0.6609559655189514
+        ],
+        [
+          -0.4209865629673004,
+          0.7646089196205139,
+          0.48799946904182434
+        ],
+        [
+          0.5135984420776367,
+          0.7790781855583191,
+          0.35951897501945496
+        ],
+        [
+          -0.5460059642791748,
+          0.7392422556877136,
+          0.39420589804649353
+        ],
+        [
+          0.4267199635505676,
+          0.9035298228263855,
+          -0.03929389268159866
+        ]
+      ],
+      "lengths": [
+        0.11604069918394089,
+        0.11376970261335373,
+        0.11075302213430405,
+        0.38915348052978516,
+        0.3972184956073761,
+        0.13763974606990814,
+        0.4143502414226532,
+        0.4141731560230255,
+        0.058952562510967255,
+        0.1363428384065628,
+        0.13677187263965607,
+        0.21907810866832733,
+        0.14770495891571045,
+        0.14762486517429352,
+        0.08575710654258728,
+        0.09363632649183273,
+        0.09875001758337021,
+        0.27186915278434753,
+        0.26444509625434875,
+        0.2566002309322357,
+        0.26416048407554626,
+        0.08644751459360123,
+        0.0864143818616867
+      ],
+      "root": [
+        -0.34627625346183777,
+        0.21150845289230347,
+        5.863771438598633
+      ],
+      "uv": [
+        [
+          478.2979563432575,
+          537.9480589629507
+        ],
+        [
+          432.90700496209354,
+          509.7035292793333
+        ],
+        [
+          539.9367114666766,
+          523.3003464619856
+        ],
+        [
+          466.16083130579204,
+          583.0722946284984
+        ],
+        [
+          399.73574845285407,
+          321.6563121348168
+        ],
+        [
+          672.007784516851,
+          328.1100307306331
+        ],
+        [
+          456.46727510207427,
+          591.979258385072
+        ],
+        [
+          420.9181141317498,
+          218.2720004497071
+        ],
+        [
+          798.0722402193599,
+          153.99565012907493
+        ],
+        [
+          454.8877711135847,
+          570.5874255012955
+        ],
+        [
+          438.0402149724555,
+          176.66417313717045
+        ],
+        [
+          817.6713026296673,
+          119.10217640708856
+        ],
+        [
+          440.3880099163197,
+          548.7920426240235
+        ],
+        [
+          377.9462097671169,
+          557.9298745830697
+        ],
+        [
+          511.0835013951905,
+          577.2968490116639
+        ],
+        [
+          449.4775962533258,
+          517.0932966889923
+        ],
+        [
+          297.8535771131027,
+          549.1413187406326
+        ],
+        [
+          585.1037633527619,
+          576.26538738151
+        ],
+        [
+          244.88488594579007,
+          653.817039132465
+        ],
+        [
+          640.6961466004592,
+          701.2836218179336
+        ],
+        [
+          166.63309792441794,
+          779.1171767002215
+        ],
+        [
+          756.7627152550199,
+          835.5833914517298
+        ],
+        [
+          131.26879373003334,
+          819.2487172992135
+        ],
+        [
+          787.7813384206711,
+          888.7429842272702
+        ]
+      ],
+      "focal": [
+        4776.868785534458,
+        3847.1172143901063
+      ],
+      "principal": [
+        760.3887913900505,
+        399.1810920824549
+      ],
+      "confidence": [
+        0.0033866753801703453,
+        0.002412706147879362,
+        0.0030370063614100218,
+        0.003467464353889227,
+        0.018857115879654884,
+        0.018535876646637917,
+        0.0012609754921868443,
+        0.05118187889456749,
+        0.01746305823326111,
+        0.0006570252007804811,
+        0.014191931113600731,
+        0.005478008184581995,
+        0.002701874589547515,
+        0.003294501919299364,
+        0.002567023504525423,
+        0.005399906542152166,
+        0.020062172785401344,
+        0.01565258577466011,
+        0.03653186559677124,
+        0.03901144489645958,
+        0.019914504140615463,
+        0.013701544143259525,
+        0.00781189976260066,
+        0.015464834868907928,
+        0.0031308659818023443,
+        0.025002431124448776,
+        0.045574165880680084,
+        0.024858150631189346,
+        0.00833833497017622
+      ]
+    },
+    "asset_sha256": {
+      "~/HybrIK/pretrained_models/hybrik_hrnet.pth": "2151501a9999eca0940b5e8898511d964956f504780099e996e3ae59e22a94b4",
+      "~/HybrIK/configs/256x192_adam_lr1e-3-hrw48_cam_2x_w_pw3d_3dhp.yaml": "8424cd760438df34756fcc837af14ea0f975561f81041833b0dba4bd1cc564f8",
+      "~/HybrIK/model_files/basicModel_neutral_lbs_10_207_0_v1.0.0.pkl": "98e65c74ad9b998783132f00880d1025a8d64b158e040e6ef13a557e5098bc42",
+      "~/HybrIK/model_files/J_regressor_h36m.npy": "c655cd7013d7829eb9acbebf0e43f952a3fa0305a53c35880e39192bfb6444a0",
+      "~/HybrIK/model_files/h36m_mean_beta.npy": "c74dd6f5bf6ee81ba94e7e297f5ef3d9929f9543ab79b16edf9b698aacd3357a",
+      "~/HybrIK/hybrik/models/builder.py": "2111d6b9e4304f390c934ea5454f57975c12410c3138d010c4967f2a7455d65e",
+      "~/HybrIK/hybrik/models/HRNetWithCam.py": "cda76a470ea1973049612e3b0cf03bb61e0c96d34ee32a4683a2678dde3ebae3",
+      "~/HybrIK/hybrik/models/simple3dposeSMPLWithCam.py": "73514ce1581dd33a62469232f55cc016b3153f71c4d205dcecf84461e6ede09c",
+      "~/HybrIK/hybrik/models/layers/smpl/SMPL.py": "f823a8491d45692c229fb06ff316d158118dbfb0a71ece6475f8e07cc9ebcdd5",
+      "~/HybrIK/hybrik/models/layers/smpl/lbs.py": "27b654c58bdbd4907f432a3f6ac63a372151f47ceb7067637b6b6460c15cc8f6",
+      "~/HybrIK/hybrik/utils/presets/simple_transform_3d_smpl_cam.py": "36d6f397912f17a17e028dd3e8fb75136d7f17f962b95de60e81fdc9b86819fb"
+    },
+    "target_sha256": "ad3b8499c33d0de12444aeb53ae567852bcd222bada8c4225ba1346eec1b9970",
+    "raster_sha256": "e4f9e08da97c27c0558d8db2b464417de71ee816a1c38e53fff5f029ee48a2c6",
+    "overlay_sha256": "b5a9bfe2b044e74cefe890855b8ca4f7e2a62a9898c0bdf7c15055fda0d2ec4d"
+  },
+  "scheduler": {
+    "_class_name": "EulerDiscreteScheduler",
+    "_diffusers_version": "0.19.0.dev0",
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "beta_start": 0.00085,
+    "clip_sample": false,
+    "interpolation_type": "linear",
+    "num_train_timesteps": 1000,
+    "prediction_type": "epsilon",
+    "sample_max_value": 1.0,
+    "set_alpha_to_one": false,
+    "skip_prk_steps": true,
+    "steps_offset": 1,
+    "timestep_spacing": "leading",
+    "trained_betas": null,
+    "use_karras_sigmas": false
+  },
+  "recipes": {
+    "P2fo": {
+      "head": "P2f",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": null,
+      "normalize_components": false,
+      "depth_weight": 0.0
+    },
+    "S25aF": {
+      "head": "official",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB and skeleton depth MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": "S25aF",
+      "normalize_components": true,
+      "depth_weight": 1.0
+    },
+    "S25aF_d": {
+      "head": null,
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full skeleton depth MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": "S25aF",
+      "normalize_components": false,
+      "depth_weight": 1.0
+    },
+    "S25bF": {
+      "head": "S25bF",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB and skeleton depth MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": "S25bF",
+      "normalize_components": true,
+      "depth_weight": 1.0
+    },
+    "S25bF_rgb": {
+      "head": "S25bF",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": null,
+      "normalize_components": false,
+      "depth_weight": 0.0
+    }
+  },
+  "head_sha256": {
+    "official": "22846495706b47ac746603a439f02f59531c34fd7789a4f343fa276d7a0f5202",
+    "P2f": "5a31b47662ad150b5ec591bc9d1db1764e2047f4613a6a4b7654469be1de4b11",
+    "S25aF": "d6bad8f6f11f637e5a33b0e3e249943bc4b29b30e8a63a785a8c82f3a87f8c8b",
+    "S25bF": "c4b8913d68727120675061d793e8a76dfa344bf261f563f4cec5ffe8d129b2c0"
+  },
+  "depth_teacher_sha256": "1d3213fe375be7a0ec9072bad145e6791d4e2087d6bd6578fe788ff5b1561d1c"
+}

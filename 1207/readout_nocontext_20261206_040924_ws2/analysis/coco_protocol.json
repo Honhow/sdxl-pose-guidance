@@ -1,0 +1,81 @@
+{
+  "people": 2000,
+  "steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60
+  ],
+  "masks": {
+    "all_black/100%": 2000,
+    "rectangular/20%-30%": 743,
+    "rectangular/30%-40%": 433,
+    "rectangular/10%-20%": 538,
+    "rectangular/0%-10%": 286
+  },
+  "test_sha256": "12054e8f90d9b8883e10cb011f901542e1a084ac85b4764e5e8d723fb182840a",
+  "feature_dtype": "float32",
+  "swap_recipients": 500,
+  "rgb_loss": "archived P2b sparse MSE convention",
+  "pixel_depth": "foreground L1 in kp25d canvas units by covered bone/joint visibility",
+  "bone_depth": "EFT XY and predicted Z on the 12 shared OpenPose body edges, hidden distal joint",
+  "swap": "same noise, recipient conditioning, rectangular latent replacement, endpoints on both canvases",
+  "body_edges": [
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      12,
+      13
+    ]
+  ]
+}

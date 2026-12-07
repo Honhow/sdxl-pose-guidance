@@ -1,6 +1,699 @@
 window.REPORT_REGISTRY = {
   "reports": [
     {
+      "id": "20261206_readout_nocontext_ftest_ws2",
+      "experiment": "20261206_readout_nocontext",
+      "date": "2026-12-07",
+      "status": "partial",
+      "title": {
+        "zh": "去掉框外信息后的读出头 · 已被正式报告取代",
+        "en": "Readout heads trained without outside-mask context · Superseded by the final report",
+        "de": "Readout-Heads ohne Kontext außerhalb der Maske · Durch den Abschlussbericht ersetzt"
+      },
+      "question": {
+        "zh": "去掉框外的干净图像后，读出头学到了什么？它能否在生成时把被遮挡的手臂推出来？",
+        "en": "What does the readout head learn when clean pixels outside the mask are removed from training? Can it guide the model to generate the occluded arm?",
+        "de": "Was lernt der Readout-Head beim Training ohne die sauberen Bildpixel außerhalb der Maske? Kann er die Generierung des verdeckten Arms steuern?"
+      },
+      "conclusion": {
+        "zh": "去掉框外信息后，P2fo 和 S25bF_rgb 的 RGB 引导在棒球 s101 推出了完整的手臂。这支持黑框训练让头借助框外信息走捷径的猜测。",
+        "en": "After removing outside-mask context from training, RGB guidance from P2fo and S25bF_rgb produced a fully extended arm at baseball s101. This supports the hypothesis that black-rectangle training lets the head take a shortcut via the visible context.",
+        "de": "Nach dem Training ohne Kontext außerhalb der Maske erzeugte die RGB-Guidance mit P2fo und S25bF_rgb bei Baseball s101 einen vollständig ausgestreckten Arm. Das stützt die Vermutung, dass der Head beim Rechtecktraining den sichtbaren Kontext als Abkürzung nutzt."
+      },
+      "result_dir": "../../1207/readout_nocontext_20261206_040924_ws2_ftest",
+      "batch": "readout_nocontext_20261206_040924_ws2_ftest",
+      "images": [
+        "477320",
+        "430225"
+      ],
+      "seeds": [
+        100,
+        101
+      ],
+      "metric_defs": {},
+      "references": {},
+      "groups": [
+        {
+          "id": "B0_sdxl_baseline",
+          "short": "B0",
+          "desc": {
+            "zh": "原生 SDXL，无引导 · readout_skel25d_20261204_012304_ws2",
+            "en": "Native SDXL without guidance · readout_skel25d_20261204_012304_ws2",
+            "de": "Unverändertes SDXL ohne Guidance · readout_skel25d_20261204_012304_ws2"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "T4o_off",
+          "short": "T4o_off",
+          "desc": {
+            "zh": "仅官方 RGB · readout_skel25d_20261204_012304_ws2",
+            "en": "Official RGB only · readout_skel25d_20261204_012304_ws2",
+            "de": "Nur offizielles RGB · readout_skel25d_20261204_012304_ws2"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "P2bo",
+          "short": "P2bo",
+          "desc": {
+            "zh": "P2b RGB · readout_skel25d_20261204_012304_ws2",
+            "en": "P2b RGB · readout_skel25d_20261204_012304_ws2",
+            "de": "P2b-RGB · readout_skel25d_20261204_012304_ws2"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "P2fo",
+          "short": "P2fo",
+          "desc": {
+            "zh": "P2f RGB · readout_nocontext_20261206_040924_ws2_ftest",
+            "en": "P2f RGB · readout_nocontext_20261206_040924_ws2_ftest",
+            "de": "P2f-RGB · readout_nocontext_20261206_040924_ws2_ftest"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25a",
+          "short": "S25a",
+          "desc": {
+            "zh": "官方 RGB + S25a 骨架深度 · readout_skel25d_20261204_012304_ws2",
+            "en": "Official RGB + S25a skeleton depth · readout_skel25d_20261204_012304_ws2",
+            "de": "Offizielles RGB + S25a-Skeletttiefe · readout_skel25d_20261204_012304_ws2"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25aF",
+          "short": "S25aF",
+          "desc": {
+            "zh": "官方 RGB + S25aF 骨架深度 · readout_nocontext_20261206_040924_ws2_ftest",
+            "en": "Official RGB + S25aF skeleton depth · readout_nocontext_20261206_040924_ws2_ftest",
+            "de": "Offizielles RGB + S25aF-Skeletttiefe · readout_nocontext_20261206_040924_ws2_ftest"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25a_d",
+          "short": "S25a_d",
+          "desc": {
+            "zh": "仅 S25a 骨架深度 · readout_skel25d_20261204_012304_ws2",
+            "en": "S25a skeleton depth only · readout_skel25d_20261204_012304_ws2",
+            "de": "Nur S25a-Skeletttiefe · readout_skel25d_20261204_012304_ws2"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25aF_d",
+          "short": "S25aF_d",
+          "desc": {
+            "zh": "仅 S25aF 骨架深度 · readout_nocontext_20261206_040924_ws2_ftest",
+            "en": "S25aF skeleton depth only · readout_nocontext_20261206_040924_ws2_ftest",
+            "de": "Nur S25aF-Skeletttiefe · readout_nocontext_20261206_040924_ws2_ftest"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25b",
+          "short": "S25b",
+          "desc": {
+            "zh": "S25b 的 RGB + 骨架深度 · readout_skel25d_20261204_012304_ws2",
+            "en": "S25b RGB + skeleton depth · readout_skel25d_20261204_012304_ws2",
+            "de": "S25b-RGB + Skeletttiefe · readout_skel25d_20261204_012304_ws2"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25bF",
+          "short": "S25bF",
+          "desc": {
+            "zh": "S25bF 的 RGB + 骨架深度 · readout_nocontext_20261206_040924_ws2_ftest",
+            "en": "S25bF RGB + skeleton depth · readout_nocontext_20261206_040924_ws2_ftest",
+            "de": "S25bF-RGB + Skeletttiefe · readout_nocontext_20261206_040924_ws2_ftest"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25b_rgb",
+          "short": "S25b_rgb",
+          "desc": {
+            "zh": "仅 S25b 的 RGB · readout_skel25d_20261204_012304_ws2",
+            "en": "S25b RGB only · readout_skel25d_20261204_012304_ws2",
+            "de": "Nur S25b-RGB · readout_skel25d_20261204_012304_ws2"
+          },
+          "n": 4,
+          "metrics": {}
+        },
+        {
+          "id": "S25bF_rgb",
+          "short": "S25bF_rgb",
+          "desc": {
+            "zh": "仅 S25bF 的 RGB · readout_nocontext_20261206_040924_ws2_ftest",
+            "en": "S25bF RGB only · readout_nocontext_20261206_040924_ws2_ftest",
+            "de": "Nur S25bF-RGB · readout_nocontext_20261206_040924_ws2_ftest"
+          },
+          "n": 4,
+          "metrics": {}
+        }
+      ],
+      "url": "20261206_readout_nocontext_ftest_ws2/index.html"
+    },
+    {
+      "id": "20261206_readout_nocontext_ws2",
+      "experiment": "20261206_readout_nocontext",
+      "date": "2026-12-07",
+      "status": "final",
+      "title": {
+        "zh": "去掉框外信息训练的头（F 全黑 / B base 整图加噪）",
+        "en": "Readout heads trained without outside-box context (fully black F / whole-image noise B)",
+        "de": "Readout-Köpfe ohne Kontext außerhalb der Box (vollständig schwarz F / Base mit verrauschtem Gesamtbild B)"
+      },
+      "question": {
+        "zh": "去掉训练时框外的干净信息，能否让自训 RGB 头和骨架图式深度头补出被遮挡的手臂？",
+        "en": "Does removing clean outside-box context during training help the trained RGB and skeleton-depth heads reconstruct an occluded arm?",
+        "de": "Können selbst trainierte RGB- und Skeletttiefenköpfe einen verdeckten Arm ergänzen, wenn beim Training der unverrauschte Kontext außerhalb der Box entfällt?"
+      },
+      "conclusion": {
+        "zh": "去掉框外干净信息后，自训 RGB 头能把棒球手臂推出来。S25bF_rgb 与 S25bB_rgb 都在两个 seed 伸臂，2D 误差为 0.018 / 0.005 和 0.019 / 0.003，接近或低于 T4o_off 的 0.010 / 0.010。黑框版 S25b_rgb 仍是短臂。F 和 B 的效果相近，支持框外信息可能给了头走捷径的机会。在本实验中，两种训练 U-Net 都能得到这一改善。",
+        "en": "Removing clean outside-box context lets the trained RGB heads extend the baseball arm. S25bF_rgb and S25bB_rgb extend it at both seeds, with 2D errors of 0.018 / 0.005 and 0.019 / 0.003, close to or below T4o_off at 0.010 / 0.010. The black-box S25b_rgb leaves a short arm. Similar results for F and B support the outside-context shortcut hypothesis. Both training U-Nets achieved this improvement here.",
+        "de": "Ohne unverrauschten Kontext außerhalb der Box können die selbst trainierten RGB-Köpfe den Baseballarm ausstrecken. S25bF_rgb und S25bB_rgb schaffen dies bei beiden Seeds. Ihre 2D-Fehler von 0,018 / 0,005 und 0,019 / 0,003 liegen nahe bei oder unter T4o_off mit 0,010 / 0,010. Bei S25b_rgb mit Box-Training bleibt der Arm kurz. Die ähnlichen Ergebnisse für F und B stützen die Hypothese, dass der Außenkontext eine Abkürzung ermöglicht. Beide Trainings-U-Nets erreichen hier diese Verbesserung."
+      },
+      "result_dir": "../../1207/readout_nocontext_20261206_040924_ws2",
+      "batch": "readout_nocontext_20261206_040924_ws2",
+      "images": [
+        "477320",
+        "430225"
+      ],
+      "seeds": [
+        100,
+        101
+      ],
+      "metric_defs": {
+        "oracle_final_mask_error_diag": {
+          "zh": "原图老师 2D 误差（仅棒球）",
+          "en": "2D error to original-image teacher (baseball only)",
+          "de": "2D-Fehler zur Zielpose aus dem Originalbild (nur Baseball)",
+          "better": "lower",
+          "digits": 3
+        },
+        "hybrik_hidden_to_oracle_deg": {
+          "zh": "被遮挡骨 3D 角度",
+          "en": "Occluded-bone 3D angle",
+          "de": "3D-Winkel verdeckter Knochen",
+          "better": "lower",
+          "digits": 1
+        }
+      },
+      "references": {},
+      "groups": [
+        {
+          "id": "B0_sdxl_baseline",
+          "short": "B0",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.09313386979084354,
+            "hybrik_hidden_to_oracle_deg": 43.526360321373055
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "原始 SDXL，零引导。 · kp25d_oracle_20261203_071654_ws2",
+            "en": "Original SDXL with zero guidance. · kp25d_oracle_20261203_071654_ws2",
+            "de": "Originales SDXL ohne Guidance. · kp25d_oracle_20261203_071654_ws2"
+          }
+        },
+        {
+          "id": "T4o_off",
+          "short": "T4o_off",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.009939480887196012,
+            "hybrik_hidden_to_oracle_deg": 15.326012761991631
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "官方 2D 头 RGB 骨架项。 · kp25d_oracle_20261203_071654_ws2",
+            "en": "RGB skeleton term from the official 2D head. · kp25d_oracle_20261203_071654_ws2",
+            "de": "RGB-Skelettterm des offiziellen 2D-Kopfes. · kp25d_oracle_20261203_071654_ws2"
+          }
+        },
+        {
+          "id": "K25o",
+          "short": "K25o",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.030398906188420942,
+            "hybrik_hidden_to_oracle_deg": 20.068061206888377
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "kp25d v2 关节点的 XY + 深度项。 · kp25d_oracle_20261203_071654_ws2",
+            "en": "Joint XY and depth terms from kp25d v2. · kp25d_oracle_20261203_071654_ws2",
+            "de": "XY- und Tiefenterme für Gelenkpunkte aus kp25d v2. · kp25d_oracle_20261203_071654_ws2"
+          }
+        },
+        {
+          "id": "P2bo",
+          "short": "P2bo",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.04524526092524632,
+            "hybrik_hidden_to_oracle_deg": 20.876629345776053
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "在 T4o_off 设置中换用已训练的 P2b RGB 头（readout_pose2d_20261129_063949_ws2）。 · readout_skel25d_20261204_012304_ws2",
+            "en": "T4o_off setup with the previously trained P2b RGB head (readout_pose2d_20261129_063949_ws2). · readout_skel25d_20261204_012304_ws2",
+            "de": "T4o_off-Aufbau mit dem vortrainierten P2b-RGB-Kopf (readout_pose2d_20261129_063949_ws2). · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "S25a",
+          "short": "S25a",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.025849793681754767,
+            "hybrik_hidden_to_oracle_deg": 21.587091613373225
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "冻结的官方 2D 头 RGB 骨架项 + 独立分支的深度骨架项。 · readout_skel25d_20261204_012304_ws2",
+            "en": "RGB skeleton term from the frozen official 2D head plus the separate branch’s depth skeleton term. · readout_skel25d_20261204_012304_ws2",
+            "de": "RGB-Skelettterm des eingefrorenen offiziellen 2D-Kopfes plus Tiefenskelettterm des separaten Zweigs. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "S25a_d",
+          "short": "S25a_d",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.13097662641354246,
+            "hybrik_hidden_to_oracle_deg": 48.405531636705675
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "只用 S25a 独立分支的深度骨架项。 · readout_skel25d_20261204_012304_ws2",
+            "en": "Depth skeleton term from the separate S25a branch alone. · readout_skel25d_20261204_012304_ws2",
+            "de": "Nur der Tiefenskelettterm des separaten S25a-Zweigs. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "S25b",
+          "short": "S25b",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.12806549186934804,
+            "hybrik_hidden_to_oracle_deg": 44.47876735343338
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "自训四通道头的 RGB 骨架项 + 深度骨架项。 · readout_skel25d_20261204_012304_ws2",
+            "en": "RGB and depth skeleton terms from the trained four-channel head. · readout_skel25d_20261204_012304_ws2",
+            "de": "RGB- und Tiefenskelettterme des selbst trainierten Vierkanalkopfes. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "S25b_rgb",
+          "short": "S25b_rgb",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.047804694564477127,
+            "hybrik_hidden_to_oracle_deg": 21.18149085807966
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "只用自训 S25b 头的三个 RGB 通道。 · readout_skel25d_20261204_012304_ws2",
+            "en": "Only the three RGB channels of the trained S25b head. · readout_skel25d_20261204_012304_ws2",
+            "de": "Nur die drei RGB-Kanäle des selbst trainierten S25b-Kopfes. · readout_skel25d_20261204_012304_ws2"
+          }
+        },
+        {
+          "id": "P2fo",
+          "short": "P2fo",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.06239305774583358,
+            "hybrik_hidden_to_oracle_deg": 26.097713015525
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "用全黑训练的 P2f RGB 骨架头替换 T4o_off 的官方头。权重来自 readout_pose2d_20261129_063949_ws2。 · readout_nocontext_20261206_040924_ws2",
+            "en": "Uses the fully black-trained P2f RGB skeleton head in the T4o_off setup. Weights come from readout_pose2d_20261129_063949_ws2. · readout_nocontext_20261206_040924_ws2",
+            "de": "Verwendet im T4o_off-Aufbau den auf vollständig schwarzen Eingaben trainierten P2f-RGB-Skelettkopf. Die Gewichte stammen aus readout_pose2d_20261129_063949_ws2. · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25aF",
+          "short": "S25aF",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.06644764377168866,
+            "hybrik_hidden_to_oracle_deg": 33.14018633176386
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "官方 RGB 骨架 + S25aF 的独立深度骨架项（F）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "Official RGB skeleton + separate S25aF depth skeleton term (F). · readout_nocontext_20261206_040924_ws2",
+            "de": "Offizielles RGB-Skelett + separater S25aF-Tiefenskelettterm (F). · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25aF_d",
+          "short": "S25aF_d",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.1310390539788855,
+            "hybrik_hidden_to_oracle_deg": 49.7624784262753
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "仅用 S25aF 的单通道深度骨架项（F）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "One-channel S25aF depth skeleton term only (F). · readout_nocontext_20261206_040924_ws2",
+            "de": "Nur der Einkanal-S25aF-Tiefenskelettterm (F). · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25bF",
+          "short": "S25bF",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.02933560755956713,
+            "hybrik_hidden_to_oracle_deg": 18.698540449366924
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "S25bF 四通道头的自训 RGB 骨架项 + 深度骨架项（F）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "Trained RGB and depth skeleton terms from the four-channel S25bF head (F). · readout_nocontext_20261206_040924_ws2",
+            "de": "Selbst trainierte RGB- und Tiefenskelettterme des Vierkanalkopfes S25bF (F). · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25bF_rgb",
+          "short": "S25bF_rgb",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.011380542138469963,
+            "hybrik_hidden_to_oracle_deg": 8.72817057516178
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "仅用 S25bF 四通道头的三个 RGB 骨架通道（F）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bF head (F). · readout_nocontext_20261206_040924_ws2",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bF (F). · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25aB",
+          "short": "S25aB",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.12721593730567732,
+            "hybrik_hidden_to_oracle_deg": 38.858016282813345
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "官方 RGB 骨架 + S25aB 的独立深度骨架项（B）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "Official RGB skeleton + separate S25aB depth skeleton term (B). · readout_nocontext_20261206_040924_ws2",
+            "de": "Offizielles RGB-Skelett + separater S25aB-Tiefenskelettterm (B). · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25aB_d",
+          "short": "S25aB_d",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.1319855837747494,
+            "hybrik_hidden_to_oracle_deg": 55.69996873745903
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "仅用 S25aB 的单通道深度骨架项（B）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "One-channel S25aB depth skeleton term only (B). · readout_nocontext_20261206_040924_ws2",
+            "de": "Nur der Einkanal-S25aB-Tiefenskelettterm (B). · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25bB",
+          "short": "S25bB",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.02804779923632204,
+            "hybrik_hidden_to_oracle_deg": 18.7366286408471
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "S25bB 四通道头的自训 RGB 骨架项 + 深度骨架项（B）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "Trained RGB and depth skeleton terms from the four-channel S25bB head (B). · readout_nocontext_20261206_040924_ws2",
+            "de": "Selbst trainierte RGB- und Tiefenskelettterme des Vierkanalkopfes S25bB (B). · readout_nocontext_20261206_040924_ws2"
+          }
+        },
+        {
+          "id": "S25bB_rgb",
+          "short": "S25bB_rgb",
+          "n": 4,
+          "metrics": {
+            "oracle_final_mask_error_diag": 0.011345733596586062,
+            "hybrik_hidden_to_oracle_deg": 10.805177360663443
+          },
+          "metric_n": {
+            "oracle_final_mask_error_diag": 2,
+            "hybrik_hidden_to_oracle_deg": 4
+          },
+          "desc": {
+            "zh": "仅用 S25bB 四通道头的三个 RGB 骨架通道（B）。 · readout_nocontext_20261206_040924_ws2",
+            "en": "Only the three RGB skeleton channels of the four-channel S25bB head (B). · readout_nocontext_20261206_040924_ws2",
+            "de": "Nur die drei RGB-Skelettkanäle des Vierkanalkopfes S25bB (B). · readout_nocontext_20261206_040924_ws2"
+          }
+        }
+      ],
+      "url": "20261206_readout_nocontext_ws2/index.html"
+    },
+    {
+      "id": "20261207_readout_gallery_ws2",
+      "experiment": "20261207_readout_gallery",
+      "date": "2026-12-07",
+      "status": "final",
+      "title": {
+        "zh": "各头在 COCO 测试人上读出了什么",
+        "en": "What the readout heads see on COCO",
+        "de": "Was die Readout-Köpfe auf COCO erkennen"
+      },
+      "question": {
+        "zh": "在相同输入和噪声下，九个头分别读出怎样的 RGB 和深度骨架？",
+        "en": "What RGB and depth skeletons do nine heads read out under the same input and noise?",
+        "de": "Welche RGB- und Tiefenskelette liefern neun Köpfe bei gleicher Eingabe und gleichem Rauschen?"
+      },
+      "conclusion": {
+        "zh": "16 人目测。深度常是色团或轮廓。大黑框第 5 步可见 RGB 线条清晰度差异，后期主姿态大体相近。",
+        "en": "Visual review of 16 people. Depth often gives blobs or outlines. RGB line sharpness differs at step 5 with a black rectangle, with broadly similar main poses later.",
+        "de": "Sichtprüfung an 16 Personen. Tiefe zeigt oft Farbflecken oder Umrisse. Mit schwarzem Rechteck variiert die Schärfe der RGB-Linien bei Schritt 5. Später ähneln sich die Hauptposen."
+      },
+      "result_dir": "../../1207/readout_nocontext_20261206_040924_ws2/gallery",
+      "batch": "readout_nocontext_20261206_040924_ws2",
+      "cohort": {
+        "zh": "16 人 · 108 张图",
+        "en": "16 people · 108 images",
+        "de": "16 Personen · 108 Bilder"
+      },
+      "images": [
+        "coco:493087",
+        "coco:2152969",
+        "coco:196235",
+        "coco:1695048",
+        "coco:537719",
+        "coco:2163093",
+        "coco:2160596",
+        "coco:1721141",
+        "coco:517201",
+        "coco:431342",
+        "coco:1231336",
+        "coco:528377",
+        "coco:1234660",
+        "coco:1704660",
+        "coco:465168",
+        "coco:466554"
+      ],
+      "seeds": [
+        20281318,
+        20281550,
+        20281691,
+        20281697,
+        20281423,
+        20282174,
+        20282230,
+        20282253,
+        20281222,
+        20281410,
+        20282771,
+        20282798,
+        20281480,
+        20281946,
+        20282610,
+        20282929
+      ],
+      "groups": [
+        {
+          "id": "official",
+          "short": "official",
+          "desc": {
+            "zh": "官方 RGB",
+            "en": "Official RGB",
+            "de": "Offizielles RGB"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "P2b",
+          "short": "P2b",
+          "desc": {
+            "zh": "黑框版 RGB",
+            "en": "Black-box RGB",
+            "de": "RGB aus Rechteck-Training"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "S25a",
+          "short": "S25a",
+          "desc": {
+            "zh": "黑框版深度",
+            "en": "Black-box depth",
+            "de": "Tiefe aus Rechteck-Training"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "S25b",
+          "short": "S25b",
+          "desc": {
+            "zh": "黑框版 RGB 与深度",
+            "en": "Black-box RGB and depth",
+            "de": "RGB und Tiefe aus Rechteck-Training"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "P2f",
+          "short": "P2f",
+          "desc": {
+            "zh": "全黑 F RGB",
+            "en": "All-black F RGB",
+            "de": "RGB aus Training mit vollständig schwarzen Eingaben"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "S25aF",
+          "short": "S25aF",
+          "desc": {
+            "zh": "全黑 F 深度",
+            "en": "All-black F depth",
+            "de": "Tiefe aus Training mit vollständig schwarzen Eingaben"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "S25bF",
+          "short": "S25bF",
+          "desc": {
+            "zh": "全黑 F RGB 与深度",
+            "en": "All-black F RGB and depth",
+            "de": "RGB und Tiefe aus Training mit vollständig schwarzen Eingaben"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "S25aB",
+          "short": "S25aB",
+          "desc": {
+            "zh": "SDXL base B 深度",
+            "en": "SDXL Base B depth",
+            "de": "Tiefe aus SDXL-Base-Training"
+          },
+          "n": 16,
+          "metrics": {}
+        },
+        {
+          "id": "S25bB",
+          "short": "S25bB",
+          "desc": {
+            "zh": "SDXL base B RGB 与深度",
+            "en": "SDXL Base B RGB and depth",
+            "de": "RGB und Tiefe aus SDXL-Base-Training"
+          },
+          "n": 16,
+          "metrics": {}
+        }
+      ],
+      "metric_defs": {},
+      "references": {},
+      "url": "20261207_readout_gallery_ws2/index.html"
+    },
+    {
       "id": "20261203_readout_skel25d_ws2",
       "experiment": "20261203_readout_skel25d",
       "date": "2026-12-05",
@@ -7562,7 +8255,7 @@ window.REPORT_REGISTRY = {
   "overview": {
     "id": "overview",
     "kind": "overview",
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "title": {
       "zh": "PoseGuidance 实验总览",
       "en": "PoseGuidance experiment overview",

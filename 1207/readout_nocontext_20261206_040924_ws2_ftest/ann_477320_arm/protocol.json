@@ -1,0 +1,590 @@
+{
+  "case": "ann_477320/arm",
+  "input_sha256": "43b5bc997defc065e77e17e5fbb1f6a73154e2b9f34ff4eb5f3ca9b03f6550e3",
+  "conditioning_sha256": {
+    "context": "cdb7637775d78275a11125607ae807c95c6a162ccd592a4b38ac0a1167302db4",
+    "text_embeds": "9249aa4928dde23f8b6ec2fb2cab13b5728ec3e4f98ea9d3b190d7ec40f2b3ec",
+    "time_ids": "911558d600fc9d20a5a6b0559f78ae89b8e5c3fcf83fc58eb0c60445366871d3",
+    "mask": "7910c17f37407591567b485ccdc7c251f4321d6e125a5f25374c94282f0b1111",
+    "masked_image_latent": "ad883279b7a76c88ed7441d7cd4ccfe722240f1e49dd14da096a1463ef6dc0f8"
+  },
+  "seeds": [
+    100,
+    101
+  ],
+  "steps": 100,
+  "cfg": 7.5,
+  "strength": 1.0,
+  "computation": "FP32 IEEE",
+  "latent_noise_FP16_rounded": true,
+  "hidden_RGB_used": false,
+  "model": {
+    "repo": "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
+    "revision": "115134f363124c53c7d878647567d04daf26e41e",
+    "files": {
+      "text_encoder/model.fp16.safetensors": {
+        "sha256": "fc83cf401d930147807e7c44021c164bcc5508c9d4cc0ff35f4e354685ca9cd0",
+        "bytes": 246144867
+      },
+      "text_encoder_2/model.fp16.safetensors": {
+        "sha256": "a8622bd41f8d359df484fdf9de091edb9337a2fd747f0a5c9c320a62e24d1fd3",
+        "bytes": 1389382884
+      },
+      "unet/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "6470840731e98cc16713ddf3ac7ee458c9fdbcb881a98c6727cd4a938f227d3f",
+        "bytes": 5135178560
+      },
+      "vae/diffusion_pytorch_model.fp16.safetensors": {
+        "sha256": "4ad62825e5c8b31eefb77355ba6693785619bf7d669d9b1a6fd9f19dec6d65b3",
+        "bytes": 167335338
+      }
+    },
+    "snapshot": "~/.cache/huggingface/hub/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots/115134f363124c53c7d878647567d04daf26e41e"
+  },
+  "prompt": "frozen empty text",
+  "missing_rgb": [
+    0,
+    0,
+    0
+  ],
+  "host_alias": "ws2",
+  "methods": [
+    [
+      "P2fo",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25aF",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25aF_d",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25bF",
+      "spatial",
+      "reciprocal"
+    ],
+    [
+      "S25bF_rgb",
+      "spatial",
+      "reciprocal"
+    ]
+  ],
+  "source_skeleton_used": false,
+  "teacher_from_original": true,
+  "teacher_source_step": 0,
+  "teacher": {
+    "case": "ann_477320/arm",
+    "source": "HybrIK raw on unmasked COCO original",
+    "source_step": 0,
+    "source_image": "~/readout_guidance/data/raw/MSCOCO/images/train2017/000000079503.jpg",
+    "source_sha256": "0a569701925e9e60ec1ee1a5746f17bce9bbc06a1292f68a8789591f4af27432",
+    "image_id": 79503,
+    "original_size": [
+      640,
+      458
+    ],
+    "bbox": [
+      178.28,
+      74.9,
+      455.95000000000005,
+      388.42999999999995
+    ],
+    "scale": [
+      2.241696177409368,
+      2.241637907578313
+    ],
+    "offset": [
+      -199.92934790695043,
+      -6.6235220576141804
+    ],
+    "registration": {
+      "inliers": 158,
+      "rms_px": 0.5168407129559383
+    },
+    "mask_box": [
+      135,
+      260,
+      441,
+      465
+    ],
+    "mask_sha256": "6bfcb1cba69e41802e0b5e15cb697ad037c5516b9fac13f54f56688548580468",
+    "nrdf": false,
+    "direct": false,
+    "depth_convention": "(z-z_pelvis) * canvas_focal_x / pelvis_camera_z / 1024",
+    "label_on_canvas": {
+      "directions": [
+        [
+          0.6720203757286072,
+          0.7404666543006897,
+          0.009885278530418873
+        ],
+        [
+          -0.42259910702705383,
+          0.8182355761528015,
+          0.38974428176879883
+        ],
+        [
+          -0.07362407445907593,
+          -0.996515154838562,
+          0.03920524939894676
+        ],
+        [
+          0.43228283524513245,
+          0.8710321187973022,
+          -0.2333119809627533
+        ],
+        [
+          -0.45673274993896484,
+          0.8867130875587463,
+          -0.07165934145450592
+        ],
+        [
+          -0.27862873673439026,
+          -0.8675768375396729,
+          -0.4119179844856262
+        ],
+        [
+          0.6247103214263916,
+          0.730438768863678,
+          0.2760367691516876
+        ],
+        [
+          -0.4786301255226135,
+          0.8405247926712036,
+          0.2538333237171173
+        ],
+        [
+          -0.39811575412750244,
+          -0.6770788431167603,
+          -0.6189249753952026
+        ],
+        [
+          0.6022577285766602,
+          0.449495404958725,
+          -0.6597268581390381
+        ],
+        [
+          -0.6982535719871521,
+          0.6301428079605103,
+          -0.33964982628822327
+        ],
+        [
+          -0.2157522737979889,
+          -0.9687379002571106,
+          -0.12246491760015488
+        ],
+        [
+          0.3194706439971924,
+          -0.9122822284698486,
+          -0.25628024339675903
+        ],
+        [
+          -0.6018751859664917,
+          -0.7670048475265503,
+          0.22237293422222137
+        ],
+        [
+          0.05824877321720123,
+          -0.6823080778121948,
+          -0.7287405133247375
+        ],
+        [
+          0.8030200004577637,
+          -0.3852229714393616,
+          -0.4547111392021179
+        ],
+        [
+          -0.9290781617164612,
+          -0.17031912505626678,
+          0.32833704352378845
+        ],
+        [
+          0.6895703673362732,
+          -0.03375209495425224,
+          -0.7234317660331726
+        ],
+        [
+          -0.6617308855056763,
+          0.22942717373371124,
+          0.7137754559516907
+        ],
+        [
+          0.08940190821886063,
+          0.08520068973302841,
+          -0.992344856262207
+        ],
+        [
+          -0.9878323078155518,
+          0.07733113318681717,
+          -0.13493415713310242
+        ],
+        [
+          0.13620738685131073,
+          -0.04337963089346886,
+          -0.9897301197052002
+        ],
+        [
+          -0.9635102152824402,
+          0.015732035040855408,
+          0.26720869541168213
+        ]
+      ],
+      "lengths": [
+        0.11480429768562317,
+        0.11229419708251953,
+        0.11029031872749329,
+        0.3874506652355194,
+        0.39534062147140503,
+        0.14204704761505127,
+        0.4100184142589569,
+        0.4096391499042511,
+        0.0595540851354599,
+        0.13625986874103546,
+        0.13670414686203003,
+        0.21955588459968567,
+        0.14649686217308044,
+        0.14639224112033844,
+        0.08912374079227448,
+        0.09341248869895935,
+        0.09887118637561798,
+        0.2702995538711548,
+        0.26264089345932007,
+        0.2552397847175598,
+        0.26276299357414246,
+        0.08634503185749054,
+        0.08615981042385101
+      ],
+      "root": [
+        0.027610883116722107,
+        -0.04899135231971741,
+        8.275442123413086
+      ],
+      "uv": [
+        [
+          528.8636795556271,
+          486.3953417332945
+        ],
+        [
+          560.8522207604881,
+          521.6455618088161
+        ],
+        [
+          509.2271788516367,
+          524.40476084651
+        ],
+        [
+          525.4920799639057,
+          440.85286336502315
+        ],
+        [
+          631.5467574314971,
+          663.2868331996311
+        ],
+        [
+          434.4581950275526,
+          669.5656311724491
+        ],
+        [
+          509.02821103456483,
+          388.94226677101705
+        ],
+        [
+          735.9067190661739,
+          784.990499053455
+        ],
+        [
+          355.3337544695945,
+          808.3000456129229
+        ],
+        [
+          499.0487560798372,
+          371.50440422521035
+        ],
+        [
+          772.6045634610663,
+          813.6408131370309
+        ],
+        [
+          315.1934735933505,
+          845.3878012941096
+        ],
+        [
+          479.0599862156654,
+          281.58233345223476
+        ],
+        [
+          518.6790630605473,
+          314.5846823357494
+        ],
+        [
+          462.3221911547781,
+          325.14575153886807
+        ],
+        [
+          480.9536810521481,
+          253.9884062637141
+        ],
+        [
+          550.4498786916614,
+          298.34027925118045
+        ],
+        [
+          424.3247699370446,
+          318.8549747379851
+        ],
+        [
+          632.1460212334279,
+          289.22970933541995
+        ],
+        [
+          355.69831918726004,
+          347.5389497119508
+        ],
+        [
+          646.1712539493326,
+          291.7825676263945
+        ],
+        [
+          248.98786373852474,
+          355.16725151672296
+        ],
+        [
+          652.9564584263115,
+          287.6582711862743
+        ],
+        [
+          215.90360282580448,
+          356.133547908711
+        ]
+      ],
+      "focal": [
+        3431.831120356159,
+        3431.7419145924123
+      ],
+      "principal": [
+        517.4134288640474,
+        506.7115587778194
+      ],
+      "confidence": [
+        0.02812601625919342,
+        0.008072850294411182,
+        0.006870957091450691,
+        0.006648505572229624,
+        0.021674899384379387,
+        0.029476404190063477,
+        0.0026583815924823284,
+        0.021258177235722542,
+        0.022299988195300102,
+        0.002662884071469307,
+        0.007886647246778011,
+        0.015068581327795982,
+        0.0043802266009151936,
+        0.0041738166473805904,
+        0.004945497494190931,
+        0.0061962660402059555,
+        0.014154313132166862,
+        0.04642089456319809,
+        0.031013043597340584,
+        0.039518553763628006,
+        0.015048115514218807,
+        0.016590910032391548,
+        0.016647398471832275,
+        0.012505002319812775,
+        0.02260242961347103,
+        0.025470755994319916,
+        0.020747000351548195,
+        0.009680603630840778,
+        0.007416006177663803
+      ]
+    },
+    "asset_sha256": {
+      "~/HybrIK/pretrained_models/hybrik_hrnet.pth": "2151501a9999eca0940b5e8898511d964956f504780099e996e3ae59e22a94b4",
+      "~/HybrIK/configs/256x192_adam_lr1e-3-hrw48_cam_2x_w_pw3d_3dhp.yaml": "8424cd760438df34756fcc837af14ea0f975561f81041833b0dba4bd1cc564f8",
+      "~/HybrIK/model_files/basicModel_neutral_lbs_10_207_0_v1.0.0.pkl": "98e65c74ad9b998783132f00880d1025a8d64b158e040e6ef13a557e5098bc42",
+      "~/HybrIK/model_files/J_regressor_h36m.npy": "c655cd7013d7829eb9acbebf0e43f952a3fa0305a53c35880e39192bfb6444a0",
+      "~/HybrIK/model_files/h36m_mean_beta.npy": "c74dd6f5bf6ee81ba94e7e297f5ef3d9929f9543ab79b16edf9b698aacd3357a",
+      "~/HybrIK/hybrik/models/builder.py": "2111d6b9e4304f390c934ea5454f57975c12410c3138d010c4967f2a7455d65e",
+      "~/HybrIK/hybrik/models/HRNetWithCam.py": "cda76a470ea1973049612e3b0cf03bb61e0c96d34ee32a4683a2678dde3ebae3",
+      "~/HybrIK/hybrik/models/simple3dposeSMPLWithCam.py": "73514ce1581dd33a62469232f55cc016b3153f71c4d205dcecf84461e6ede09c",
+      "~/HybrIK/hybrik/models/layers/smpl/SMPL.py": "f823a8491d45692c229fb06ff316d158118dbfb0a71ece6475f8e07cc9ebcdd5",
+      "~/HybrIK/hybrik/models/layers/smpl/lbs.py": "27b654c58bdbd4907f432a3f6ac63a372151f47ceb7067637b6b6460c15cc8f6",
+      "~/HybrIK/hybrik/utils/presets/simple_transform_3d_smpl_cam.py": "36d6f397912f17a17e028dd3e8fb75136d7f17f962b95de60e81fdc9b86819fb"
+    },
+    "target_sha256": "873958507c68c4c2045483dc81fbcddc9cddb2bff6fb9a08dd06a9feae7f4bd6",
+    "raster_sha256": "25bfce564ed75e15f8ac6289be20f8307abba4db7adbcf077b4d029d110da05e",
+    "overlay_sha256": "c0aca1ab16d2bc26a3b922859508636e3955bca4f53280257b5a7b415a5cb855"
+  },
+  "scheduler": {
+    "_class_name": "EulerDiscreteScheduler",
+    "_diffusers_version": "0.19.0.dev0",
+    "beta_end": 0.012,
+    "beta_schedule": "scaled_linear",
+    "beta_start": 0.00085,
+    "clip_sample": false,
+    "interpolation_type": "linear",
+    "num_train_timesteps": 1000,
+    "prediction_type": "epsilon",
+    "sample_max_value": 1.0,
+    "set_alpha_to_one": false,
+    "skip_prk_steps": true,
+    "steps_offset": 1,
+    "timestep_spacing": "leading",
+    "trained_betas": null,
+    "use_karras_sigmas": false
+  },
+  "recipes": {
+    "P2fo": {
+      "head": "P2f",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": null,
+      "normalize_components": false,
+      "depth_weight": 0.0
+    },
+    "S25aF": {
+      "head": "official",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB and skeleton depth MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": "S25aF",
+      "normalize_components": true,
+      "depth_weight": 1.0
+    },
+    "S25aF_d": {
+      "head": null,
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full skeleton depth MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": "S25aF",
+      "normalize_components": false,
+      "depth_weight": 1.0
+    },
+    "S25bF": {
+      "head": "S25bF",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB and skeleton depth MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": "S25bF",
+      "normalize_components": true,
+      "depth_weight": 1.0
+    },
+    "S25bF_rgb": {
+      "head": "S25bF",
+      "schedule": "reciprocal",
+      "active_steps": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "optimizer": "masked_rms_gd",
+      "scale": 1.0,
+      "nominal_total": 0.5857936507936509,
+      "adamw": null,
+      "loss": "full RGB MSE (both CFG branches)",
+      "updates_per_step": 1,
+      "latent_support": "inside mask",
+      "nrdf": false,
+      "direct": false,
+      "depth_head": null,
+      "normalize_components": false,
+      "depth_weight": 0.0
+    }
+  },
+  "head_sha256": {
+    "official": "22846495706b47ac746603a439f02f59531c34fd7789a4f343fa276d7a0f5202",
+    "P2f": "5a31b47662ad150b5ec591bc9d1db1764e2047f4613a6a4b7654469be1de4b11",
+    "S25aF": "d6bad8f6f11f637e5a33b0e3e249943bc4b29b30e8a63a785a8c82f3a87f8c8b",
+    "S25bF": "c4b8913d68727120675061d793e8a76dfa344bf261f563f4cec5ffe8d129b2c0"
+  },
+  "depth_teacher_sha256": "2fbb5b915394bd2f78f51f4f2ed27fc0637e2e741ac6a6a2ac2a44dfb441de63"
+}

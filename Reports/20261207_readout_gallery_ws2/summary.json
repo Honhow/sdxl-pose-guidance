@@ -1,0 +1,39 @@
+{
+  "id": "20261207_readout_gallery_ws2",
+  "experiment": "20261207_readout_gallery",
+  "date": "2026-12-07",
+  "status": "final",
+  "title": {
+    "zh": "各头在 COCO 测试人上读出了什么",
+    "en": "What the readout heads see on COCO",
+    "de": "Was die Readout-Köpfe auf COCO erkennen"
+  },
+  "question": {
+    "zh": "在相同输入和噪声下，九个头分别读出怎样的 RGB 和深度骨架？",
+    "en": "What RGB and depth skeletons do nine heads read out under the same input and noise?",
+    "de": "Welche RGB- und Tiefenskelette liefern neun Köpfe bei gleicher Eingabe und gleichem Rauschen?"
+  },
+  "conclusion": {
+    "zh": "16 人目测。深度常是色团或轮廓。大黑框第 5 步可见 RGB 线条清晰度差异，后期主姿态大体相近。",
+    "en": "Visual review of 16 people. Depth often gives blobs or outlines. RGB line sharpness differs at step 5 with a black rectangle, with broadly similar main poses later.",
+    "de": "Sichtprüfung an 16 Personen. Tiefe zeigt oft Farbflecken oder Umrisse. Mit schwarzem Rechteck variiert die Schärfe der RGB-Linien bei Schritt 5. Später ähneln sich die Hauptposen."
+  },
+  "result_dir": "../../1207/readout_nocontext_20261206_040924_ws2/gallery",
+  "batch": "readout_nocontext_20261206_040924_ws2",
+  "cohort": {"zh": "16 人 · 108 张图", "en": "16 people · 108 images", "de": "16 Personen · 108 Bilder"},
+  "images": ["coco:493087", "coco:2152969", "coco:196235", "coco:1695048", "coco:537719", "coco:2163093", "coco:2160596", "coco:1721141", "coco:517201", "coco:431342", "coco:1231336", "coco:528377", "coco:1234660", "coco:1704660", "coco:465168", "coco:466554"],
+  "seeds": [20281318, 20281550, 20281691, 20281697, 20281423, 20282174, 20282230, 20282253, 20281222, 20281410, 20282771, 20282798, 20281480, 20281946, 20282610, 20282929],
+  "groups": [
+    {"id": "official", "short": "official", "desc": {"zh": "官方 RGB", "en": "Official RGB", "de": "Offizielles RGB"}, "n": 16, "metrics": {}},
+    {"id": "P2b", "short": "P2b", "desc": {"zh": "黑框版 RGB", "en": "Black-box RGB", "de": "RGB aus Rechteck-Training"}, "n": 16, "metrics": {}},
+    {"id": "S25a", "short": "S25a", "desc": {"zh": "黑框版深度", "en": "Black-box depth", "de": "Tiefe aus Rechteck-Training"}, "n": 16, "metrics": {}},
+    {"id": "S25b", "short": "S25b", "desc": {"zh": "黑框版 RGB 与深度", "en": "Black-box RGB and depth", "de": "RGB und Tiefe aus Rechteck-Training"}, "n": 16, "metrics": {}},
+    {"id": "P2f", "short": "P2f", "desc": {"zh": "全黑 F RGB", "en": "All-black F RGB", "de": "RGB aus Training mit vollständig schwarzen Eingaben"}, "n": 16, "metrics": {}},
+    {"id": "S25aF", "short": "S25aF", "desc": {"zh": "全黑 F 深度", "en": "All-black F depth", "de": "Tiefe aus Training mit vollständig schwarzen Eingaben"}, "n": 16, "metrics": {}},
+    {"id": "S25bF", "short": "S25bF", "desc": {"zh": "全黑 F RGB 与深度", "en": "All-black F RGB and depth", "de": "RGB und Tiefe aus Training mit vollständig schwarzen Eingaben"}, "n": 16, "metrics": {}},
+    {"id": "S25aB", "short": "S25aB", "desc": {"zh": "SDXL base B 深度", "en": "SDXL Base B depth", "de": "Tiefe aus SDXL-Base-Training"}, "n": 16, "metrics": {}},
+    {"id": "S25bB", "short": "S25bB", "desc": {"zh": "SDXL base B RGB 与深度", "en": "SDXL Base B RGB and depth", "de": "RGB und Tiefe aus SDXL-Base-Training"}, "n": 16, "metrics": {}}
+  ],
+  "metric_defs": {},
+  "references": {}
+}
