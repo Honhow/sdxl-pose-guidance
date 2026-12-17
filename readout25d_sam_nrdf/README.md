@@ -1,4 +1,6 @@
-# SAM + NRDF (current method)
+# Readout 2.5D + SAM + NRDF (current method)
+
+2.5D readout guidance (skeleton, depth, body probability) with a SAM 3D Body pose target and the NRDF pose prior.
 
 Pose-guided outpainting of an occluded limb with SDXL inpainting. This folder holds the code of the current main method; the shared runtime (readout heads, engine, HybrIK service, NRDF) is in `../runtime` and the batch helpers in `../` and `coco/`.
 
