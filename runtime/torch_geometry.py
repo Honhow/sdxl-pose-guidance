@@ -30,3 +30,8 @@ def project(joints,root,focal,principal):
 def track(q,target):
     q=F.normalize(q,dim=-1);target=target.detach()
     return torch.minimum((q-target).square().sum(-1),(q+target).square().sum(-1)).mean()
+
+def direct_prior_pose(q, fixed, rotations):
+    hidden = torch.zeros_like(q[:, :1], dtype=torch.bool)
+    hidden[rotations] = True
+    return torch.where(hidden, q, fixed.detach()).unsqueeze(0)

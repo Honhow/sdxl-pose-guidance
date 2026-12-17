@@ -445,7 +445,26 @@ class Controller:
             if check:write_json(self.folder/'rgb_finite_difference_checks.json',gradient_info)
             if check and not gradient_info.get('rgb_fd_passed',False):raise RuntimeError('Actual HybrIK RGB finite-difference gate failed: '+str(gradient_info.get('rgb_finite_differences')))
             rgb_gradient=torch.from_numpy(arrays['rgb_gradient']).to(rgb)[None]
-            gradient=torch.autograd.grad(rgb,value,grad_outputs=rgb_gradient)[0]*self.common['mask'][:1]
+            prior_active = 'prior_rgb_gradient' in arrays
+            strength = getattr(self, 'prior_step_strength', None)
+            if strength is not None and not prior_active:
+                raise RuntimeError('Missing NRDF RGB gradient')
+            mask = self.common['mask'][:1]
+            gradient=torch.autograd.grad(rgb,value,grad_outputs=rgb_gradient,retain_graph=prior_active)[0]*mask
+            if prior_active:
+                prior_rgb = torch.from_numpy(arrays['prior_rgb_gradient']).to(rgb)[None]
+                prior = torch.autograd.grad(rgb,value,grad_outputs=prior_rgb)[0]*mask
+                gradient_info.update(q_rms=float(mask_rms(gradient,mask)), d_rms=float(mask_rms(prior,mask)),
+                    cosine=float(torch.nn.functional.cosine_similarity(gradient.flatten(), prior.flatten(), dim=0)))
+                weight = options['prior_weight']
+                if strength is not None:
+                    q_rms, d_rms = gradient_info['q_rms'], gradient_info['d_rms']
+                    if not np.isfinite([q_rms, d_rms]).all():
+                        raise RuntimeError('Nonfinite Direct component RMS')
+                    # A zero prior VJP has no direction. Keep the teacher update.
+                    weight = strength * q_rms / d_rms if d_rms else 0.
+                    gradient_info.update(lambda_t=weight, loss=gradient_info['L_q'] + weight * gradient_info['d'])
+                gradient = gradient + weight * prior
         if not bool(torch.isfinite(gradient).all()):raise RuntimeError('Nonfinite full latent VJP')
         return gradient,gradient_info,rgb_gradient
 
@@ -468,10 +487,15 @@ class Controller:
         anchor_indices = geometry['known_smpl_indices']
         anchors = geometry['known_anchors_px']
         initial_error = np.linalg.norm(geometry['uv0'][anchor_indices] - anchors, axis=-1)
+        candidate_terms = {}
         def objective(candidate,return_rgb=False,with_visible=False):
             with torch.no_grad():_,_,pic=self.evaluate(candidate,t,sigma,True)
             arguments = {'visible_anchor_errors': True} if with_visible else {}
             _,info,_=self.client.call('track',pic,target=str(target_path),backward=False,adapter=False,keep=False,**arguments,**tracking_options)
+            if 'lambda_t' in gradient_info:
+                info['loss'] = info['L_q'] + gradient_info['lambda_t'] * info['d']
+            if 'L_q' in info:
+                candidate_terms.update(L_q=info['L_q'], d=info['d'])
             if with_visible:
                 return info['loss'], np.asarray(info['visible_anchor_errors_px'])
             return (info['loss'],pic.detach()) if return_rgb else info['loss']
@@ -506,8 +530,8 @@ class Controller:
                     increase = float(np.max(error - initial_error))
                 tracking_ok = np.isfinite(after) and after < before - max(1e-12, before * 1e-6)
                 visible_ok = increase is None or (np.isfinite(increase) and increase <= visible_slack)
-                ok = tracking_ok and visible_ok
-                records.append(dict(scale=k,lr=lr,before=before,after=after,accepted=bool(ok),
+                ok = tracking_ok and visible_ok and (not candidate_terms or candidate_terms['L_q'] <= gradient_info['L_q'])
+                records.append(dict(scale=k,lr=lr,before=before,after=after,accepted=bool(ok), **candidate_terms,
                     visible_max_error_increase_px=increase if increase is None or np.isfinite(increase) else None,
                     tracking_ok=bool(tracking_ok),visible_ok=bool(visible_ok)))
                 if ok:result=candidate;accepted=True;selected_lr=lr;break

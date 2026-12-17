@@ -119,7 +119,9 @@ class Service:
         self.mask_t=torch.from_numpy(self.mask.astype(np.float32)).cuda()[None]
         visible_path=PACKAGE/'inputs/visible_pose.json'
         self.visible_input_only=visible_path.is_file()
-        if self.visible_input_only:
+        if 'preview_bbox' in self.ref:
+            self.points,self.bbox=[None]*18,self.ref['preview_bbox']
+        elif self.visible_input_only:
             visible=read_json(visible_path)
             self.points,self.bbox=visible['points'],visible['bbox']
         else:
@@ -329,7 +331,7 @@ class Service:
         return self.fit_target(geo, None, {}, True, False, True, False)
 
     def fit_target(self,geo,maxvals,diagnostics,need_nrdf,include_joints3d,include_t4_points,render_target,
-                   *,anchor_points=None,fixed_visible_tolerance=False,free_rotations=None,stitch_from=None):
+                   *,anchor_points=None,fixed_visible_tolerance=False,free_rotations=None,stitch_from=None,norm_mode='joint'):
         from torch_geometry import qmat,fk,project
         from nrdf_math import nrdf_rdfgrad
         torch=self.torch
@@ -386,10 +388,10 @@ class Service:
                 for k in range(12):
                     dist=raw.detach().reshape(1,1,1);eta=TEACHER_ETA/(2**k)
                     if free is None:
-                        cand=nrdf_rdfgrad(grad[None],probe[None],dist,eta)[0].detach()
+                        cand=nrdf_rdfgrad(grad[None],probe[None],dist,eta,norm_mode=norm_mode)[0].detach()
                     else:
                         cand=q0.clone()
-                        cand[free]=nrdf_rdfgrad(grad[None,free],probe[None,free],dist,eta)[0].detach()
+                        cand[free]=nrdf_rdfgrad(grad[None,free],probe[None,free],dist,eta,norm_mode=norm_mode)[0].detach()
                     with torch.no_grad():after,d_after,v_after,_=objective(cand)
                     ok=bool(after<loss.detach()) and bool(d_after<=raw.detach()+1e-8)
                     trials.append(dict(scale=k,eta=TEACHER_ETA/(2**k),objective=float(after),raw=float(d_after),visible=float(v_after),accepted=ok))
@@ -442,8 +444,8 @@ class Service:
         return arrays,info
 
     def tracking(self,image,target,backward=False,adapter=True,fd=False,visible_anchor_errors=False,
-                 rotation_indices=None,qtarget_sha256=None):
-        from torch_geometry import mquat,track
+                 rotation_indices=None,qtarget_sha256=None,prior_weight=None):
+        from torch_geometry import direct_prior_pose,mquat,track
         torch=self.torch
         fixed=torch.from_numpy(target['qtarget']).cuda()
         if rotation_indices is not None:
@@ -462,16 +464,24 @@ class Service:
                 out, changes = self.infer(probe, adapter)
                 q = mquat(out.pred_theta_mats.reshape(24, 3, 3))[1:22]
                 loss = tracking_loss(q)
+                distance = prior_grad = None
+                if prior_weight is not None:
+                    if backward:
+                        self.direct_visible_q = q.detach().clone()
+                    pose = direct_prior_pose(q, self.direct_visible_q, rotation_indices)
+                    distance = self.nrdf(pose).mean()
                 phase('tracking.backward.begin', backward=bool(backward))
                 try:
-                    grad = torch.autograd.grad(loss, probe)[0] if backward else None
+                    grad = torch.autograd.grad(loss, probe, retain_graph=distance is not None)[0] if backward else None
+                    if backward and distance is not None:
+                        prior_grad = torch.autograd.grad(distance, probe)[0]
                 except RuntimeError as exc:
                     # The mutation context can return a wrong-shaped saved view.
                     if allow_snapshot_retry and 'must match the size of tensor b' in str(exc):
                         return None
                     raise
                 phase('tracking.backward.returned', backward=bool(backward))
-                return out, changes, q, loss, grad
+                return out, changes, q, loss, grad, distance, prior_grad
 
         result = evaluate(mutation() if backward else nullcontext(), allow_snapshot_retry=backward)
         used_snapshots = result is None
@@ -486,9 +496,14 @@ class Service:
                 return value.to(device)
 
             result = evaluate(torch.autograd.graph.saved_tensors_hooks(pack, unpack))
-        out, changes, q, loss, grad = result
+        out, changes, q, loss, grad, distance, prior_grad = result
         arrays=dict(q=q.detach().cpu().numpy())
         info=dict(loss=float(loss.detach()),adapter=adapter,adapter_sites=changes)
+        if distance is not None:
+            info.update(L_q=float(loss.detach()), d=float(distance.detach()),
+                        loss=float(loss.detach()) + prior_weight * float(distance.detach()))
+            if backward:
+                arrays['prior_rgb_gradient'] = prior_grad.detach().cpu().numpy()
         if rotation_indices is not None:
             info.update(qtarget_sha256=actual_hash,rotation_indices=rotation_indices)
         if used_snapshots:
@@ -593,6 +608,32 @@ class Service:
                 q=mquat(native.pred_theta_mats.reshape(24,3,3))[1:22]
                 arrays=dict(q=q.cpu().numpy())
             info=dict(source='HybrIK on current decoded preview')
+        elif request['operation'] in ('anchored_preview','t20_hg'):
+            from torch_geometry import fk,qmat
+            with torch.no_grad():
+                native,_=self.infer(image,False)
+                geo=self.geometry(native)
+                arrays={k:v.cpu().numpy() for k,v in geo.items()}
+                arrays.update(xyz=(fk(geo['rest'],qmat(geo['q24']))+geo['root']).cpu().numpy(),
+                              landmarks=self.openpose_points(geo,geo['points']))
+            info=dict(source='current preview')
+            if request['operation']=='t20_hg':
+                # Same hidden-child selection and global fit as prepare_nrdf_teacher_bd.
+                xy=np.rint(arrays['points']).astype(int)
+                free=sorted({int(PARENTS[c])-1 for c,(x,y) in enumerate(xy)
+                             if c and 1<=PARENTS[c]<=21 and 0<=x<self.mask.shape[1]
+                             and 0<=y<self.mask.shape[0] and self.mask[y,x]})
+                anchors=[None]*18
+                for j,p in request['anchors']:
+                    anchors[dict(LANDMARKS)[j]]=p
+                fitted,info=self.fit_target(geo,None,{},True,False,True,False,
+                    anchor_points=anchors,free_rotations=free,norm_mode='global')
+                q=geo['q24'].clone()
+                q[1:22]=torch.as_tensor(fitted['qtarget'],device=q.device)
+                arrays.update(hg_q24=q.cpu().numpy(),hg_qtarget=fitted['qtarget'],
+                    hg_uvtarget=fitted['uvtarget'],hg_openpose18_px=fitted['openposetarget'],
+                    hg_joints3d_m=(fk(geo['rest'],qmat(q))+geo['root']).cpu().numpy())
+                info.update(free_rotations=free,norm_mode='global')
         elif request['operation']=='visual':
             from visual_readout import execute as visual_readout
             arrays,info=visual_readout(self,image)
@@ -600,7 +641,7 @@ class Service:
             with np.load(request['target'],allow_pickle=False) as z:target={k:z[k].copy() for k in z.files}
             arrays,info=self.tracking(image,target,request.get('backward',False),
                 request.get('adapter',True),request.get('fd',False),request.get('visible_anchor_errors',False),
-                request.get('rotation_indices'),request.get('qtarget_sha256'))
+                request.get('rotation_indices'),request.get('qtarget_sha256'),request.get('prior_weight'))
         else:raise ValueError('Unknown worker operation')
         if reload_case:info['benchmark_case_reloaded']=True
         phase('response.write.begin')

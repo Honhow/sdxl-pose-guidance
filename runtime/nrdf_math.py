@@ -45,10 +45,10 @@ def quaternion_hamilton_product(a, b):
         dim=-1,
     )
 
-def egrad2rgrad(egrad, q, norm=True):
+def egrad2rgrad(egrad, q, norm=True, norm_mode='joint'):
     """
     Project Euclidean gradient to quaternion tangent space,
-    then apply NRDF's per-joint normalization.
+    normalize per joint or across the supplied free joints of each sample.
 
     egrad: [B,21,4]
     q:     [B,21,4]
@@ -84,7 +84,11 @@ def egrad2rgrad(egrad, q, norm=True):
         egrad,
     )
 
-    if norm:
+    if norm_mode not in ('joint', 'global'):
+        raise ValueError(f'Invalid NRDF norm_mode: {norm_mode}')
+    if norm and norm_mode == 'global':
+        v = F.normalize(v, p=2, dim=(1, 2), eps=1e-12) * (n_joints ** 0.5)
+    elif norm:
         # Official NRDF normalizes EACH JOINT independently.
         v = F.normalize(
             v,
@@ -174,6 +178,7 @@ def nrdf_rdfgrad(
     q,
     dist,
     step_size=0.01,
+    norm_mode='joint',
 ):
     """
     Official NRDF-style update:
@@ -188,6 +193,7 @@ def nrdf_rdfgrad(
         egrad,
         q,
         norm=True,
+        norm_mode=norm_mode,
     )
 
     rgrad = (

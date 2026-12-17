@@ -38,7 +38,7 @@ def memory_config(host_path=None):
 
 def load_host_config(root,revision):
     """Batch-local paths; absent host.json reproduces workstation2 verbatim."""
-    root=Path(root).resolve();home=Path('/home/haohong');path=root/'host.json'
+    root=Path(root).resolve();home=Path.home();path=root/'host.json'
     data=_host_overrides(path)
     defaults=dict(sdxl_snapshot=str(root.parent/'hf_cache_web_colour/models--diffusers--stable-diffusion-xl-1.0-inpainting-0.1/snapshots'/revision),
         spatial_head=str(home/'readout_guidance/weights_sdxl/readout_sdxl_spatial_pose.pt'),
